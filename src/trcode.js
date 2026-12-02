@@ -4,7 +4,7 @@ const CMS = {};
 const CMCH = { java: '//', hs: '--', pl: '%' };
 const cmSrc = lines => lines.map(l => l[0]).join('\n');
 function cmBlock(id, lg, lines) {
-  const ch = CMCH[lg], on = !!CMS[id];
+  const ch = CMCH[lg], on = CMS[id] !== false; // comments are on unless switched off
   const cw = Math.max(...lines.map(l => l[0].length)) + 1;
   const body = lines.map(([code, de, en]) => {
     const only = !code && de, txt2 = de ? `${ch} ${lang === 'de' ? de : (en || de)}` : '';
