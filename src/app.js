@@ -153,6 +153,17 @@ function grpHead(g, tag = 'h3') {
   const t = g === 'l' ? (lang === 'de' ? 'Programmiersprachen' : 'Programming languages') : (lang === 'de' ? 'Themen quer durch die Sprachen' : 'Topics across the languages');
   return `<${tag} class="grp-h"><span class="grp-keys" aria-hidden="true">${keys.map(skHTML).join('')}</span>${t}</${tag}>`;
 }
+/* "new" sparkles: menu entries with data-new="YYYY-MM-DD" shine for three weeks after that date */
+const NEW_DAYS = 21;
+function initNewMarks() {
+  const now = Date.now();
+  document.querySelectorAll('[data-new]').forEach(a => {
+    const t = Date.parse(a.dataset.new), on = !!t && now - t < NEW_DAYS * 864e5 && now >= t - 864e5;
+    a.classList.toggle('is-new', on);
+    if (on && !a.querySelector('.spark')) a.insertAdjacentHTML('beforeend', '<span class="spark" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only new-l"><span class="de"> (neu)</span><span class="en"> (new)</span></span>');
+    if (!on) a.querySelectorAll('.spark, .new-l').forEach(x => x.remove());
+  });
+}
 try { const s = localStorage.getItem('hoarelab-lang'); if (s === 'de' || s === 'en') lang = s; else if ((navigator.language || '').toLowerCase().startsWith('en')) lang = 'en'; } catch (e) {}
 const t = (k, rep) => { let s = (T[lang][k] ?? T.de[k] ?? k); if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const L = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
@@ -714,6 +725,7 @@ function start(data) {
   initMock();
   initSLD();
   initTrees();
+  initNewMarks();
   initHW();
   initHS();
   initPrint();

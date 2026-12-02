@@ -1171,6 +1171,23 @@ pre.cmc .cl-c{display:none}
 .tp-line .tl-tx{font-family:var(--mono);font-size:11px;fill:var(--muted)}.tp-line .tl-tx.m{fill:var(--c-java);font-weight:700}
 .hw-ah{font-size:16px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.tp-prog>span,.tp-ln,.tp-vars>div,.tp-arr>span,.tp-list>span{transition:none}}
+
+/* ===== "new" sparkles on recently added menu entries ===== */
+.is-new{position:relative}
+.subnav a.is-new{padding-right:19px}
+.spark{position:absolute;top:-1px;right:1px;width:18px;height:calc(100% + 2px);pointer-events:none;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--spark) 70%,transparent))}
+.spark i{position:absolute;width:7px;height:7px;background:var(--spark);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:spark 2.4s ease-in-out infinite}
+.spark i:nth-child(1){top:0;right:2px;width:12px;height:12px}
+.spark i:nth-child(2){top:44%;right:-1px;width:8px;height:8px;animation-delay:.8s}
+.spark i:nth-child(3){bottom:0;right:8px;width:7px;height:7px;animation-delay:1.6s}
+@keyframes spark{0%,100%{opacity:.15;transform:scale(.45) rotate(0deg)}30%{opacity:1;transform:scale(1.1) rotate(45deg)}55%{opacity:.5;transform:scale(.7) rotate(90deg)}}
+.is-new::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--spark) 28%,transparent) 50%,transparent 70%) no-repeat;background-size:250% 100%;background-position:120% 0;animation:shine 4.8s ease-in-out infinite}
+@keyframes shine{0%,62%{background-position:120% 0}100%{background-position:-120% 0}}
+:root{--spark:#E0A100}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--spark:#FFD45C}}
+:root[data-theme="dark"]{--spark:#FFD45C}
+@media (prefers-reduced-motion:reduce){.spark i{animation:none;opacity:.9;transform:none}.spark i:nth-child(2),.spark i:nth-child(3){opacity:.55}.is-new::after{animation:none;display:none}}
+.chip.is-new{padding-right:20px}
 </style>
 </head>
 <body data-lang="de">
@@ -1201,11 +1218,11 @@ pre.cmc .cl-c{display:none}
       </span>
       <span class="sn-g sub" role="group" aria-label="Themen · Topics">
         <a class="s s-hoare" href="#hoare" data-view="hoare"><i class="sk t" aria-hidden="true"></i><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
-        <a class="s s-trees" href="#trees" data-view="trees"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a>
+        <a class="s s-trees" href="#trees" data-view="trees" data-new="2026-12-02"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a>
       </span>
       <span class="sn-g" role="group" aria-label="Üben und Werkzeuge · Practice and tools">
         <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
-        <a href="#homework" data-view="homework"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a>
+        <a href="#homework" data-view="homework" data-new="2026-12-02"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a>
         <a href="#exam" data-view="exam"><span class="de">Klausur</span><span class="en">Exam</span></a>
         <a href="#weeks" data-view="weeks"><span class="de">Wochenplan</span><span class="en">Week by week</span></a>
         <a href="#resources" data-view="resources"><span class="de">Weiterlernen</span><span class="en">Learn more</span></a>
@@ -1233,7 +1250,7 @@ pre.cmc .cl-c{display:none}
       <div class="mod live">
         <div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
         <p><span class="de">Drei Paradigmen und die Einführung in die Programmverifikation. Für jede Sprache gibt es eine eigene Seite, für den Hoare-Kalkül Lektion, Übungen und Klausur-Simulation.</span><span class="en">Three paradigms plus an introduction to program verification. Each language has its own page; Hoare logic has a lesson, exercises and an exam simulation.</span></p>
-        <div class="chips"><span class="chip-g"><a class="chip s s-java" href="#java"><i class="sk" aria-hidden="true"></i>Java</a><a class="chip s s-haskell" href="#haskell"><i class="sk" aria-hidden="true"></i>Haskell</a><a class="chip s s-prolog" href="#prolog"><i class="sk" aria-hidden="true"></i>Prolog</a></span><span class="chip-g"><a class="chip s s-hoare" href="#hoare"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</a><a class="chip s s-trees" href="#trees"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a></span><span class="chip-g"><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#homework"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></span></div>
+        <div class="chips"><span class="chip-g"><a class="chip s s-java" href="#java"><i class="sk" aria-hidden="true"></i>Java</a><a class="chip s s-haskell" href="#haskell"><i class="sk" aria-hidden="true"></i>Haskell</a><a class="chip s s-prolog" href="#prolog"><i class="sk" aria-hidden="true"></i>Prolog</a></span><span class="chip-g"><a class="chip s s-hoare" href="#hoare"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</a><a class="chip s s-trees" href="#trees" data-new="2026-12-02"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a></span><span class="chip-g"><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#homework" data-new="2026-12-02"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></span></div>
         <div class="mod-cards">
           <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-XXZ5FLM" target="_blank" rel="noopener">
             <span class="mono-avatar" aria-hidden="true">JG</span>
