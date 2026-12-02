@@ -1,0 +1,423 @@
+/* ================= Hausaufgaben mit Lösung: Übungsblatt 6 (HA 3 Rekursion, HA 5 MinMaxTree) ================= */
+const HWT = {
+  de: { show: 'Lösung Schritt für Schritt', next: 'Nächster Schritt', all: 'Alle Schritte', hide: 'Lösung ausblenden', step: 'Schritt {i} von {n}', try: 'Erst selbst versuchen, dann Schritt für Schritt aufdecken.',
+        check: 'Prüfen', call: 'Aufruf', ok: 'richtig', expected: 'richtig wäre', fill: 'Trage die Werte ein (Komma oder Punkt).',
+        fun: 'Funktion', coef: 'Koeffizienten, höchster Grad zuerst', ivl: 'Intervall', l: 'l', r: 'r', ext: 'Extremstelle (Teil c)', roots: 'Nullstellen (Teil d, e)', guard: 'Schutz gegen Endlosrekursion (m == l || m == r)', run: 'Berechnen',
+        calls: 'Aufrufe', dec: 'Entscheidung', left: 'links weiter', right: 'rechts weiter', done: 'fertig', exact: 'genau getroffen', small: 'Intervall ≤ ε', stuck: 'm == l oder m == r', more: '… {n} weitere Aufrufe …',
+        so: 'Endlosrekursion: Der Rechner hat nach {n} Aufrufen abgebrochen, Java bricht mit StackOverflowError ab. Das Intervall wird nie schmaler als ε = 1e-15, weil benachbarte double-Zahlen hier weiter als 1e-15 auseinanderliegen.',
+        res: 'Ergebnis', bad: 'Bitte Zahlen eingeben, l < r.', deg: 'Grad 1 bis 5.', extonly: 'Die Extremstelle gibt es hier nur für quadratische Funktionen.', noroots: 'Die Voraussetzung ist verletzt: Nicht alle Nullstellen liegen getrennt im Intervall.',
+        newgame: 'Neues Spiel: du beginnst', cpu: 'Neues Spiel: Computer beginnt', you: 'Du bist O (Max), der Computer ist X (Min).', yturn: 'Du bist am Zug.', cturn: 'Der Computer denkt …', win_o: 'Du hast gewonnen! (Bewertung +1)', win_x: 'Der Computer hat gewonnen. (Bewertung −1)', draw: 'Unentschieden. (Bewertung 0)', hints: 'Bewertungen zeigen',
+        hintx: 'Die Zahl in einem freien Feld ist score() des Nachfolgers, wenn du dort spielst: +1 du gewinnst sicher, 0 unentschieden, −1 du verlierst bei bestem Spiel des Computers.' },
+  en: { show: 'Step-by-step solution', next: 'Next step', all: 'All steps', hide: 'Hide solution', step: 'Step {i} of {n}', try: 'Try it yourself first, then reveal step by step.',
+        check: 'Check', call: 'Call', ok: 'correct', expected: 'correct would be', fill: 'Enter the values (comma or point).',
+        fun: 'Function', coef: 'Coefficients, highest degree first', ivl: 'Interval', l: 'l', r: 'r', ext: 'Extremum (part c)', roots: 'Roots (parts d, e)', guard: 'Guard against infinite recursion (m == l || m == r)', run: 'Compute',
+        calls: 'Calls', dec: 'Decision', left: 'go left', right: 'go right', done: 'done', exact: 'exact hit', small: 'interval ≤ ε', stuck: 'm == l or m == r', more: '… {n} more calls …',
+        so: 'Infinite recursion: the calculator stopped after {n} calls, Java stops with a StackOverflowError. The interval never gets narrower than ε = 1e-15, because neighbouring double numbers are more than 1e-15 apart here.',
+        res: 'Result', bad: 'Please enter numbers with l < r.', deg: 'Degree 1 to 5.', extonly: 'Here the extremum is only available for quadratic functions.', noroots: 'The precondition is violated: not all roots lie separately in the interval.',
+        newgame: 'New game: you start', cpu: 'New game: computer starts', you: 'You are O (Max), the computer is X (Min).', yturn: 'Your move.', cturn: 'The computer is thinking …', win_o: 'You won! (score +1)', win_x: 'The computer won. (score −1)', draw: 'Draw. (score 0)', hints: 'Show scores',
+        hintx: 'The number in a free square is score() of the successor if you play there: +1 you win for sure, 0 draw, −1 you lose if the computer plays its best.' }
+};
+const hwt = (k, rep) => { let s = HWT[lang][k] ?? HWT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
+
+/* ---------- code (each line: [code, comment DE, comment EN]) ---------- */
+const HWCODE = {
+  sqrt: [
+    ['public static float sqrt(float uG, float oG, float x) {', 'sucht √x im Intervall [uG, oG]', 'looks for √x in the interval [uG, oG]'],
+    ['  float m, epsilon = 1e-3f;', 'm = Mitte, epsilon = gewünschte Genauigkeit', 'm = middle, epsilon = desired precision'],
+    ['  m = (uG + oG) / 2;', 'Mitte des Intervalls', 'middle of the interval'],
+    ['  if (oG - uG <= epsilon) return m;', 'Intervall schmal genug: m ist gut genug', 'interval narrow enough: m is good enough'],
+    ['  else if (m * m > x) return sqrt(uG, m, x);', 'm zu groß: Wurzel liegt links, also [uG, m]', 'm too large: the root is on the left, so [uG, m]'],
+    ['  else return sqrt(m, oG, x);', 'sonst rechts weiter: [m, oG]', 'otherwise continue on the right: [m, oG]'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  sqrtFix: [
+    ['  if (oG - uG <= epsilon || m * m == x) return m;', 'NEU: genau getroffen → sofort fertig', 'NEW: exact hit → done at once']],
+  sqClass: [
+    ['public class SquareFun {', 'stellt a·x² + b·x + c dar', 'represents a·x² + b·x + c'],
+    ['  private double a, b, c;', 'private: nur die Klasse selbst sieht die Koeffizienten (Datenkapselung)', 'private: only the class itself sees the coefficients (encapsulation)'],
+    [''],
+    ['  public SquareFun(double a, double b, double c) {', 'Konstruktor mit drei formalen Parametern', 'constructor with three formal parameters'],
+    ['    this.a = a;', 'this.a ist das Attribut, a der Parameter', 'this.a is the attribute, a the parameter'],
+    ['    this.b = b;', 'ebenso für b', 'the same for b'],
+    ['    this.c = c;', 'und für c', 'and for c'],
+    ['  }', 'Ende des Konstruktors', 'end of the constructor'],
+    ['}', 'Ende der Klasse', 'end of the class']],
+  helpers: [
+    ['private static final double EPSILON = 1e-15;', 'die Genauigkeit aus der Aufgabe, als Konstante', 'the precision from the task, as a constant'],
+    [''],
+    ['private double value(double x) {', 'Hilfsmethode: f(x)', 'helper method: f(x)'],
+    ['  return a * x * x + b * x + c;', 'a·x² + b·x + c, ohne vordefinierte Methoden', 'a·x² + b·x + c, without predefined methods'],
+    ['}', 'Ende der Methode', 'end of the method'],
+    [''],
+    ['private double slope(double x) {', 'Hilfsmethode: Ableitung f′(x)', 'helper method: derivative f′(x)'],
+    ['  return 2 * a * x + b;', 'die Ableitung von a·x² + b·x + c', 'the derivative of a·x² + b·x + c'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  ext: [
+    ['public double findExtremum(double l, double r) {', 'nicht statisch: arbeitet mit a, b, c dieses Objekts', 'not static: works with a, b, c of this object'],
+    ['  double m = (l + r) / 2;', 'Mitte des Intervalls', 'middle of the interval'],
+    ['  double dm = slope(m);', 'Steigung in der Mitte', 'slope in the middle'],
+    ['  if (r - l <= EPSILON || dm == 0 || m == l || m == r) return m;', 'fertig: schmal genug, genau getroffen oder kein Fortschritt mehr', 'done: narrow enough, exact hit, or no more progress'],
+    ['  if ((dm > 0) == (a > 0)) return findExtremum(l, m);', 'gleiche Vorzeichen: Extremstelle liegt links', 'same signs: the extremum is on the left'],
+    ['  return findExtremum(m, r);', 'verschiedene Vorzeichen: rechts', 'different signs: on the right'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  roots: [
+    ['private double findRoot(double u, double o) {', 'genau eine Nullstelle liegt in [u, o]', 'exactly one root lies in [u, o]'],
+    ['  double m = (u + o) / 2;', 'Mitte', 'middle'],
+    ['  double fm = value(m);', 'Funktionswert in der Mitte', 'function value in the middle'],
+    ['  if (o - u <= EPSILON || fm == 0 || m == u || m == o) return m;', 'fertig wie oben, f(m) == 0 heißt genau getroffen', 'done as above, f(m) == 0 means an exact hit'],
+    ['  if ((slope(m) > 0) == (fm > 0)) return findRoot(u, m);', 'Vorzeichen von f′(m) und f(m) gleich: Nullstelle links', 'signs of f′(m) and f(m) equal: root on the left'],
+    ['  return findRoot(m, o);', 'sonst rechts', 'otherwise on the right'],
+    ['}', 'Ende der Methode', 'end of the method'],
+    [''],
+    ['public double[] getRoots(double l, double r) {', 'beide Nullstellen als Array', 'both roots as an array'],
+    ['  double x = findExtremum(l, r);', 'die Extremstelle trennt die beiden Nullstellen', 'the extremum separates the two roots'],
+    ['  double[] roots = new double[2];', 'Platz für zwei Ergebnisse', 'room for two results'],
+    ['  roots[0] = findRoot(l, x);', 'linke Nullstelle in [l, x]', 'left root in [l, x]'],
+    ['  roots[1] = findRoot(x, r);', 'rechte Nullstelle in [x, r]', 'right root in [x, r]'],
+    ['  return roots;', 'Ergebnis zurückgeben', 'return the result'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  poly: [
+    ['public class PolyFun {', 'c_n·xⁿ + … + c_1·x + c_0', 'c_n·xⁿ + … + c_1·x + c_0'],
+    ['  private double[] c;', 'c[i] ist der Koeffizient von x^i', 'c[i] is the coefficient of x^i'],
+    ['  private static final double EPSILON = 1e-15;', 'Genauigkeit wie vorher', 'precision as before'],
+    [''],
+    ['  public PolyFun(double[] c) {', 'Konstruktor', 'constructor'],
+    ['    this.c = new double[c.length];', 'eigene Kopie: niemand von außen kann sie ändern', 'own copy: nobody outside can change it'],
+    ['    for (int i = 0; i < c.length; i++) this.c[i] = c[i];', 'Werte übernehmen', 'copy the values'],
+    ['  }', 'Ende des Konstruktors', 'end of the constructor'],
+    [''],
+    ['  private double value(double x) {', 'f(x) = Summe c[i]·x^i', 'f(x) = sum of c[i]·x^i'],
+    ['    double s = 0;', 'Summe beginnt bei 0', 'the sum starts at 0'],
+    ['    for (int i = 0; i < c.length; i++) s = s + c[i] * Math.pow(x, i);', 'Math.pow ist hier ausdrücklich erlaubt', 'Math.pow is explicitly allowed here'],
+    ['    return s;', 'Ergebnis', 'result'],
+    ['  }', 'Ende der Methode', 'end of the method'],
+    [''],
+    ['  private PolyFun derivative() {', 'die Ableitung ist wieder ein Polynom, Grad n − 1', 'the derivative is a polynomial again, degree n − 1'],
+    ['    double[] d = new double[c.length - 1];', 'ein Koeffizient weniger', 'one coefficient fewer'],
+    ['    for (int i = 1; i < c.length; i++) d[i - 1] = i * c[i];', '(c_i·x^i)′ = i·c_i·x^(i−1)', '(c_i·x^i)′ = i·c_i·x^(i−1)'],
+    ['    return new PolyFun(d);', 'neues Objekt, das alte bleibt unverändert', 'a new object, the old one stays unchanged'],
+    ['  }', 'Ende der Methode', 'end of the method'],
+    [''],
+    ['  private double findRoot(double u, double o, PolyFun d) {', 'wie bei SquareFun, d ist die Ableitung', 'as in SquareFun, d is the derivative'],
+    ['    double m = (u + o) / 2;', 'Mitte', 'middle'],
+    ['    double fm = value(m);', 'f(m)', 'f(m)'],
+    ['    if (o - u <= EPSILON || fm == 0 || m == u || m == o) return m;', 'fertig', 'done'],
+    ['    if ((d.value(m) > 0) == (fm > 0)) return findRoot(u, m, d);', 'gleiche Vorzeichen: links', 'same signs: left'],
+    ['    return findRoot(m, o, d);', 'sonst rechts', 'otherwise right'],
+    ['  }', 'Ende der Methode', 'end of the method'],
+    [''],
+    ['  public double[] getRoots(double l, double r) {', 'alle n Nullstellen', 'all n roots'],
+    ['    int n = c.length - 1;', 'Grad des Polynoms', 'degree of the polynomial'],
+    ['    double[] cut = new double[n + 1];', 'Trennstellen: l, die Extremstellen, r', 'cut points: l, the extrema, r'],
+    ['    cut[0] = l;', 'linker Rand', 'left end'],
+    ['    cut[n] = r;', 'rechter Rand', 'right end'],
+    ['    PolyFun d = derivative();', 'Ableitung bilden', 'build the derivative'],
+    ['    if (n > 1) {', 'ab Grad 2 gibt es Extremstellen', 'from degree 2 on there are extrema'],
+    ['      double[] ext = d.getRoots(l, r);', 'Rekursion über den Grad: Nullstellen der Ableitung', 'recursion over the degree: roots of the derivative'],
+    ['      for (int i = 0; i < n - 1; i++) cut[i + 1] = ext[i];', 'sie liegen sortiert zwischen l und r', 'they lie sorted between l and r'],
+    ['    }', 'Ende der Fallunterscheidung', 'end of the case'],
+    ['    double[] roots = new double[n];', 'Platz für n Nullstellen', 'room for n roots'],
+    ['    for (int i = 0; i < n; i++) roots[i] = findRoot(cut[i], cut[i + 1], d);', 'in jedem Stück genau eine Nullstelle', 'exactly one root in each piece'],
+    ['    return roots;', 'Ergebnis', 'result'],
+    ['  }', 'Ende der Methode', 'end of the method'],
+    ['}', 'Ende der Klasse', 'end of the class']],
+  given: [
+    ['public class MinMaxTree {', 'ein Knoten des Spielbaums (vorgegeben)', 'a node of the game tree (given)'],
+    ['  private GameState state;', 'der Spielzustand in diesem Knoten', 'the game state in this node'],
+    ['  private final boolean min;', 'true: Min (X, Computer) ist am Zug', 'true: Min (X, computer) is to move'],
+    ['  private MinMaxTree[] successors;', 'die Kinder: ein Knoten pro möglichem Zug', 'the children: one node per possible move'],
+    [''],
+    ['  public MinMaxTree(boolean min, GameState state) {', 'Konstruktor', 'constructor'],
+    ['    this.min = min;', 'wer am Zug ist', 'who is to move'],
+    ['    this.state = state;', 'welcher Zustand', 'which state'],
+    ['    this.successors = null;', 'Nachfolger sind noch nicht berechnet', 'successors are not computed yet'],
+    ['  }', 'Ende des Konstruktors', 'end of the constructor'],
+    ['  // dazu Getter: getSuccessors(), getState(), isMin()', '', '']],
+  unfold: [
+    ['public MinMaxTree unfold() {', 'eine Ebene ausklappen', 'unfold one level'],
+    ['  MinMaxTree result = new MinMaxTree(min, state);', 'neues Objekt: this bleibt unverändert', 'a new object: this stays unchanged'],
+    ['  GameState[] next = state.getSuccessors(min);', 'alle Zustände nach einem Zug des aktiven Spielers', 'all states after one move of the active player'],
+    ['  result.successors = new MinMaxTree[next.length];', 'gleich viele Kinder wie Züge', 'as many children as moves'],
+    ['  for (int i = 0; i < next.length; i++) {', 'für jeden Zug …', 'for every move …'],
+    ['    result.successors[i] = new MinMaxTree(!min, next[i]);', '… ein Kind, und dort ist der andere Spieler am Zug', '… one child, where the other player is to move'],
+    ['  }', 'Ende der Schleife', 'end of the loop'],
+    ['  return result;', 'den neuen Baum zurückgeben', 'return the new tree'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  unfoldD: [
+    ['public MinMaxTree unfold(int depth) {', 'Überladen: gleicher Name, anderer Parameter', 'overloading: same name, different parameter'],
+    ['  if (depth <= 0) {', 'Basisfall: Tiefe 0', 'base case: depth 0'],
+    ['    return new MinMaxTree(min, state);', 'nur die Wurzel, ohne Nachfolger', 'just the root, without successors'],
+    ['  }', 'Ende des Basisfalls', 'end of the base case'],
+    ['  MinMaxTree result = unfold();', 'eine Ebene mit unfold() aus Teil a', 'one level with unfold() from part a'],
+    ['  for (int i = 0; i < result.successors.length; i++) {', 'für jedes Kind …', 'for every child …'],
+    ['    result.successors[i] = result.successors[i].unfold(depth - 1);', '… rekursiv eine Ebene weniger tief ausklappen', '… unfold recursively one level less deep'],
+    ['  }', 'Ende der Schleife', 'end of the loop'],
+    ['  return result;', 'fertiger Baum bis zur Tiefe depth', 'finished tree down to depth'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  score: [
+    ['private int score() {', 'private: nur innerhalb der Klasse nutzbar', 'private: only usable inside the class'],
+    ['  if (successors == null || successors.length == 0) {', 'keine Nachfolger: Blatt des Baums', 'no successors: a leaf of the tree'],
+    ['    return state.evaluate();', '−1 Min hat gewonnen, 1 Max, 0 sonst', '−1 Min has won, 1 Max, 0 otherwise'],
+    ['  }', 'Ende des Basisfalls', 'end of the base case'],
+    ['  int best = successors[0].score();', 'Startwert: Bewertung des ersten Kindes', 'start value: score of the first child'],
+    ['  for (int i = 1; i < successors.length; i++) {', 'die übrigen Kinder', 'the remaining children'],
+    ['    if (min) best = Math.min(best, successors[i].score());', 'Min am Zug: das Kleinste zählt', 'Min to move: the smallest counts'],
+    ['    else best = Math.max(best, successors[i].score());', 'Max am Zug: das Größte zählt', 'Max to move: the largest counts'],
+    ['  }', 'Ende der Schleife', 'end of the loop'],
+    ['  return best;', 'Bewertung dieses Knotens', 'score of this node'],
+    ['}', 'Ende der Methode', 'end of the method']],
+  move: [
+    ['public MinMaxTree makeMove() {', 'besten Nachfolger zurückgeben', 'return the best successor'],
+    ['  MinMaxTree best = successors[0];', 'bisher bester: das erste Kind', 'best so far: the first child'],
+    ['  int bestScore = best.score();', 'seine Bewertung (private, aber gleiche Klasse: erlaubt)', 'its score (private, but same class: allowed)'],
+    ['  for (int i = 1; i < successors.length; i++) {', 'die übrigen Kinder vergleichen', 'compare the remaining children'],
+    ['    int s = successors[i].score();', 'Bewertung des Kindes', 'score of the child'],
+    ['    if (min ? s < bestScore : s > bestScore) {', 'Min will klein, Max will groß', 'Min wants small, Max wants large'],
+    ['      best = successors[i];', 'neuer bester Nachfolger', 'new best successor'],
+    ['      bestScore = s;', 'und seine Bewertung', 'and its score'],
+    ['    }', 'Ende der Bedingung', 'end of the condition'],
+    ['  }', 'Ende der Schleife', 'end of the loop'],
+    ['  return best;', 'bei Gleichstand bleibt der erste – erlaubt', 'on a tie the first one stays – allowed'],
+    ['}', 'Ende der Methode', 'end of the method']]
+};
+const hcode = (id, key) => cmBlock('hw-' + id, 'java', HWCODE[key]);
+
+/* ---------- step-by-step solutions ---------- */
+const HWSTEPS = {
+  a: [
+    { t: M('Den ersten Aufruf rechnen', 'Compute the first call'), p: M('sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. Das Intervall ist 4 breit, also nicht fertig. m·m = 4 ist nicht größer als x = 4, also geht es mit sqrt(m, oG, x) = sqrt(2, 4, 4) rechts weiter.', 'sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. The interval is 4 wide, so not done. m·m = 4 is not larger than x = 4, so it continues on the right with sqrt(m, oG, x) = sqrt(2, 4, 4).') },
+    { t: M('Die nächsten drei Aufrufe', 'The next three calls'), p: M('sqrt(2, 4, 4): m = 3, 9 > 4 → links: sqrt(2, 3, 4). Dann m = 2,5, 6,25 > 4 → sqrt(2, 2.5, 4). Dann m = 2,25. Die Tabelle: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2,5; 2; 3), (2,25; 2; 2,5).', 'sqrt(2, 4, 4): m = 3, 9 > 4 → left: sqrt(2, 3, 4). Then m = 2.5, 6.25 > 4 → sqrt(2, 2.5, 4). Then m = 2.25. The table: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2.5, 2, 3), (2.25, 2, 2.5).'), table: 1 },
+    { t: M('Was passiert hier?', 'What is happening here?'), p: M('Schon im ersten Aufruf ist m = 2 die exakte Wurzel. Die Methode bemerkt das aber nicht: Sie prüft nur m·m > x, und bei Gleichheit geht sie nach rechts. Danach ist uG immer 2, und das Intervall nähert sich der 2 nur noch von rechts. Erst nach 13 Aufrufen ist es höchstens 1e-3 breit; zurück kommt 2,0004883 statt 2.', 'Already in the first call, m = 2 is the exact root. But the method does not notice: it only checks m·m > x, and on equality it goes right. After that uG is always 2 and the interval only approaches 2 from the right. Only after 13 calls is it at most 1e-3 wide; the result is 2.0004883 instead of 2.') },
+    { t: M('Das Problem beheben', 'Fixing the problem'), p: M('Eine kleine Änderung genügt: Bei einem Treffer sofort aufhören. Dann liefert sqrt(0, 4, 4) nach einem Aufruf genau 2. Mit float ist == hier unproblematisch, weil 2 · 2 = 4 exakt darstellbar ist. Allgemein trifft man den Wert selten genau; dann bleibt es bei der Näherung auf ε.', 'A small change is enough: stop at once on a hit. Then sqrt(0, 4, 4) returns exactly 2 after one call. With float, == is fine here because 2 · 2 = 4 is exactly representable. In general you rarely hit the value exactly; then the approximation to ε remains.'), code: 'sqrtFix' }
+  ],
+  b: [
+    { t: M('Attribute privat machen', 'Make the attributes private'), p: M('Die Aufgabe verlangt Datenkapselung: Die Koeffizienten a, b, c sind private. Von außen kommt man nur über den Konstruktor (und die Methoden) an sie heran.', 'The task requires encapsulation: the coefficients a, b, c are private. From outside they can only be reached through the constructor (and the methods).') },
+    { t: M('Konstruktor schreiben', 'Write the constructor'), p: M('Die Parameter heißen wie die Attribute. this.a meint das Attribut des Objekts, a allein den Parameter.', 'The parameters have the same names as the attributes. this.a means the attribute of the object, a alone the parameter.'), code: 'sqClass' }
+  ],
+  c: [
+    { t: M('Die Idee in einem Satz', 'The idea in one sentence'), p: M('Wie beim Zahlenraten: Mitte m nehmen, die Steigung dm = 2am + b dort ansehen, und nur in der Hälfte weitersuchen, in der die Extremstelle liegen muss.', 'Like a guessing game: take the middle m, look at the slope dm = 2am + b there, and only keep searching in the half where the extremum must be.') },
+    { t: M('Welche Hälfte?', 'Which half?'), p: M('Ist a > 0, ist die Parabel nach oben offen (Tiefpunkt). Steigt sie bei m (dm > 0), liegt der Tiefpunkt links. Bei a < 0 ist alles umgekehrt. Zusammengefasst: gleiche Vorzeichen von a und dm → links, verschiedene → rechts. In Java: (dm > 0) == (a > 0).', 'If a > 0, the parabola opens upwards (a minimum). If it rises at m (dm > 0), the minimum is on the left. With a < 0 everything is reversed. In short: same signs of a and dm → left, different → right. In Java: (dm > 0) == (a > 0).') },
+    { t: M('Hilfsmethoden und Konstante', 'Helper methods and a constant'), p: M('Hilfsmethoden sind in dieser Aufgabe erlaubt. f(x) und f′(x) als eigene Methoden machen den Rest lesbarer und werden in Teil d wiederverwendet.', 'Helper methods are allowed in this task. f(x) and f′(x) as separate methods make the rest readable and are reused in part d.'), code: 'helpers' },
+    { t: M('Abbruchbedingungen', 'Stopping conditions'), p: M('Fertig ist die Suche, wenn das Intervall höchstens ε breit ist oder dm == 0 (genau getroffen). Dazu kommt m == l || m == r: Mit ε = 1e-15 kann es passieren, dass die Mitte zweier benachbarter double-Zahlen wieder eine der beiden ist. Ohne diese Bedingung endet die Rekursion dann nie (siehe Rechner unten, Beispiel x² − 200).', 'The search is done when the interval is at most ε wide or dm == 0 (exact hit). In addition m == l || m == r: with ε = 1e-15 it can happen that the middle of two neighbouring double numbers is one of the two again. Without this condition the recursion then never ends (see the calculator below, example x² − 200).') },
+    { t: M('Die fertige Methode', 'The finished method'), p: M('Rekursiv, nicht statisch, ohne vordefinierte Methoden.', 'Recursive, not static, without predefined methods.'), code: 'ext' }
+  ],
+  d: [
+    { t: M('Erst die Extremstelle', 'First the extremum'), p: M('Zwischen zwei Nullstellen liegt immer die Extremstelle. Mit findExtremum aus Teil c teilen wir [l, r] in [l, x] und [x, r]: In jedem Stück liegt genau eine Nullstelle.', 'The extremum always lies between the two roots. With findExtremum from part c we split [l, r] into [l, x] and [x, r]: each piece contains exactly one root.') },
+    { t: M('Eine Nullstelle per binärer Suche', 'One root by binary search'), p: M('In einem Stück mit genau einer Nullstelle: f(m) == 0 → genau getroffen. Haben f′(m) und f(m) dasselbe Vorzeichen, liegt die Nullstelle links von m, sonst rechts. Beispiel aus Abbildung 1 (x² − 4x + 3) in [2, 4]: m = 3,5 gibt f = 1,25 > 0 und f′ = 3 > 0 → links; tatsächlich liegt die Nullstelle bei 3.', 'In a piece with exactly one root: f(m) == 0 → exact hit. If f′(m) and f(m) have the same sign, the root is left of m, otherwise right. Example from figure 1 (x² − 4x + 3) in [2, 4]: m = 3.5 gives f = 1.25 > 0 and f′ = 3 > 0 → left; indeed the root is at 3.') },
+    { t: M('Zusammensetzen', 'Putting it together'), p: M('getRoots ruft findExtremum einmal und die Hilfsmethode findRoot zweimal auf. Keine pq-Formel, wie verlangt.', 'getRoots calls findExtremum once and the helper findRoot twice. No quadratic formula, as required.'), code: 'roots' }
+  ],
+  e: [
+    { t: M('Was aus d) übertragbar ist', 'What carries over from d)'), p: M('Bei der Parabel trennte die Extremstelle die zwei Nullstellen. Allgemein gilt (Satz von Rolle): Zwischen zwei benachbarten Nullstellen eines Polynoms liegt eine Nullstelle seiner Ableitung. Hat p n verschiedene Nullstellen, hat p′ n − 1 Nullstellen, und die liegen genau dazwischen.', 'For the parabola, the extremum separated the two roots. In general (Rolle’s theorem): between two neighbouring roots of a polynomial lies a root of its derivative. If p has n distinct roots, p′ has n − 1 roots, lying exactly between them.') },
+    { t: M('Rekursion über den Grad', 'Recursion over the degree'), p: M('Die Nullstellen von p′ findet man mit derselben Methode, nur einen Grad tiefer – bis Grad 1, wo es keine Extremstellen gibt. l, die Nullstellen von p′ und r zerschneiden [l, r] in n Stücke, in jedem liegt genau eine Nullstelle von p und p ist dort monoton.', 'The roots of p′ are found with the same method, just one degree lower – down to degree 1, where there are no extrema. l, the roots of p′ and r cut [l, r] into n pieces; each contains exactly one root of p, and p is monotonic there.') },
+    { t: M('Suche pro Stück', 'Search per piece'), p: M('In jedem Stück dieselbe Regel wie in d): gleiche Vorzeichen von p′(m) und p(m) → links. Math.pow ist erlaubt.', 'In each piece the same rule as in d): same signs of p′(m) and p(m) → left. Math.pow is allowed.'), code: 'poly' }
+  ],
+  h5a: [
+    { t: M('Was soll entstehen?', 'What should come out?'), p: M('Ein neuer Knoten mit demselben Zustand und demselben Spieler, darunter ein Kind pro möglichem Zug. this darf nicht verändert werden, also nicht this.successors setzen, sondern ein neues Objekt bauen.', 'A new node with the same state and the same player, with one child per possible move below it. this must not be changed, so do not set this.successors but build a new object.') },
+    { t: M('Wer ist im Kind am Zug?', 'Who is to move in the child?'), p: M('TicTacToe wird abwechselnd gespielt: Ist in der Wurzel Min am Zug, ist es in den Kindern Max, also !min.', 'TicTacToe alternates: if Min is to move at the root, it is Max in the children, so !min.') },
+    { t: M('Die fertige Methode', 'The finished method'), p: M('result.successors ist privat, aber wir sind in derselben Klasse: Zugriff erlaubt. getSuccessors(min) von GameState liefert die Zustände.', 'result.successors is private, but we are in the same class: access is allowed. getSuccessors(min) of GameState delivers the states.'), code: 'unfold' }
+  ],
+  h5b: [
+    { t: M('Rekursiv denken', 'Think recursively'), p: M('Ein Baum der Tiefe d ist: eine Ebene ausklappen (Teil a), dann jedes Kind bis zur Tiefe d − 1 ausklappen. Tiefe 0 ist nur die Wurzel.', 'A tree of depth d is: unfold one level (part a), then unfold each child to depth d − 1. Depth 0 is just the root.') },
+    { t: M('Die fertige Methode', 'The finished method'), p: M('Endet ein Spiel früher, liefert getSuccessors ein leeres Array; die Schleife läuft dann einfach nicht. Hilfsmethoden sind in dieser Aufgabe verboten, unfold() aus Teil a darf man aber benutzen.', 'If a game ends earlier, getSuccessors returns an empty array; then the loop simply does not run. Helper methods are forbidden in this task, but unfold() from part a may be used.'), code: 'unfoldD' }
+  ],
+  h5c: [
+    { t: M('Blätter bewerten', 'Score the leaves'), p: M('Ein Knoten ohne Nachfolger (null oder leeres Array) wird mit evaluate() bewertet: −1, 1 oder 0.', 'A node without successors (null or an empty array) is scored with evaluate(): −1, 1 or 0.') },
+    { t: M('Innere Knoten: Minimum oder Maximum', 'Inner nodes: minimum or maximum'), p: M('Min sucht das Kleinste, Max das Größte unter den Bewertungen der Kinder. Startwert ist das erste Kind, nicht 0 – sonst wäre z. B. ein Knoten, dessen Kinder alle −1 haben, für Max falsch mit 0 bewertet.', 'Min looks for the smallest, Max for the largest of the children’s scores. The start value is the first child, not 0 – otherwise, e.g., a node whose children all have −1 would be wrongly scored 0 for Max.') },
+    { t: M('Die fertige Methode', 'The finished method'), p: M('Math.min und Math.max sind ausdrücklich erlaubt.', 'Math.min and Math.max are explicitly allowed.'), code: 'score' }
+  ],
+  h5d: [
+    { t: M('Bestes Kind suchen', 'Look for the best child'), p: M('Wie in score(), aber wir merken uns das Kind selbst, nicht nur die Zahl. Min nimmt die kleinste, Max die größte Bewertung. Bei Gleichstand ist jedes optimale Kind erlaubt.', 'As in score(), but we remember the child itself, not just the number. Min takes the smallest, Max the largest score. On a tie any optimal child is allowed.') },
+    { t: M('Die fertige Methode', 'The finished method'), p: M('Ein Durchlauf über die Kinder; score() pro Kind nur einmal aufrufen spart Zeit, weil score() den ganzen Teilbaum durchläuft.', 'One pass over the children; calling score() only once per child saves time, because score() goes through the whole subtree.'), code: 'move' }
+  ]
+};
+const HWS = {};
+function hwSol(id) {
+  const steps = HWSTEPS[id], k = HWS[id] || 0, n = steps.length;
+  if (!k) return `<div class="hws" data-hws="${id}"><button type="button" class="btn" data-hwa="next">${esc(hwt('show'))}</button></div>`;
+  const items = steps.slice(0, k).map((s, i) => `<li class="hws-i"><b>${esc(tx(s.t))}</b><p>${esc(tx(s.p))}</p>${s.table ? hwTableSol() : ''}${s.code ? hcode(id + '-' + i, s.code) : ''}</li>`).join('');
+  return `<div class="hws" data-hws="${id}"><ol class="hws-l">${items}</ol><div class="row">${k < n ? `<button type="button" class="btn primary" data-hwa="next">${esc(hwt('next'))} (${k + 1}/${n})</button><button type="button" class="btn ghost" data-hwa="all">${esc(hwt('all'))}</button>` : ''}<button type="button" class="btn ghost" data-hwa="hide">${esc(hwt('hide'))}</button><span class="small muted">${esc(hwt('step', { i: k, n }))}</span></div></div>`;
+}
+
+/* ---------- part a: float trace + self-check table ---------- */
+const f32 = Math.fround;
+function sqrtTrace(uG, oG, x) {
+  const rows = [], eps = f32(1e-3);
+  for (let i = 0; i < 100; i++) {
+    const m = f32(f32(uG + oG) / 2); rows.push({ m, uG, oG });
+    if (f32(oG - uG) <= eps) return { rows, res: m };
+    if (f32(m * m) > x) oG = m; else uG = m;
+  }
+  return { rows, res: NaN };
+}
+const hwNum = v => { const s = String(+v.toPrecision(8)); return lang === 'de' ? s.replace('.', ',') : s; };
+const HWA = { vals: {}, res: null };
+function hwTable() {
+  const T = sqrtTrace(0, 4, 4).rows.slice(0, 4);
+  const cell = (i, k) => { const id = k + i, v = HWA.vals[id] ?? '', r = HWA.res && HWA.res[id]; return `<td><input class="mono hw-in ${r === true ? 'yes' : r === false ? 'no' : ''}" data-hwin="${id}" value="${esc(v)}" inputmode="decimal" autocomplete="off" aria-label="${k} ${i + 1}">${r === false ? `<span class="small muted">${esc(hwt('expected'))} ${hwNum(T[i][k])}</span>` : ''}</td>`; };
+  const ok = HWA.res ? Object.values(HWA.res).filter(Boolean).length : null;
+  return `<p class="small muted">${esc(hwt('fill'))}</p><div class="scroll"><table class="hw-t"><thead><tr><th>${esc(hwt('call'))}</th><th>m</th><th>uG</th><th>oG</th></tr></thead><tbody>${T.map((_, i) => `<tr><th>${i === 0 ? 'sqrt(0, 4, 4)' : (lang === 'de' ? i + '. rekursiv' : 'recursive ' + i)}</th>${cell(i, 'm')}${cell(i, 'uG')}${cell(i, 'oG')}</tr>`).join('')}</tbody></table></div>
+    <div class="row"><button type="button" class="btn primary" data-hwa="tcheck">${esc(hwt('check'))}</button>${ok !== null ? `<span class="lxbadge ${ok === 12 ? 'full' : ok ? 'part' : 'zero'}">${ok} / 12 ${esc(hwt('ok'))}</span>` : ''}</div>`;
+}
+function hwTableSol() { const T = sqrtTrace(0, 4, 4); return `<div class="scroll"><table class="hw-t sol"><thead><tr><th>${esc(hwt('call'))}</th><th>m</th><th>uG</th><th>oG</th><th>m·m &gt; 4?</th></tr></thead><tbody>${T.rows.slice(0, 4).map((r, i) => `<tr><th>${i + 1}</th><td>${hwNum(r.m)}</td><td>${hwNum(r.uG)}</td><td>${hwNum(r.oG)}</td><td>${f32(r.m * r.m) > 4 ? (lang === 'de' ? 'ja → links' : 'yes → left') : (lang === 'de' ? 'nein → rechts' : 'no → right')}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(lang === 'de' ? `Insgesamt ${T.rows.length} Aufrufe, Ergebnis ${hwNum(T.res)}.` : `${T.rows.length} calls in total, result ${hwNum(T.res)}.`)}</p>`; }
+function hwTableCheck() {
+  const T = sqrtTrace(0, 4, 4).rows.slice(0, 4), res = {};
+  T.forEach((r, i) => ['m', 'uG', 'oG'].forEach(k => { const v = parseFloat(String(HWA.vals[k + i] ?? '').replace(',', '.').trim()); res[k + i] = Math.abs(v - r[k]) < 1e-9; }));
+  HWA.res = res;
+}
+
+/* ---------- binary-search calculator (same double arithmetic as Java) ---------- */
+const HWB = { coef: '1, -4, 3', l: '0', r: '4', mode: 'roots', guard: true, out: null };
+const HWB_PRE = [
+  ['x² − 4x + 3', '1, -4, 3', 0, 4, M('Abbildung 1', 'figure 1')], ['2x² − 3x − 4', '2, -3, -4', -5, 5, ''], ['−x² + 2x + 1', '-1, 2, 1', -10, 10, 'a < 0'],
+  ['x² − 200', '1, 0, -200', -20, 20, M('Falle ohne Schutz', 'trap without guard')], ['x³ − 6x² + 11x − 6', '1, -6, 11, -6', 0, 5, 'Bonus'], ['x⁵ − 5x³ + 4x', '1, 0, -5, 0, 4, 0', -3, 3, 'Bonus']
+];
+function polyV(c, x) { let s = 0; for (let i = 0; i < c.length; i++) s = s + c[i] * Math.pow(x, i); return s; }
+function polyD(c) { const d = []; for (let i = 1; i < c.length; i++) d[i - 1] = i * c[i]; return d; }
+function hwRun() {
+  const B = HWB, cs = B.coef.split(/[,;\s]+/).filter(Boolean).map(Number), l = Number(String(B.l).replace(',', '.')), r = Number(String(B.r).replace(',', '.'));
+  if (!cs.length || cs.some(isNaN) || isNaN(l) || isNaN(r) || !(l < r) || cs[0] === 0) return { err: hwt('bad') };
+  const c = cs.slice().reverse(), n = c.length - 1;
+  if (n < 1 || n > 5) return { err: hwt('deg') };
+  if (B.mode === 'ext' && n !== 2) return { err: hwt('extonly') };
+  const EPS = 1e-15, calls = [], LIM = 7000; let overflow = false;
+  const quad = n === 2, [c0, c1, c2] = c;
+  const val = (cc, x) => cc.length === 3 && quad && cc === c ? c2 * x * x + c1 * x + c0 : polyV(cc, x);
+  const ext = (lo, hi) => { // SquareFun.findExtremum
+    for (let k = 0; ; k++) { const m = (lo + hi) / 2, dm = 2 * c2 * m + c1; let why = null;
+      if (hi - lo <= EPS) why = 'small'; else if (dm === 0) why = 'exact'; else if (B.guard && (m === lo || m === hi)) why = 'stuck';
+      if (calls.length < LIM) calls.push({ f: 'findExtremum', u: lo, o: hi, m, v: dm, vl: "f′(m)", d: why || ((dm > 0) === (c2 > 0) ? 'left' : 'right') });
+      if (why) return m; if (k > LIM) { overflow = true; return NaN; }
+      if ((dm > 0) === (c2 > 0)) hi = m; else lo = m; } };
+  const root = (cc, dd, lo, hi, name) => {
+    for (let k = 0; ; k++) { const m = (lo + hi) / 2, fm = val(cc, m); let why = null;
+      if (hi - lo <= EPS) why = 'small'; else if (fm === 0) why = 'exact'; else if (B.guard && (m === lo || m === hi)) why = 'stuck';
+      const left = (polyV(dd, m) > 0) === (fm > 0);
+      if (calls.length < LIM) calls.push({ f: name, u: lo, o: hi, m, v: fm, vl: 'f(m)', d: why || (left ? 'left' : 'right') });
+      if (why) return m; if (k > LIM) { overflow = true; return NaN; }
+      if (left) hi = m; else lo = m; } };
+  let result;
+  if (B.mode === 'ext') result = [ext(l, r)];
+  else if (quad) { const x = ext(l, r); result = overflow ? [] : [root(c, polyD(c), l, x, 'findRoot'), overflow ? NaN : root(c, polyD(c), x, r, 'findRoot')]; }
+  else {
+    const rootsOf = cc => { // PolyFun.getRoots, recursive over the degree
+      const deg = cc.length - 1, cut = [l]; const d = polyD(cc);
+      if (deg > 1) cut.push(...rootsOf(d)); cut.push(r);
+      const out = []; for (let i = 0; i < deg && !overflow; i++) out.push(root(cc, d, cut[i], cut[i + 1], deg === n ? 'findRoot' : `findRoot (p${"′".repeat(n - deg)})`)); return out; };
+    result = rootsOf(c);
+  }
+  const okPre = !overflow && result.length && result.every((x, i) => isFinite(x) && (i === 0 || x > result[i - 1]) && (B.mode === 'ext' || Math.abs(polyV(c, x)) < 1e-6 * Math.max(1, ...c.map(Math.abs))));
+  return { calls, result, overflow, c, l, r, okPre };
+}
+function hwPlot(R) {
+  const W = 560, H = 220, P = 26, c = R.c, l = R.l, r = R.r, N = 240;
+  const xs = Array.from({ length: N + 1 }, (_, i) => l + (r - l) * i / N), ys = xs.map(x => polyV(c, x));
+  const pts = [...ys, 0, ...(R.result || []).map(x => polyV(c, x))].filter(isFinite).sort((a, b) => a - b);
+  let lo = pts[Math.floor(pts.length * 0.04)], hi = pts[Math.ceil(pts.length * 0.96) - 1]; if (hi - lo < 1e-9) { lo -= 1; hi += 1; } const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  const X = x => P + (x - l) / (r - l) * (W - 2 * P), Y = y => H - P - (Math.min(hi, Math.max(lo, y)) - lo) / (hi - lo) * (H - 2 * P);
+  const path = xs.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join('');
+  const zero = lo < 0 && hi > 0 ? `<line class="hp-ax" x1="${P}" x2="${W - P}" y1="${Y(0)}" y2="${Y(0)}"/>` : '';
+  const dots = (R.result || []).filter(isFinite).map(x => `<circle class="hp-pt" cx="${X(x)}" cy="${Y(polyV(c, x))}" r="5"/>`).join('');
+  return `<svg class="hw-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(hwt('fun'))}">${zero}<line class="hp-ax" x1="${P}" x2="${P}" y1="${P / 2}" y2="${H - P}"/><path class="hp-f" d="${path}"/>${dots}<text class="hp-t" x="${P}" y="${H - 6}">${hwNum(l)}</text><text class="hp-t" x="${W - P}" y="${H - 6}" text-anchor="end">${hwNum(r)}</text></svg>`;
+}
+function hwCalc() {
+  const el = document.getElementById('hw-calc'); if (!el) return;
+  const B = HWB, R = B.out || (B.out = hwRun());
+  const decT = d => hwt({ left: 'left', right: 'right', small: 'small', exact: 'exact', stuck: 'stuck' }[d]);
+  const num = v => String(v);
+  let table = '';
+  if (!R.err) {
+    const rows = R.calls, show = rows.length > 14 ? [...rows.slice(0, 9).map((x, i) => [x, i]), null, ...rows.slice(-4).map((x, i) => [x, rows.length - 4 + i])] : rows.map((x, i) => [x, i]);
+    table = `<div class="scroll"><table class="hw-t calc"><thead><tr><th>#</th><th>${esc(lang === 'de' ? 'Methode' : 'method')}</th><th>${esc(lang === 'de' ? 'links' : 'left')}</th><th>${esc(lang === 'de' ? 'rechts' : 'right')}</th><th>m</th><th>${esc(lang === 'de' ? 'Wert' : 'value')}</th><th>${esc(hwt('dec'))}</th></tr></thead><tbody>${show.map(e => e ? `<tr class="${['small', 'exact', 'stuck'].includes(e[0].d) ? 'end' : ''}"><td>${e[1] + 1}</td><td class="mono">${esc(e[0].f)}</td><td class="mono">${num(e[0].u)}</td><td class="mono">${num(e[0].o)}</td><td class="mono">${num(e[0].m)}</td><td class="mono">${esc(e[0].vl)} = ${num(e[0].v)}</td><td>${esc(decT(e[0].d))}</td></tr>` : `<tr><td colspan="7" class="muted">${esc(hwt('more', { n: rows.length - 13 }))}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  el.innerHTML = `<div class="hw-pre">${HWB_PRE.map(([t, cf, l, r, note], i) => `<button type="button" class="gl-chip ${B.coef === cf && +B.l === l && +B.r === r ? 'on' : ''}" data-hwpre="${i}">${esc(t)}${note ? ` <span class="muted">· ${esc(tx(note))}</span>` : ''}</button>`).join('')}</div>
+    <div class="hw-form"><label class="f"><span>${esc(hwt('coef'))}</span><input class="mono" data-hwb="coef" value="${esc(B.coef)}" autocomplete="off" spellcheck="false"></label>
+      <label class="f"><span>l</span><input class="mono" data-hwb="l" value="${esc(B.l)}" inputmode="decimal"></label><label class="f"><span>r</span><input class="mono" data-hwb="r" value="${esc(B.r)}" inputmode="decimal"></label>
+      <div class="dl-seg" role="radiogroup" aria-label="${esc(lang === 'de' ? 'Was suchen?' : 'What to find?')}"><button type="button" role="radio" aria-checked="${B.mode === 'ext'}" class="${B.mode === 'ext' ? 'on' : ''}" data-hwmode="ext">${esc(hwt('ext'))}</button><button type="button" role="radio" aria-checked="${B.mode === 'roots'}" class="${B.mode === 'roots' ? 'on' : ''}" data-hwmode="roots">${esc(hwt('roots'))}</button></div>
+      <label class="cmsw"><input type="checkbox" role="switch" data-hwguard ${B.guard ? 'checked' : ''}><span class="sw" aria-hidden="true"></span><span>${esc(hwt('guard'))}</span></label>
+      <button type="button" class="btn primary" data-hwa="run">${esc(hwt('run'))}</button></div>
+    ${R.err ? `<div class="fb bad">${esc(R.err)}</div>` : `
+    <div class="hw-res">${hwPlot(R)}<div class="fb ${R.overflow ? 'bad' : R.okPre ? 'ok' : 'info'}"><span class="lab">${esc(hwt('res'))}</span><span>${R.overflow ? esc(hwt('so', { n: R.calls.length })) : `<span class="mono">${R.result.map(x => String(x)).join(' · ')}</span> · ${R.calls.length} ${esc(hwt('calls'))}${R.okPre ? '' : ' · ' + esc(hwt('noroots'))}`}</span></div></div>
+    ${table}`}`;
+}
+
+/* ---------- HA 5: figure 2 and a playable game ---------- */
+const TT_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const ttWin = b => { for (const L of TT_LINES) if (b[L[0]] !== ' ' && b[L[0]] === b[L[1]] && b[L[1]] === b[L[2]]) return b[L[0]]; return ' '; };
+const ttSucc = (b, min) => ttWin(b) !== ' ' ? [] : [...Array(9).keys()].filter(i => b[i] === ' ').map(i => { const c = b.split(''); c[i] = min ? 'X' : 'O'; return c.join(''); });
+const ttEval = b => { const w = ttWin(b); return w === 'X' ? -1 : w === 'O' ? 1 : 0; };
+const TTM = new Map();
+function ttScore(b, min) { const k = b + min; if (TTM.has(k)) return TTM.get(k); const s = ttSucc(b, min); const v = !s.length ? ttEval(b) : s.reduce((acc, x) => { const y = ttScore(x, !min); return acc === null ? y : min ? Math.min(acc, y) : Math.max(acc, y); }, null); TTM.set(k, v); return v; }
+const ttBoard = (b, cls, extra) => `<div class="tt ${cls || ''}" role="img" aria-label="${esc(b.split('').map(c => c === ' ' ? '·' : c).join(''))}">${b.split('').map((c, i) => `<span class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}">${c === ' ' ? (extra ? extra(i) : '') : c}</span>`).join('')}</div>`;
+const HWF2 = { root: 'X XXXOOO ', a: 'XOXXXOOO ', b: 'X XXXOOOO', a1: 'XOXXXOOOX' };
+const HWF2S = [
+  M('Tiefe 0: In der Wurzel ist Max (O) am Zug. Frei sind oben Mitte und unten rechts.', 'Depth 0: at the root, Max (O) is to move. Top middle and bottom right are free.'),
+  M('unfold(): ein Kind pro freiem Feld. In den Kindern ist Min (X) am Zug – das ist das !min im Code.', 'unfold(): one child per free square. In the children Min (X) is to move – that is the !min in the code.'),
+  M('unfold(2): auch die Kinder bekommen Nachfolger. Rechts hat O schon gewonnen: getSuccessors liefert ein leeres Array, dort hört der Baum auf.', 'unfold(2): the children get successors too. On the right, O has already won: getSuccessors returns an empty array, the tree ends there.'),
+  M('score() an den Blättern mit evaluate(): Links unten hat X gewonnen → −1. Rechts hat O gewonnen → +1.', 'score() at the leaves with evaluate(): bottom left, X has won → −1. On the right, O has won → +1.'),
+  M('Linkes Kind: Min ist am Zug, also das Minimum seiner Kinder: min(−1) = −1.', 'Left child: Min is to move, so the minimum of its children: min(−1) = −1.'),
+  M('Wurzel: Max ist am Zug, also max(−1, +1) = +1. Die Wurzel hat Bewertung 1 – Max kann sofort gewinnen.', 'Root: Max is to move, so max(−1, +1) = +1. The root has score 1 – Max can win at once.'),
+  M('makeMove(): Max wählt das Kind mit der größten Bewertung, also rechts: O unten rechts gewinnt.', 'makeMove(): Max chooses the child with the largest score, so the right one: O bottom right wins.')
+];
+const HWF = { i: 0 };
+function hwFig() {
+  const el = document.getElementById('hw-fig'); if (!el) return;
+  const de = lang === 'de', i = HWF.i, sc = (k, v) => i >= v ? `<span class="tt-sc">${k}</span>` : '';
+  const node = (b, who, show, score, cls) => show ? `<div class="tt-n ${cls || ''}">${ttBoard(b)}<span class="tt-who">${who}</span>${score || ''}</div>` : '<div class="tt-n ghost"></div>';
+  el.innerHTML = `<div class="tst-bar"><button type="button" class="btn ghost" data-hwf="first" ${i === 0 ? 'disabled' : ''}>⏮</button><button type="button" class="btn" data-hwf="prev" ${i === 0 ? 'disabled' : ''}>← ${esc(lang === 'de' ? 'Zurück' : 'Back')}</button><button type="button" class="btn primary" data-hwf="next" ${i >= HWF2S.length - 1 ? 'disabled' : ''}>${esc(lang === 'de' ? 'Weiter' : 'Next')} →</button><span class="small muted">${esc(hwt('step', { i: i + 1, n: HWF2S.length }))}</span></div>
+    <div class="fb info" aria-live="polite">${esc(tx(HWF2S[i]))}</div>
+    <div class="tt-tree">
+      <div class="tt-lv">${node(HWF2.root, de ? 'Tiefe 0 · Max (O) am Zug' : 'depth 0 · Max (O) to move', true, sc('+1', 5), i === 6 ? 'pick-root' : '')}</div>
+      <div class="tt-lv two">${node(HWF2.a, de ? 'O spielt oben Mitte · Min (X) am Zug' : 'O plays top middle · Min (X) to move', i >= 1, sc('−1', 4), '')}${node(HWF2.b, de ? 'O spielt unten rechts · O gewinnt' : 'O plays bottom right · O wins', i >= 1, sc('+1', 3), i === 6 ? 'pick' : '')}</div>
+      <div class="tt-lv two">${node(HWF2.a1, de ? 'X spielt unten rechts · X gewinnt' : 'X plays bottom right · X wins', i >= 2, sc('−1', 3), '')}<div class="tt-n ghost"></div></div>
+    </div>`;
+}
+const HWG = { b: '         ', turn: 'o', hints: false };
+function hwGame() {
+  const el = document.getElementById('hw-game'); if (!el) return;
+  const G = HWG, w = ttWin(G.b), full = !G.b.includes(' '), over = w !== ' ' || full;
+  const status = w === 'O' ? hwt('win_o') : w === 'X' ? hwt('win_x') : full ? hwt('draw') : G.turn === 'o' ? hwt('yturn') : hwt('cturn');
+  const hint = i => G.hints && !over && G.turn === 'o' ? (() => { const c = G.b.split(''); c[i] = 'O'; const v = ttScore(c.join(''), true); return `<i class="tt-h ${v > 0 ? 'p' : v < 0 ? 'm' : ''}">${v > 0 ? '+1' : v < 0 ? '−1' : '0'}</i>`; })() : '';
+  el.innerHTML = `<p class="small muted">${esc(hwt('you'))}</p>
+    <div class="tt-game"><div class="tt big" role="grid">${G.b.split('').map((c, i) => `<button type="button" class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}" data-tt="${i}" ${c !== ' ' || over || G.turn !== 'o' ? 'disabled' : ''} aria-label="${i + 1}: ${c === ' ' ? (lang === 'de' ? 'frei' : 'free') : c}">${c === ' ' ? hint(i) : c}</button>`).join('')}</div>
+      <div class="tt-side"><div class="fb ${w === 'O' ? 'ok' : w === 'X' ? 'bad' : 'info'}" aria-live="polite">${esc(status)}</div>
+      <label class="cmsw"><input type="checkbox" role="switch" data-tthint ${G.hints ? 'checked' : ''}><span class="sw" aria-hidden="true"></span><span>${esc(hwt('hints'))}</span></label>
+      ${G.hints ? `<p class="small muted">${esc(hwt('hintx'))}</p>` : ''}
+      <div class="row"><button type="button" class="btn" data-ttnew="o">${esc(hwt('newgame'))}</button><button type="button" class="btn ghost" data-ttnew="x">${esc(hwt('cpu'))}</button></div></div></div>`;
+}
+function ttCpu() { // makeMove() for Min: first successor with the smallest score
+  const s = ttSucc(HWG.b, true); if (!s.length) return;
+  let best = s[0], bs = ttScore(best, false);
+  for (let i = 1; i < s.length; i++) { const v = ttScore(s[i], false); if (v < bs) { best = s[i]; bs = v; } }
+  HWG.b = best; HWG.turn = 'o';
+}
+
+/* ---------- render + events ---------- */
+function renderHW() {
+  document.querySelectorAll('[data-hwsol]').forEach(el => { el.innerHTML = hwSol(el.dataset.hwsol); });
+  document.querySelectorAll('[data-hwcode]').forEach(el => { el.innerHTML = hcode(el.dataset.hwcode, el.dataset.hwcode); });
+  const t = document.getElementById('hw-table'); if (t) t.innerHTML = hwTable();
+  hwCalc(); hwFig(); hwGame();
+}
+function initHW() {
+  const v = document.getElementById('view-homework'); if (!v) return;
+  v.addEventListener('click', e => {
+    const a = e.target.closest('[data-hwa]');
+    if (a) {
+      const act = a.dataset.hwa, box = a.closest('[data-hws]');
+      if (box) { const id = box.dataset.hws; HWS[id] = act === 'next' ? (HWS[id] || 0) + 1 : act === 'all' ? HWSTEPS[id].length : 0; const host = box.parentElement; host.innerHTML = hwSol(id); host.querySelector(act === 'hide' ? '[data-hwa="next"]' : '[data-hwa="next"], [data-hwa="hide"]')?.focus({ preventScroll: true }); if (act !== 'hide') { const items = host.querySelectorAll('.hws-i'); items[items.length - 1]?.classList.add('fresh'); } return; }
+      if (act === 'tcheck') { v.querySelectorAll('[data-hwin]').forEach(i => { HWA.vals[i.dataset.hwin] = i.value; }); hwTableCheck(); document.getElementById('hw-table').innerHTML = hwTable(); try { const ok = Object.values(HWA.res).every(Boolean); stRecord('java-trace', ok, null); } catch (er) {} return; }
+      if (act === 'run') { v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.out = null; hwCalc(); return; }
+    }
+    const p = e.target.closest('[data-hwpre]'); if (p) { const [, cf, l, r] = HWB_PRE[+p.dataset.hwpre]; Object.assign(HWB, { coef: cf, l: String(l), r: String(r), out: null }); if (cf.split(',').length !== 3) HWB.mode = 'roots'; hwCalc(); return; }
+    const md = e.target.closest('[data-hwmode]'); if (md) { v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.mode = md.dataset.hwmode; HWB.out = null; hwCalc(); return; }
+    const f = e.target.closest('[data-hwf]'); if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
+    const tt = e.target.closest('[data-tt]'); if (tt) { const c = HWG.b.split(''); c[+tt.dataset.tt] = 'O'; HWG.b = c.join(''); HWG.turn = 'x'; hwGame(); setTimeout(() => { if (ttWin(HWG.b) === ' ' && HWG.b.includes(' ')) ttCpu(); else HWG.turn = 'o'; hwGame(); document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); }, 350); return; }
+    const nw = e.target.closest('[data-ttnew]'); if (nw) { HWG.b = '         '; HWG.turn = 'o'; if (nw.dataset.ttnew === 'x') ttCpu(); hwGame(); return; }
+  });
+  v.addEventListener('change', e => {
+    if (cmToggle(e)) return;
+    if (e.target.closest('[data-hwguard]')) { HWB.guard = e.target.checked; v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.out = null; hwCalc(); return; }
+    if (e.target.closest('[data-tthint]')) { HWG.hints = e.target.checked; hwGame(); document.querySelector('[data-tthint]')?.focus(); }
+  });
+  v.addEventListener('input', e => { const i = e.target.closest('[data-hwin]'); if (i) HWA.vals[i.dataset.hwin] = i.value; });
+  v.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-hwb]')) { e.preventDefault(); v.querySelector('[data-hwa="run"]').click(); } });
+}
