@@ -548,7 +548,7 @@ body.touring{overflow:hidden}
 .gl-m{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--display);font-size:13px}
 .gl-m a{color:var(--accent);text-decoration:none;font-weight:600}
 .gl-tag{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;color:var(--tc,var(--muted));background:color-mix(in srgb,var(--tc,var(--muted)) 12%,transparent)}
-.gl-tag.k-gen{--tc:var(--muted)}
+.gl-tag.k-gen{--tc:var(--muted)}.gl-tag.k-tree{--tc:#1F7A8C}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* exam hub print card */
 .print-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px dashed var(--rule);border-radius:14px;padding:12px 16px;margin:14px 0 6px;max-width:980px}
@@ -945,6 +945,64 @@ footer a{color:var(--muted)}
 .hs-steps code{font-family:var(--mono);font-size:14px;background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .hs-eq{font-family:var(--mono);color:var(--accent)}
 @media (max-width:760px){.sld-grid{grid-template-columns:minmax(0,1fr)}.sld-prog{position:static}.sld-q .row{flex-wrap:wrap}.sld-q .row .btn{width:100%}}
+/* ===== Bäume / trees ===== */
+.tv-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 8px;display:flex;justify-content:center}
+.tv-empty{padding:22px}
+svg.tv{width:100%;height:auto;display:block;overflow:visible}
+.tv .te{stroke:var(--muted);stroke-width:1.6}
+.tv .te.nil{stroke-dasharray:3 3;stroke-width:1.2;opacity:.7}
+.tv .tnil{fill:var(--ink);opacity:.75}
+.tv .tn circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;transition:fill .2s,stroke .2s}
+.tv .tn text{font-family:var(--mono);font-size:14px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+.tv .tn text.tlab{font-size:11px;font-weight:600;fill:var(--accent)}
+.tv .tn[data-tk]{cursor:pointer}.tv .tn[data-tk]:hover circle{stroke:var(--accent)}
+.tv .tn[data-tk]:focus{outline:none}.tv .tn[data-tk]:focus-visible circle{stroke:var(--accent);stroke-width:3}
+.tv .tn.cur circle{fill:var(--accent);stroke:var(--accent)}.tv .tn.cur text:not(.tlab){fill:var(--accent-ink)}
+.tv .tn.path circle{fill:var(--accent-soft);stroke:var(--accent)}
+.tv .tn.vis circle{fill:var(--code-bg);stroke:var(--muted)}.tv .tn.vis text:not(.tlab){fill:var(--muted)}
+.tv .tn.new circle{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.4}
+.tv .tn.bad circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:2.4}
+.tv .tn.op circle{fill:var(--accent-soft)}
+.tv .tn.rb-b circle{fill:var(--ink);stroke:var(--ink)}.tv .tn.rb-b text:not(.tlab){fill:var(--paper)}
+.tv .tn.rb-r circle{fill:var(--brick);stroke:var(--brick)}.tv .tn.rb-r text:not(.tlab){fill:#fff}
+.tv .tn.rb-b.bad circle,.tv .tn.rb-r.bad circle{stroke:var(--warn);stroke-width:4}
+.tw-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.tw-grid{grid-template-columns:minmax(0,1fr)}}
+.tw-info{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px;min-height:100%}
+.tw-dl{display:grid;gap:6px;margin:0}.tw-dl>div{display:grid;grid-template-columns:150px 1fr;gap:8px;font-size:16px}.tw-dl dt{color:var(--muted);font-size:14px;padding-top:2px}.tw-dl dd{margin:0}
+.tdefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px 18px;margin:0}
+.tdefs>div{border-left:3px solid var(--accent);padding:4px 0 4px 12px}.tdefs dt{font-family:var(--display);font-weight:600;font-size:16px}.tdefs dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.tfig{margin:0;display:grid;gap:8px}
+.tcalc{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px}.tcalc h3{font-size:17px}
+.tc-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tc-ctrl .gl-chip{font-family:var(--mono);font-weight:400;font-size:12.5px}
+.tc-bars{display:grid;gap:10px}.tc-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px}
+.tc-row b{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.tc-bar{display:block;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}.tc-bar>span{display:block;height:100%;background:var(--muted)}.tc-bar>span.acc{background:var(--accent)}
+.cards.four{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.tst{display:grid;gap:10px;min-width:0}
+.tst-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tst-x{min-height:3.2em}
+.tst-out{font-size:16px}.tst-out .mono{font-size:15px;letter-spacing:.04em}
+.pg-ctrl .sld-q{flex:1 1 100%}.pg-ctrl .sld-q .row{flex-wrap:wrap}.pg-ctrl .sld-q input{flex:1 1 160px}
+.harr{display:flex;flex-wrap:wrap;gap:4px}
+.hc{display:grid;justify-items:center;min-width:38px;padding:4px 6px 2px;border:1.5px solid var(--rule);border-radius:8px;background:var(--surface)}
+.hc b{font-family:var(--mono);font-size:15px}.hc i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.hc.cur{background:var(--accent);border-color:var(--accent)}.hc.cur b,.hc.cur i{color:var(--accent-ink)}
+.hc.bad{background:var(--bad-soft);border-color:var(--bad)}.hc.new{background:var(--ok-soft);border-color:var(--ok)}.hc.path{background:var(--accent-soft);border-color:var(--accent)}
+.tcode{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}.tcode>div{display:grid;gap:8px;align-content:start;min-width:0}.tcode h3{font-size:17px}.tcode pre.code{font-size:13px}
+.tex-lvl{display:grid;gap:12px;margin-top:18px}
+.tex-lh{display:grid;gap:2px;border-left:4px solid var(--accent);padding-left:12px}.tex-ln{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.tex-src{font-family:var(--display);font-size:12.5px;color:var(--muted);border:1px dashed var(--rule);padding:1px 8px;border-radius:999px}
+.tex-seq{background:var(--code-bg);padding:2px 8px;border-radius:6px;font-size:15px;line-height:1.9}
+.tex-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:760px){.tex-2{grid-template-columns:minmax(0,1fr)}}
+.tex-2 pre.code{font-size:13px}
+.tex-stack{display:grid;gap:12px}.tex-stack pre.code{font-size:13px}
+.tex .lxf input.tex-short{max-width:180px}
+.tex-fs{border:0;padding:0;margin:0;min-width:0}.tex-fs legend{padding:0;margin-bottom:6px;font-size:15px}
+.tex-mc{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.tex-sol{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:12px}.tex-sol>.lab{font-family:var(--display);font-weight:600}
+.tex .rep-link{margin-left:auto}
 </style>
 </head>
 <body data-lang="de">
@@ -971,6 +1029,7 @@ footer a{color:var(--muted)}
       <a href="#java" data-view="java">Java</a>
       <a href="#haskell" data-view="haskell">Haskell</a>
       <a href="#prolog" data-view="prolog">Prolog</a>
+      <a href="#trees" data-view="trees"><span class="de">Bäume</span><span class="en">Trees</span></a>
       <a href="#hoare" data-view="hoare"><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
       <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
       <a href="#exam" data-view="exam"><span class="de">Klausur</span><span class="en">Exam</span></a>
@@ -999,7 +1058,7 @@ footer a{color:var(--muted)}
       <div class="mod live">
         <div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
         <p><span class="de">Drei Paradigmen und die Einführung in die Programmverifikation. Für jede Sprache gibt es eine eigene Seite, für den Hoare-Kalkül Lektion, Übungen und Klausur-Simulation.</span><span class="en">Three paradigms plus an introduction to program verification. Each language has its own page; Hoare logic has a lesson, exercises and an exam simulation.</span></p>
-        <div class="chips"><a class="chip" href="#java">Java</a><a class="chip" href="#haskell">Haskell</a><a class="chip" href="#prolog">Prolog</a><a class="chip" href="#hoare">Hoare-Kalkül</a><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></div>
+        <div class="chips"><a class="chip" href="#java">Java</a><a class="chip" href="#haskell">Haskell</a><a class="chip" href="#prolog">Prolog</a><a class="chip" href="#trees"><span class="de">Bäume</span><span class="en">Trees</span></a><a class="chip" href="#hoare">Hoare-Kalkül</a><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></div>
         <div class="mod-cards">
           <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-XXZ5FLM" target="_blank" rel="noopener">
             <span class="mono-avatar" aria-hidden="true">JG</span>
@@ -1069,6 +1128,7 @@ footer a{color:var(--muted)}
       <h2><span><span class="de">2. Semester</span><span class="en">Semester 2</span></span><span>SS</span></h2>
       <div class="mod"><div class="mod-t"><h3>Datenstrukturen und Algorithmen</h3><span class="pill"><span class="de">geplant</span><span class="en">planned</span></span></div>
         <p><span class="de">Sortieren, Suchen, Bäume, Hashing, Graphalgorithmen. Invarianten begründen hier die Korrektheit.</span><span class="en">Sorting, searching, trees, hashing, graph algorithms. Invariants justify correctness here too.</span></p>
+        <p class="small"><a href="#trees"><span class="de">Bäume schon jetzt lernen: Suchbäume, AVL, Heaps →</span><span class="en">Learn trees now: search trees, AVL, heaps →</span></a></p>
         <a class="person-card sm tbd" href="https://online.rwth-aachen.de/" target="_blank" rel="noopener">
           <span class="mono-avatar" aria-hidden="true">?</span>
           <span class="pc-body">
@@ -1211,6 +1271,7 @@ footer a{color:var(--muted)}
       <a class="part-card accent" href="#hoare"><span class="pn">II.1.4</span><span class="pt">Hoare-Kalkül</span><span class="pd"><span class="de">Verifikation: Zusicherungen, Schleifeninvarianten, Terminierung. Teil des Java-Kapitels.</span><span class="en">Verification: assertions, loop invariants, termination. Part of the Java chapter.</span></span><span class="go"><span class="de">Lektion, Übungen, Klausur →</span><span class="en">Lesson, exercises, exam →</span></span></a>
       <a class="part-card" href="#haskell"><span class="pn">III</span><span class="pt">Haskell</span><span class="pd"><span class="de">Funktionale Programmierung: Deklarationen, Muster, Typen, Funktionen höherer Ordnung.</span><span class="en">Functional programming: declarations, patterns, types, higher-order functions.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
       <a class="part-card" href="#prolog"><span class="pn">IV</span><span class="pt">Prolog</span><span class="pd"><span class="de">Logische Programmierung: Fakten, Regeln, Anfragen, Unifikation und Resolution.</span><span class="en">Logic programming: facts, rules, queries, unification and resolution.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+      <a class="part-card" href="#trees"><span class="pn">II.3 · III · IV</span><span class="pt"><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Querschnittsthema: rekursive Datenstrukturen in allen drei Sprachen, dazu Suchbäume und Heaps für DSAL.</span><span class="en">Cross-cutting topic: recursive data structures in all three languages, plus search trees and heaps for DSAL.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
     </div>
     <p class="small muted"><span class="de">Teil I der Vorlesung führt in die Grundlagen von Programmiersprachen ein. Die Kapitelnummern folgen den öffentlich zugänglichen Vorlesungsfolien des Lehrstuhls; die aktuelle Fassung steht im Moodle-Kurs.</span><span class="en">Part I of the lecture introduces the foundations of programming languages. Chapter numbers follow the chair’s publicly available lecture slides; the current version is in the Moodle course.</span></p>
   </section>
@@ -1509,6 +1570,179 @@ Oma = renate.</pre>
     <p class="prose"><span class="de">Prolog sucht Antworten in einem Baum: Das erste Ziel wird mit einer passenden Klausel unifiziert, dann geht es in die Tiefe; scheitert ein Zweig, geht Prolog zurück und probiert die nächste Klausel. Genau diesen SLD-Baum zeichnest du in der Klausur. Hier wächst er Knoten für Knoten.</span><span class="en">Prolog searches for answers in a tree: the first goal is unified with a matching clause, then the search goes deeper; when a branch fails, Prolog goes back and tries the next clause. This is exactly the SLD tree you draw in the exam. Here it grows node by node.</span></p>
     <div id="sld" class="sld"></div>
     <div class="pager"><a class="btn" href="#haskell">← Haskell</a><a class="btn" href="#exam-prolog"><span class="de">Klausur-Training Prolog</span><span class="en">Prolog exam training</span></a><a class="btn primary" href="#hoare"><span class="de">Weiter: Hoare-Kalkül →</span><span class="en">Next: Hoare logic →</span></a></div>
+  </section>
+</section>
+
+
+<!-- ================= TREES ================= -->
+<section class="view lang-page" id="view-trees" aria-labelledby="trees-title">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#plan"><span class="de">Erstes Jahr</span><span class="en">First year</span></a><span>›</span><a href="#prog">Programmierung</a><span>›</span><span><span class="de">Bäume</span><span class="en">Trees</span></span></nav>
+  <div class="page-h">
+    <div class="kicker"><span class="de">Querschnittsthema · Programmierung und DSAL</span><span class="en">Cross-cutting topic · Programmierung and DSAL</span></div>
+    <h1 id="trees-title"><span class="de">Bäume</span><span class="en">Trees</span></h1>
+    <p class="lede"><span class="de">Ein Baum ordnet Dinge von oben nach unten: ein Anfang, dann Verzweigungen. Diese eine Idee steckt in Ordnern, Webseiten, Compilern und Datenbanken. Hier lernst du sie von Grund auf – ohne Vorwissen.</span><span class="en">A tree arranges things from top to bottom: one starting point, then branches. This single idea is inside folders, web pages, compilers and databases. Here you learn it from scratch – no prior knowledge needed.</span></p>
+    <div class="facts">
+      <span class="fact"><b>Java</b><span><span class="de">Kap. II.3: dynamische Datenstrukturen</span><span class="en">ch. II.3: dynamic data structures</span></span></span>
+      <span class="fact"><b>Haskell</b><span><span class="de">Kap. III: eigene Datentypen</span><span class="en">ch. III: user-defined data types</span></span></span>
+      <span class="fact"><b>Prolog</b><span><span class="de">Kap. IV: Terme, Suchbaum</span><span class="en">ch. IV: terms, search tree</span></span></span>
+      <span class="fact"><b>DSAL</b><span><span class="de">2. Semester: Suchbäume, Heaps</span><span class="en">semester 2: search trees, heaps</span></span></span>
+    </div>
+  </div>
+
+  <nav class="secbar" aria-label="Abschnitte · Sections">
+    <div class="secbar-in"><span class="secbar-l"><span class="de">Auf dieser Seite</span><span class="en">On this page</span></span><div class="secbar-chips"><button type="button" data-jump="trees-why"><span class="n">01</span><span class="de">Warum</span><span class="en">Why</span></button><button type="button" data-jump="trees-words"><span class="n">02</span><span class="de">Begriffe</span><span class="en">Terms</span></button><button type="button" data-jump="trees-walk"><span class="n">03</span><span class="de">Durchlaufen</span><span class="en">Traversal</span></button><button type="button" data-jump="trees-bst"><span class="n">04</span><span class="de">Suchbaum</span><span class="en">Search tree</span></button><button type="button" data-jump="trees-avl"><span class="n">05</span>AVL</button><button type="button" data-jump="trees-heap"><span class="n">06</span>Heap</button><button type="button" data-jump="trees-code"><span class="n">07</span><span class="de">Im Code</span><span class="en">In code</span></button><button type="button" data-jump="trees-ex"><span class="n">08</span><span class="de">Übungen</span><span class="en">Exercises</span></button></div><a class="secbar-exam" href="#trees-ex"><span class="de">Zu den Übungen</span><span class="en">To the exercises</span> →</a></div>
+    <div class="secbar-prog" aria-hidden="true"><span></span></div>
+  </nav>
+
+  <section class="sec" id="trees-why">
+    <div class="sec-h"><span class="num">01</span><h2><span class="de">Warum Bäume so wichtig sind</span><span class="en">Why trees matter so much</span></h2></div>
+    <div class="prose">
+      <p class="de">Du kennst Bäume längst, nur nicht unter diesem Namen: der <strong>Stammbaum</strong> einer Familie, der <strong>Spielplan</strong> eines Turniers, die <strong>Ordner</strong> auf deinem Laptop. Immer gibt es einen Anfang ganz oben, und jedes Element hängt an genau einem Element darüber.</p>
+      <p class="en">You have known trees for a long time, just not by that name: a family <strong>tree</strong>, the <strong>bracket</strong> of a tournament, the <strong>folders</strong> on your laptop. There is always one starting point at the top, and every element hangs from exactly one element above it.</p>
+      <p class="de">Informatiker zeichnen Bäume kopfüber: Die <strong>Wurzel</strong> steht oben, die <strong>Blätter</strong> unten. Bäume lösen zwei Probleme, die überall vorkommen: Sie bilden <strong>Hierarchien</strong> ab, und sie machen <strong>Suchen schnell</strong>.</p>
+      <p class="en">Computer scientists draw trees upside down: the <strong>root</strong> is at the top, the <strong>leaves</strong> at the bottom. Trees solve two problems that turn up everywhere: they represent <strong>hierarchies</strong>, and they make <strong>searching fast</strong>.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag"><span class="de">Hierarchie</span><span class="en">hierarchy</span></span><h3><span class="de">Ordner und Dateien</span><span class="en">Folders and files</span></h3><p><span class="de">Ein Ordner enthält Dateien und weitere Ordner. Der Pfad <code>/home/anna/uni/info.pdf</code> ist der Weg von der Wurzel zu einem Blatt.</span><span class="en">A folder contains files and more folders. The path <code>/home/anna/uni/info.pdf</code> is the route from the root to a leaf.</span></p></div>
+      <div class="card"><span class="tag">web</span><h3><span class="de">Jede Webseite</span><span class="en">Every web page</span></h3><p><span class="de">Der Browser liest HTML als Baum (das DOM): <code>&lt;html&gt;</code> enthält <code>&lt;body&gt;</code>, darin Absätze, darin Links. Auch JSON-Daten sind Bäume.</span><span class="en">The browser reads HTML as a tree (the DOM): <code>&lt;html&gt;</code> contains <code>&lt;body&gt;</code>, which contains paragraphs, which contain links. JSON data are trees too.</span></p></div>
+      <div class="card"><span class="tag">compiler</span><h3><span class="de">Rechnen und Übersetzen</span><span class="en">Computing and compiling</span></h3><p><span class="de">Ein Compiler liest <code>(3 + 4) × 2</code> als Baum. Ausrechnen heißt: zuerst die Kinder, dann den Knoten. Der Baum zeigt auch, warum die Klammern nötig sind.</span><span class="en">A compiler reads <code>(3 + 4) × 2</code> as a tree. Evaluating means: first the children, then the node. The tree also shows why the brackets are needed.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Suchen</span><span class="en">search</span></span><h3><span class="de">Schnell finden</span><span class="en">Finding things fast</span></h3><p><span class="de">In einem Suchbaum halbiert jeder Vergleich den Rest. Unter einer Million Namen findest du einen in etwa 20 Schritten statt einer Million.</span><span class="en">In a search tree every comparison halves what is left. Among a million names you find one in about 20 steps instead of a million.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Datenbanken</span><span class="en">databases</span></span><h3><span class="de">Index und Dateisystem</span><span class="en">Indexes and file systems</span></h3><p><span class="de">Datenbanken und Dateisysteme speichern ihre Indizes als B-Bäume: breite Bäume, die mit wenigen Festplattenzugriffen auskommen.</span><span class="en">Databases and file systems store their indexes as B-trees: wide trees that need only a few disk accesses.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">KI und Spiele</span><span class="en">AI and games</span></span><h3><span class="de">Entscheidungen</span><span class="en">Decisions</span></h3><p><span class="de">Entscheidungsbäume im maschinellen Lernen, Spielbäume beim Schach, und der Suchbaum, mit dem Prolog Antworten findet.</span><span class="en">Decision trees in machine learning, game trees in chess, and the search tree Prolog uses to find answers.</span></p></div>
+    </div>
+    <div class="tw-grid">
+      <figure class="tfig"><div id="tr-expr"></div><figcaption class="small muted"><span class="de">(3 + 4) × 2 als Baum. Die Rechenzeichen sind innere Knoten, die Zahlen Blätter. Von unten nach oben ausgerechnet: 3 + 4 = 7, dann 7 × 2 = 14.</span><span class="en">(3 + 4) × 2 as a tree. The operators are inner nodes, the numbers are leaves. Computed from the bottom up: 3 + 4 = 7, then 7 × 2 = 14.</span></figcaption></figure>
+      <div class="tcalc"><h3><span class="de">Wie viele Vergleiche braucht die Suche?</span><span class="en">How many comparisons does a search need?</span></h3><div id="tr-calc"></div></div>
+    </div>
+    <div class="fb info"><span class="lab"><span class="de">Wo dir Bäume im Studium begegnen</span><span class="en">Where you will meet trees in your studies</span></span><span><span class="de">In <a href="#java">Programmierung</a> als Java-Klassen mit Referenzen (Kap. II.3), als Haskell-Datentyp (Kap. III) und als Prolog-Term (Kap. IV); dazu der <a href="#prolog-tree">SLD-Suchbaum</a>. Im 2. Semester in Datenstrukturen und Algorithmen: Suchbäume, AVL- und Rot-Schwarz-Bäume, Heaps.</span><span class="en">In <a href="#java">Programmierung</a> as Java classes with references (ch. II.3), as a Haskell data type (ch. III) and as a Prolog term (ch. IV); plus the <a href="#prolog-tree">SLD search tree</a>. In semester 2 in Datenstrukturen und Algorithmen: search trees, AVL and red-black trees, heaps.</span></span></div>
+  </section>
+
+  <section class="sec" id="trees-words">
+    <div class="sec-h"><span class="num">02</span><h2><span class="de">Die wichtigsten Wörter</span><span class="en">The key words</span></h2></div>
+    <p class="prose"><span class="de">Tippe einen Knoten an. Rechts siehst du, wie man ihn beschreibt; sein Teilbaum wird hervorgehoben.</span><span class="en">Tap a node. On the right you see how it is described; its subtree is highlighted.</span></p>
+    <div id="tr-words"></div>
+    <dl class="tdefs">
+      <div><dt><span class="de">Knoten und Kante</span><span class="en">Node and edge</span></dt><dd><span class="de">Die Kreise sind Knoten, die Linien dazwischen Kanten.</span><span class="en">The circles are nodes, the lines between them are edges.</span></dd></div>
+      <div><dt><span class="de">Wurzel</span><span class="en">Root</span></dt><dd><span class="de">Der einzige Knoten ohne Elternknoten, ganz oben.</span><span class="en">The only node without a parent, at the very top.</span></dd></div>
+      <div><dt><span class="de">Eltern und Kinder</span><span class="en">Parent and children</span></dt><dd><span class="de">Die Knoten direkt unter einem Knoten sind seine Kinder; er ist ihr Elternknoten. Jeder Knoten außer der Wurzel hat genau einen.</span><span class="en">The nodes directly below a node are its children; it is their parent. Every node except the root has exactly one.</span></dd></div>
+      <div><dt><span class="de">Blatt und innerer Knoten</span><span class="en">Leaf and inner node</span></dt><dd><span class="de">Ein Blatt hat keine Kinder. Alle anderen Knoten sind innere Knoten.</span><span class="en">A leaf has no children. All other nodes are inner nodes.</span></dd></div>
+      <div><dt><span class="de">Teilbaum</span><span class="en">Subtree</span></dt><dd><span class="de">Ein Knoten mit allem, was darunter hängt. Jeder Teilbaum ist selbst wieder ein Baum – deshalb passt Rekursion so gut zu Bäumen.</span><span class="en">A node with everything hanging below it. Every subtree is itself a tree again – that is why recursion fits trees so well.</span></dd></div>
+      <div><dt><span class="de">Tiefe und Höhe</span><span class="en">Depth and height</span></dt><dd><span class="de">Tiefe: Kanten von der Wurzel bis zum Knoten (Wurzel: 0). Höhe: Kanten auf dem längsten Weg nach unten (Blatt: 0, leerer Baum: −1).</span><span class="en">Depth: edges from the root to the node (root: 0). Height: edges on the longest path downwards (leaf: 0, empty tree: −1).</span></dd></div>
+      <div><dt><span class="de">Binärbaum</span><span class="en">Binary tree</span></dt><dd><span class="de">Jeder Knoten hat höchstens zwei Kinder, und man unterscheidet links und rechts. Fehlt ein Kind, steht dort <code>null</code> (Java), <code>Leaf</code> (Haskell) oder <code>nil</code> (Prolog).</span><span class="en">Every node has at most two children, and left and right are distinguished. Where a child is missing there is <code>null</code> (Java), <code>Leaf</code> (Haskell) or <code>nil</code> (Prolog).</span></dd></div>
+    </dl>
+    <p class="small muted"><span class="de">Achtung: Manche Bücher zählen bei der Höhe Knoten statt Kanten. Hier zählen wir Kanten, wie im Standardlehrbuch von Cormen u. a. Steht in einer Aufgabe eine andere Definition, gilt immer die der Aufgabe.</span><span class="en">Careful: some books count nodes instead of edges for the height. Here we count edges, as in the standard textbook by Cormen et al. If a task gives another definition, the task’s definition always applies.</span></p>
+  </section>
+
+  <section class="sec" id="trees-walk">
+    <div class="sec-h"><span class="num">03</span><h2><span class="de">Einen Baum durchlaufen</span><span class="en">Walking through a tree</span></h2></div>
+    <div class="prose">
+      <p class="de">Eine Liste geht man von vorn nach hinten durch. Bei einem Baum muss man sich entscheiden, wann man einen Knoten „besucht“: bevor, zwischen oder nachdem man seine Kinder besucht. Daraus entstehen drei Reihenfolgen, dazu kommt eine vierte Ebene für Ebene.</p>
+      <p class="en">You walk through a list from front to back. With a tree you have to decide when to “visit” a node: before, between or after visiting its children. This gives three orders, plus a fourth one that goes level by level.</p>
+    </div>
+    <div class="cards four">
+      <div class="card"><span class="tag">pre</span><h3>Preorder</h3><p><span class="de">Knoten, links, rechts. Wie ein Inhaltsverzeichnis: erst das Kapitel, dann seine Abschnitte.</span><span class="en">Node, left, right. Like a table of contents: first the chapter, then its sections.</span></p></div>
+      <div class="card"><span class="tag">in</span><h3>Inorder</h3><p><span class="de">Links, Knoten, rechts. Bei einem Suchbaum kommen die Schlüssel so sortiert heraus.</span><span class="en">Left, node, right. In a search tree the keys come out sorted this way.</span></p></div>
+      <div class="card"><span class="tag">post</span><h3>Postorder</h3><p><span class="de">Links, rechts, Knoten. Erst die Kinder fertig machen – so rechnet man einen Ausdrucksbaum aus.</span><span class="en">Left, right, node. Finish the children first – that is how an expression tree is computed.</span></p></div>
+      <div class="card"><span class="tag">level</span><h3>Level-Order</h3><p><span class="de">Ebene für Ebene, jeweils von links nach rechts. Auch Breitensuche genannt.</span><span class="en">Level by level, each from left to right. Also called breadth-first search.</span></p></div>
+    </div>
+    <p class="prose"><span class="de"><strong>Trick für Papier:</strong> Fahre mit dem Finger außen um den Baum, links an der Wurzel beginnend. Preorder: Knoten aufschreiben, wenn du links an ihm vorbeikommst; Inorder: wenn du unter ihm bist; Postorder: wenn du rechts an ihm vorbeikommst.</span><span class="en"><strong>Trick for paper:</strong> run your finger around the outside of the tree, starting on the left of the root. Pre-order: write a node down when you pass it on its left; in-order: when you are below it; post-order: when you pass it on its right.</span></p>
+    <div id="tr-walk" class="sld"></div>
+  </section>
+
+  <section class="sec" id="trees-bst">
+    <div class="sec-h"><span class="num">04</span><h2><span class="de">Binäre Suchbäume</span><span class="en">Binary search trees</span></h2></div>
+    <div class="prose">
+      <p class="de">Ein <strong>binärer Suchbaum</strong> hat eine einzige Regel: Für jeden Knoten sind <strong>alle</strong> Schlüssel im linken Teilbaum kleiner, <strong>alle</strong> im rechten Teilbaum größer. Suchen funktioniert dann wie Zahlenraten: Ist die gesuchte Zahl kleiner, geht es links weiter, sonst rechts – die andere Hälfte musst du nie anschauen.</p>
+      <p class="en">A <strong>binary search tree</strong> has a single rule: for every node, <strong>all</strong> keys in the left subtree are smaller and <strong>all</strong> keys in the right subtree are larger. Searching then works like a guessing game: if the number you are looking for is smaller, continue on the left, otherwise on the right – you never need to look at the other half.</p>
+      <p class="de"><strong>Einfügen</strong> ist Suchen, bis kein Platz mehr da ist: Der neue Schlüssel wird dort als Blatt angehängt. <strong>Löschen</strong> hat drei Fälle; der schwierige ist ein Knoten mit zwei Kindern. Er wird durch seinen <strong>Inorder-Nachfolger</strong> ersetzt, den kleinsten Schlüssel rechts von ihm.</p>
+      <p class="en"><strong>Inserting</strong> is searching until there is no room left: the new key is attached there as a leaf. <strong>Deleting</strong> has three cases; the hard one is a node with two children. It is replaced by its <strong>in-order successor</strong>, the smallest key to its right.</p>
+      <p class="de">Probiere es aus. Mit „1 bis 7 der Reihe nach“ siehst du das große Problem: Sortiert eingefügt wird der Baum zu einer langen Kette, und Suchen ist wieder so langsam wie in einer Liste.</p>
+      <p class="en">Try it out. With “1 to 7 in order” you see the big problem: inserted in sorted order, the tree becomes a long chain, and searching is as slow as in a list again.</p>
+    </div>
+    <div id="tr-bst" class="sld"></div>
+  </section>
+
+  <section class="sec" id="trees-avl">
+    <div class="sec-h"><span class="num">05</span><h2><span class="de">Im Gleichgewicht: AVL-Bäume</span><span class="en">Keeping balance: AVL trees</span></h2></div>
+    <div class="prose">
+      <p class="de">1962 schlugen Georgi Adelson-Velski und Jewgeni Landis vor, den Suchbaum nach jedem Einfügen und Löschen wieder <strong>auszubalancieren</strong>. Jeder Knoten bekommt eine <strong>Balance</strong> = Höhe(rechts) − Höhe(links). In einem AVL-Baum ist sie überall −1, 0 oder +1. Dann ist die Höhe höchstens etwa 1,44 · log₂ n, und Suchen bleibt immer schnell.</p>
+      <p class="en">In 1962 Georgy Adelson-Velsky and Evgenii Landis proposed <strong>rebalancing</strong> the search tree after every insertion and deletion. Every node gets a <strong>balance</strong> = height(right) − height(left). In an AVL tree it is −1, 0 or +1 everywhere. Then the height is at most about 1.44 · log₂ n, and searching always stays fast.</p>
+      <p class="de">Entsteht irgendwo −2 oder +2, wird <strong>rotiert</strong>: Ein Kind steigt nach oben, der Knoten rutscht zur Seite. Die Inorder-Reihenfolge bleibt dabei gleich. Liegen schwerer Knoten und schweres Kind auf derselben Seite, reicht eine einfache Rotation; bilden sie einen Knick, braucht es eine Doppelrotation.</p>
+      <p class="en">If a −2 or +2 appears anywhere, the tree is <strong>rotated</strong>: a child moves up and the node slides to the side. The in-order sequence stays the same. If the heavy node and the heavy child are on the same side, one single rotation is enough; if they form a kink, a double rotation is needed.</p>
+    </div>
+    <div id="tr-avl" class="sld"></div>
+    <p class="small muted"><span class="de">Rot-Schwarz-Bäume verfolgen dasselbe Ziel mit Farben statt Balancen und sind in vielen Bibliotheken eingebaut, etwa in Javas <code>TreeMap</code>. In den DSAL-Übungsblättern der RWTH kamen in den letzten Jahren beide vor; eine Prüfaufgabe findest du in den Übungen. Manche Skripte definieren die Balance andersherum (links − rechts); die Rotationen bleiben dieselben.</span><span class="en">Red-black trees pursue the same goal with colours instead of balances and are built into many libraries, such as Java’s <code>TreeMap</code>. Both have appeared on RWTH DSAL exercise sheets in recent years; you will find a checking task in the exercises. Some lecture notes define the balance the other way round (left − right); the rotations stay the same.</span></p>
+  </section>
+
+  <section class="sec" id="trees-heap">
+    <div class="sec-h"><span class="num">06</span><h2><span class="de">Heaps: immer das Größte zuerst</span><span class="en">Heaps: always the largest first</span></h2></div>
+    <div class="prose">
+      <p class="de">Ein <strong>Max-Heap</strong> ist ein Binärbaum mit einer anderen Regel: Jeder Knoten ist größer als seine Kinder. Das Maximum steht also immer oben. Links und rechts sind nicht geordnet – ein Heap ist kein Suchbaum.</p>
+      <p class="en">A <strong>max-heap</strong> is a binary tree with a different rule: every node is larger than its children. So the maximum is always at the top. Left and right are not ordered – a heap is not a search tree.</p>
+      <p class="de">Der Trick: Der Baum wird Ebene für Ebene von links aufgefüllt und deshalb einfach in einem <strong>Array</strong> gespeichert, ganz ohne Referenzen. Bei Index ab 0 hat Knoten i die Kinder 2i + 1 und 2i + 2 und den Elternknoten ⌊(i − 1) / 2⌋. Einfügen: hinten anhängen und nach oben steigen lassen. Maximum entfernen: das letzte Element an die Wurzel, dann nach unten sinken lassen. Beides braucht nur log₂ n Schritte. So arbeiten Prioritätswarteschlangen und Heapsort.</p>
+      <p class="en">The trick: the tree is filled level by level from the left, and therefore stored simply in an <strong>array</strong>, without any references. With indices from 0, node i has the children 2i + 1 and 2i + 2 and the parent ⌊(i − 1) / 2⌋. Inserting: append at the end and let it rise. Removing the maximum: move the last element to the root, then let it sink. Both need only log₂ n steps. This is how priority queues and heapsort work.</p>
+    </div>
+    <div id="tr-heap" class="sld"></div>
+    <p class="small muted"><span class="de">In manchen Skripten beginnt der Index bei 1; dann sind die Kinder 2i und 2i + 1 und der Elternknoten ⌊i / 2⌋.</span><span class="en">In some lecture notes the index starts at 1; then the children are 2i and 2i + 1 and the parent is ⌊i / 2⌋.</span></p>
+  </section>
+
+  <section class="sec" id="trees-code">
+    <div class="sec-h"><span class="num">07</span><h2><span class="de">Derselbe Baum in Java, Haskell und Prolog</span><span class="en">The same tree in Java, Haskell and Prolog</span></h2></div>
+    <p class="prose"><span class="de">Drei Sprachen, eine Idee: Ein Baum ist entweder leer oder ein Knoten mit Wert und zwei Teilbäumen. Jede Funktion auf Bäumen hat deshalb zwei Fälle – genau wie bei Listen. Hier jeweils die Summe aller Werte und das Einfügen in einen Suchbaum.</span><span class="en">Three languages, one idea: a tree is either empty or a node with a value and two subtrees. Every function on trees therefore has two cases – just like with lists. Here, in each language, the sum of all values and inserting into a search tree.</span></p>
+    <div class="tcode">
+      <div><h3>Java</h3>
+<pre class="code">class Node {
+  int key;
+  Node left, right;     <span class="de">// null = kein Kind</span><span class="en">// null = no child</span>
+  Node(int key) { this.key = key; }
+}
+
+static int sum(Node n) {
+  if (n == null) return 0;          <span class="de">// leerer Baum</span><span class="en">// empty tree</span>
+  return n.key + sum(n.left) + sum(n.right);
+}
+
+static Node insert(Node n, int k) {
+  if (n == null) return new Node(k);
+  if (k &lt; n.key) n.left = insert(n.left, k);
+  else if (k &gt; n.key) n.right = insert(n.right, k);
+  return n;
+}</pre></div>
+      <div><h3>Haskell</h3>
+<pre class="code">data Tree a = Leaf | Node (Tree a) a (Tree a)
+
+sumTree :: Num a =&gt; Tree a -&gt; a
+sumTree Leaf         = 0
+sumTree (Node l x r) = sumTree l + x + sumTree r
+
+insert :: Ord a =&gt; a -&gt; Tree a -&gt; Tree a
+insert k Leaf = Node Leaf k Leaf
+insert k t@(Node l x r)
+  | k &lt; x     = Node (insert k l) x r
+  | k &gt; x     = Node l x (insert k r)
+  | otherwise = t</pre></div>
+      <div><h3>Prolog</h3>
+<pre class="code"><span class="de">% nil = leerer Baum, node(L, X, R) = Knoten</span><span class="en">% nil = empty tree, node(L, X, R) = node</span>
+summe(nil, 0).
+summe(node(L, X, R), S) :-
+    summe(L, SL), summe(R, SR),
+    S is SL + X + SR.
+
+einf(K, nil, node(nil, K, nil)).
+einf(K, node(L, X, R), node(L1, X, R)) :-
+    K &lt; X, einf(K, L, L1).
+einf(K, node(L, X, R), node(L, X, R1)) :-
+    K &gt; X, einf(K, R, R1).
+einf(K, node(L, K, R), node(L, K, R)).</pre></div>
+    </div>
+    <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
+  </section>
+
+  <section class="sec" id="trees-ex">
+    <div class="sec-h"><span class="num">08</span><h2><span class="de">Übungen: von leicht bis Klausurniveau</span><span class="en">Exercises: from easy to exam level</span></h2></div>
+    <p class="prose"><span class="de">Vier Stufen in der Reihenfolge, in der Bäume im Studium auftauchen. Jede Aufgabe wird sofort geprüft, erklärt typische Fehler und zeigt auf Wunsch die Lösung Schritt für Schritt. Mit „Neue Aufgabe“ bekommst du beliebig viele weitere.</span><span class="en">Four levels in the order in which trees come up in your studies. Each task is checked immediately, explains typical mistakes and, if you like, shows the solution step by step. “New task” gives you as many more as you want.</span></p>
+    <div id="tr-ex"></div>
+    <div class="pager"><a class="btn" href="#prolog">← Prolog</a><a class="btn" href="#progress"><span class="de">Meine Schwächen</span><span class="en">My weak spots</span></a><a class="btn primary" href="#hoare"><span class="de">Weiter: Hoare-Kalkül →</span><span class="en">Next: Hoare logic →</span></a></div>
   </section>
 </section>
 
@@ -3449,11 +3683,11 @@ function renderTracer() {
 }
 
 /* ---- view routing & language ---- */
-const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
+const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'trees', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
 const PROG_VIEWS = VIEWS.filter(v => v !== 'plan' && v !== 'daily');
-const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
+const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', trees: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
 const SUB_OF = { print: 'exam', mock: 'exam', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
-const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
+const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', trees: 'Bäume · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
 
 /* section bar (Java/Haskell/Prolog): jump, scrollspy, progress */
 function hdrH() { const h = document.querySelector('header.top'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; }
@@ -3511,6 +3745,7 @@ function showView(v, scroll) {
   if (v === 'progress') renderProgress();
   if (v === 'mock') renderMock();
   if (v === 'prolog') renderSLD();
+  if (v === 'trees') renderTrees();
   if (v === 'haskell') renderHS();
   if (v === 'print') renderPrint();
   if (v === 'resources') renderResources();
@@ -3536,6 +3771,7 @@ function setLang(l) {
   if (ST.view === 'progress') renderProgress();
   if (ST.view === 'mock') renderMock();
   if (ST.view === 'prolog') renderSLD();
+  if (ST.view === 'trees') renderTrees();
   if (ST.view === 'haskell') renderHS();
   if (ST.view === 'print') renderPrint();
   try { renderInstall(); } catch (e) {}
@@ -3562,6 +3798,7 @@ function start(data) {
   initProgress();
   initMock();
   initSLD();
+  initTrees();
   initHS();
   initPrint();
   initPWA();
@@ -6482,7 +6719,9 @@ const ST_TOPICS = [
   ['hs-eval', { de: 'Haskell: Auswerten, Muster, Lazy Evaluation', en: 'Haskell: evaluation, patterns, laziness' }, { href: '#haskell-steps' }, '#haskell'],
   ['pl-unify', { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, { gen: 'unify' }, '#prolog'],
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
-  ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog']
+  ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
+  ['tree-struct', { de: 'Bäume: Durchläufe, Suchbäume, AVL, Heaps', en: 'Trees: traversals, search trees, AVL, heaps' }, { href: '#trees-ex' }, '#trees'],
+  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { href: '#trees-ex' }, '#trees']
 ];
 const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
@@ -7825,9 +8064,24 @@ const GLOSS = [
   ['Occurs-Check', 'occurs check', 'prolog', 'Prüft, dass eine Variable nicht an einen Term gebunden wird, der sie selbst enthält, wie X = f(X).', 'Checks that a variable is not bound to a term that contains it, like X = f(X).', '#daily'],
   ['Backtracking', 'backtracking', 'prolog', 'Scheitert ein Teilziel oder wird eine weitere Antwort verlangt, geht Prolog zur letzten Wahlmöglichkeit zurück.', 'When a subgoal fails or another answer is requested, Prolog goes back to the last choice point.', '#exam-prolog'],
   ['SLD-Resolution', 'SLD resolution', 'prolog', 'Prologs Beweisverfahren: Ziele von links nach rechts, Klauseln von oben nach unten.', 'Prolog’s proof procedure: goals left to right, clauses top to bottom.', '#prolog'],
-  ['Closed World Assumption', 'closed-world assumption', 'prolog', 'Was nicht ableitbar ist, gilt als falsch.', 'Whatever cannot be derived is considered false.', '#exam-prolog']
+  ['Closed World Assumption', 'closed-world assumption', 'prolog', 'Was nicht ableitbar ist, gilt als falsch.', 'Whatever cannot be derived is considered false.', '#exam-prolog'],
+
+  ['Baum', 'tree', 'tree', 'Datenstruktur aus Knoten: ein Knoten oben (die Wurzel), jeder andere hängt an genau einem Elternknoten.', 'A data structure of nodes: one node at the top (the root), every other node hangs from exactly one parent.', '#trees-why'],
+  ['Wurzel', 'root', 'tree', 'Der oberste Knoten eines Baums, der einzige ohne Elternknoten.', 'The top node of a tree, the only one without a parent.', '#trees-words'],
+  ['Blatt', 'leaf', 'tree', 'Ein Knoten ohne Kinder.', 'A node without children.', '#trees-words'],
+  ['Teilbaum', 'subtree', 'tree', 'Ein Knoten zusammen mit allem, was darunter hängt; selbst wieder ein Baum.', 'A node together with everything below it; itself a tree again.', '#trees-words'],
+  ['Höhe', 'height', 'tree', 'Anzahl der Kanten auf dem längsten Weg von einem Knoten nach unten. Blatt: 0, leerer Baum: −1.', 'Number of edges on the longest path down from a node. Leaf: 0, empty tree: −1.', '#trees-words'],
+  ['Tiefe', 'depth', 'tree', 'Anzahl der Kanten von der Wurzel bis zu einem Knoten. Die Wurzel hat Tiefe 0.', 'Number of edges from the root to a node. The root has depth 0.', '#trees-words'],
+  ['Binärbaum', 'binary tree', 'tree', 'Baum, in dem jeder Knoten höchstens ein linkes und ein rechtes Kind hat.', 'A tree in which every node has at most a left and a right child.', '#trees-words'],
+  ['Preorder, Inorder, Postorder', 'pre-order, in-order, post-order', 'tree', 'Durchlaufreihenfolgen: Knoten vor, zwischen oder nach seinen Teilbäumen (links vor rechts).', 'Traversal orders: a node before, between or after its subtrees (left before right).', '#trees-walk'],
+  ['binärer Suchbaum', 'binary search tree', 'tree', 'Binärbaum, in dem für jeden Knoten alle Schlüssel links kleiner und alle rechts größer sind.', 'A binary tree in which, for every node, all keys on the left are smaller and all on the right are larger.', '#trees-bst'],
+  ['Inorder-Nachfolger', 'in-order successor', 'tree', 'Der nächstgrößere Schlüssel: einmal nach rechts, dann immer nach links. Ersetzt beim Löschen einen Knoten mit zwei Kindern.', 'The next larger key: once right, then always left. Replaces a node with two children when deleting.', '#trees-bst'],
+  ['AVL-Baum', 'AVL tree', 'tree', 'Suchbaum, in dem sich an jedem Knoten die Höhen der beiden Teilbäume höchstens um 1 unterscheiden.', 'A search tree in which, at every node, the heights of the two subtrees differ by at most 1.', '#trees-avl'],
+  ['Rotation', 'rotation', 'tree', 'Umbau eines Suchbaums, bei dem ein Kind nach oben steigt; die Inorder-Reihenfolge bleibt gleich.', 'Restructuring of a search tree in which a child moves up; the in-order sequence stays the same.', '#trees-avl'],
+  ['Rot-Schwarz-Baum', 'red-black tree', 'tree', 'Suchbaum mit gefärbten Knoten; die Farbregeln halten die Höhe bei höchstens 2 · log₂(n + 1).', 'A search tree with coloured nodes; the colour rules keep the height at most 2 · log₂(n + 1).', '#trees-ex'],
+  ['Heap', 'heap', 'tree', 'Fast vollständiger Binärbaum, in dem jeder Knoten größer (Max-Heap) als seine Kinder ist; meist als Array gespeichert.', 'An almost complete binary tree in which every node is larger (max-heap) than its children; usually stored as an array.', '#trees-heap']
 ];
-const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog']];
+const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog'], ['tree', { de: 'Bäume', en: 'Trees' }]];
 let GL = { q: '', topic: 'all' };
 function glNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function renderGlossary() {
@@ -8374,6 +8628,910 @@ function initHS() {
   });
   const upd = e => { const i = e.target.closest('[data-hs]'); if (!i) return; HS[i.dataset.hs] = i.value; if (i.dataset.hs === 'ex' || e.type === 'change') { HS.i = 1; renderHS(); const again = root.querySelector(`[data-hs="${i.dataset.hs}"]`); if (again && again.tagName === 'INPUT') { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } } };
   root.addEventListener('change', upd);
+}
+/* ================= Bäume / Trees: data structures, drawings, playgrounds ================= */
+const TRT = {
+  de: { empty: 'leerer Baum', prev: 'Zurück', next: 'Weiter', all: 'Ende', first: 'Anfang', step: 'Schritt {i} von {n}',
+        key: 'Schlüssel', ins: 'Einfügen', find: 'Suchen', del: 'Löschen', rnd: 'Zufallsbaum', sorted: '1 bis 7 der Reihe nach', clear: 'Leeren',
+        height: 'Höhe', nodes: 'Knoten', inorder: 'Inorder', keyph: 'z. B. 42 oder 5, 3, 8', badkey: 'Bitte ganze Zahlen zwischen 0 und 999 eingeben.', full: 'Der Baum ist voll (höchstens 31 Knoten).',
+        h_ins: 'Einfügen', h_max: 'Maximum entfernen', h_build: 'Aus Liste aufbauen', h_rnd: 'Zufallszahlen', h_arr: 'Als Array', h_idx: 'Index', h_emptyheap: 'Der Heap ist leer.',
+        order: 'Reihenfolge', o_pre: 'Preorder', o_in: 'Inorder', o_post: 'Postorder', o_level: 'Level-Order', out: 'Ausgabe', tree: 'Baum', t_ex: 'Beispiel', t_expr: 'Rechenausdruck', t_rnd: 'Zufällig',
+        w_click: 'Tippe auf einen Knoten.', w_root: 'Wurzel', w_leaf: 'Blatt', w_inner: 'innerer Knoten', w_depth: 'Tiefe', w_height: 'Höhe des Teilbaums', w_parent: 'Elternknoten', w_kids: 'Kinder', w_none: 'keine', w_sub: 'Der hervorgehobene Teil ist der Teilbaum mit Wurzel {k}.',
+        calc_n: 'Einträge', calc_list: 'Liste durchgehen', calc_tree: 'Ausgeglichener Suchbaum', calc_up: 'bis zu {n} Vergleiche', calc_note: 'Jeder Vergleich halbiert im Suchbaum den Rest – wie beim Zahlenraten mit „größer“ und „kleiner“.',
+        bf: 'Zahl am Knoten = Balance (Höhe rechts − Höhe links)' },
+  en: { empty: 'empty tree', prev: 'Back', next: 'Next', all: 'End', first: 'Start', step: 'Step {i} of {n}',
+        key: 'Key', ins: 'Insert', find: 'Search', del: 'Delete', rnd: 'Random tree', sorted: '1 to 7 in order', clear: 'Clear',
+        height: 'Height', nodes: 'Nodes', inorder: 'In-order', keyph: 'e.g. 42 or 5, 3, 8', badkey: 'Please enter whole numbers between 0 and 999.', full: 'The tree is full (at most 31 nodes).',
+        h_ins: 'Insert', h_max: 'Remove maximum', h_build: 'Build from list', h_rnd: 'Random numbers', h_arr: 'As an array', h_idx: 'Index', h_emptyheap: 'The heap is empty.',
+        order: 'Order', o_pre: 'Pre-order', o_in: 'In-order', o_post: 'Post-order', o_level: 'Level order', out: 'Output', tree: 'Tree', t_ex: 'Example', t_expr: 'Arithmetic expression', t_rnd: 'Random',
+        w_click: 'Tap a node.', w_root: 'root', w_leaf: 'leaf', w_inner: 'inner node', w_depth: 'Depth', w_height: 'Height of the subtree', w_parent: 'Parent', w_kids: 'Children', w_none: 'none', w_sub: 'The highlighted part is the subtree rooted at {k}.',
+        calc_n: 'Entries', calc_list: 'Going through a list', calc_tree: 'Balanced search tree', calc_up: 'up to {n} comparisons', calc_note: 'In a search tree every comparison halves what is left – like a guessing game with “higher” and “lower”.',
+        bf: 'Number at a node = balance (height right − height left)' }
+};
+const trt = (k, rep) => { let s = TRT[lang][k] ?? TRT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
+const M = (de, en) => ({ de, en });
+const tx = m => m == null ? '' : typeof m === 'string' ? m : (m[lang] ?? m.de);
+
+/* ---------- random numbers (seeded) ---------- */
+function tRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const rInt = (R, a, b) => a + Math.floor(R() * (b - a + 1));
+const rPick = (R, arr) => arr[Math.floor(R() * arr.length)];
+function rShuf(R, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rDistinct(R, n, lo, hi) { const s = new Set(); while (s.size < n) s.add(rInt(R, lo, hi)); return rShuf(R, [...s]); }
+const newSeed = () => (Math.random() * 2 ** 31) >>> 0;
+
+/* ---------- binary trees ---------- */
+const tN = (k, l = null, r = null) => ({ k, l, r });
+function tClone(n) { return n ? { ...n, l: tClone(n.l), r: tClone(n.r) } : null; }
+function tH(n) { return n ? 1 + Math.max(tH(n.l), tH(n.r)) : -1; }
+function tSize(n) { return n ? 1 + tSize(n.l) + tSize(n.r) : 0; }
+function tPre(n, o = []) { if (n) { o.push(n); tPre(n.l, o); tPre(n.r, o); } return o; }
+function tIn(n, o = []) { if (n) { tIn(n.l, o); o.push(n); tIn(n.r, o); } return o; }
+function tPost(n, o = []) { if (n) { tPost(n.l, o); tPost(n.r, o); o.push(n); } return o; }
+function tLevel(n) { const o = [], q = n ? [n] : []; while (q.length) { const x = q.shift(); o.push(x); if (x.l) q.push(x.l); if (x.r) q.push(x.r); } return o; }
+const tKeys = arr => arr.map(n => n.k);
+const tId = n => n.id ?? n.k;
+function tParent(root, node) { for (const n of tPre(root)) if (n.l === node || n.r === node) return n; return null; }
+function tDepth(root, node) { let d = 0, p = node; while ((p = tParent(root, p))) d++; return d; }
+function tReplace(root, old, neu) { if (root === old) return neu; const p = tParent(root, old); if (p.l === old) p.l = neu; else p.r = neu; return root; }
+const tBal = n => tH(n.r) - tH(n.l);
+function tMirror(n) { return n ? { ...n, l: tMirror(n.r), r: tMirror(n.l) } : null; }
+function tFindK(root, k) { return tPre(root).find(n => n.k === k) || null; }
+/* plain BST insert (mutates, returns root) */
+function bstAdd(root, k) { if (!root) return tN(k); let c = root; for (;;) { if (k === c.k) return root; const d = k < c.k ? 'l' : 'r'; if (!c[d]) { c[d] = tN(k); return root; } c = c[d]; } }
+const bstBuild = keys => keys.reduce((t, k) => bstAdd(t, k), null);
+/* random binary tree shape with labels */
+function tRandShape(R, labels) { const order = rShuf(R, labels.map((_, i) => i)); const t = bstBuild(order); const lab = rShuf(R, labels); tPre(t).forEach(n => { n.k = lab[n.k]; }); return t; }
+const LETTERS = 'ABCDEFGHIJKLMNOP'.split('');
+
+/* ---------- SVG drawing ---------- */
+function tSVG(root, o = {}) {
+  if (!root) return `<div class="tv-wrap tv-empty"><span class="small muted">(${esc(trt('empty'))})</span></div>`;
+  const nil = !!o.nil, dx = o.dx || (nil ? 32 : 46), dy = o.dy || 62, R = o.r || 17, labBelow = o.labPos === 'below';
+  const pos = new Map(), nils = []; let i = 0, maxD = 0;
+  const walk = (n, d) => {
+    maxD = Math.max(maxD, d);
+    if (n.l) walk(n.l, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1 });
+    pos.set(n, { x: i++, d });
+    if (n.r) walk(n.r, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1 });
+  };
+  walk(root, 0);
+  if (nil) maxD++;
+  const padX = labBelow ? 40 : 26, padT = o.lab && !labBelow ? 30 : 24, padB = labBelow ? 34 : 22;
+  const W = Math.max(1, i - 1) * dx + 2 * padX, H = maxD * dy + padT + padB;
+  const X = x => padX + x * dx, Y = d => padT + d * dy;
+  const cls = o.cls || (() => ''), lab = o.lab || null;
+  let edges = '', nodes = '';
+  for (const [n, p] of pos) {
+    for (const c of [n.l, n.r]) if (c) { const q = pos.get(c); edges += `<line class="te ${o.ecls ? o.ecls(n, c) : ''}" x1="${X(p.x)}" y1="${Y(p.d)}" x2="${X(q.x)}" y2="${Y(q.d)}"/>`; }
+  }
+  for (const nl of nils) { const p = pos.get(nl.p); edges += `<line class="te nil" x1="${X(p.x)}" y1="${Y(p.d)}" x2="${X(nl.x)}" y2="${Y(nl.d) - 6}"/>`; nodes += `<rect class="tnil" x="${X(nl.x) - 6}" y="${Y(nl.d) - 6}" width="12" height="12" rx="2"/>`; }
+  for (const [n, p] of pos) {
+    const id = tId(n), c = cls(n) || '', txt = String(o.text ? o.text(n) : n.k), L = lab ? lab(n) : null;
+    const fs = txt.length > 2 ? ' style="font-size:12px"' : '';
+    const click = o.click ? ` data-tk="${esc(id)}" tabindex="0" role="button" aria-label="${esc(txt)}"` : '';
+    nodes += `<g class="tn ${c}" transform="translate(${X(p.x)},${Y(p.d)})"${click}><circle r="${R}"/><text dy=".35em"${fs}>${esc(txt)}</text>${L != null && L !== '' ? (labBelow ? `<text class="tlab" y="${R + 15}">${esc(L)}</text>` : `<text class="tlab" x="${R - 2}" y="${-R - 4}" text-anchor="start">${esc(L)}</text>`) : ''}</g>`;
+  }
+  const aria = o.aria || (lang === 'de' ? 'Baum, Preorder: ' : 'Tree, pre-order: ') + tKeys(tPre(root)).join(' ');
+  return `<div class="tv-wrap"><svg class="tv" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="${esc(aria)}">${edges}${nodes}</svg></div>`;
+}
+const hlFn = hl => n => (hl && (hl[tId(n)] || '')) || '';
+function arrHTML(a, hl) {
+  if (!a) return '';
+  return `<div class="harr" role="list">${a.map((v, i) => `<span class="hc ${(hl && hl[i]) || ''}" role="listitem"><b>${esc(v)}</b><i>${i}</i></span>`).join('')}</div>`;
+}
+function heapTree(a, i = 0) { return i < a.length ? { k: a[i], id: i, l: heapTree(a, 2 * i + 1), r: heapTree(a, 2 * i + 2) } : null; }
+
+/* ---------- generic step viewer ---------- */
+const TSTEP = {};
+function stepView(scope, steps, opt = {}) {
+  const S = TSTEP[scope] && TSTEP[scope].steps === steps ? TSTEP[scope] : (TSTEP[scope] = { steps, i: opt.start === 'end' ? steps.length - 1 : 0, opt });
+  S.opt = opt;
+  if (S.i >= steps.length) S.i = steps.length - 1;
+  return `<div class="tst" data-scope="${esc(scope)}">${stepInner(S)}</div>`;
+}
+function stepInner(S) {
+  const st = S.steps[S.i] || {}, n = S.steps.length, o = S.opt || {};
+  const bar = n > 1 ? `<div class="tst-bar"><button type="button" class="btn ghost" data-sa="first" ${S.i === 0 ? 'disabled' : ''}>⏮ ${esc(trt('first'))}</button><button type="button" class="btn" data-sa="prev" ${S.i === 0 ? 'disabled' : ''}>← ${esc(trt('prev'))}</button><button type="button" class="btn primary" data-sa="next" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('next'))} →</button><button type="button" class="btn ghost" data-sa="last" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('all'))} ⏭</button><span class="small muted">${esc(trt('step', { i: S.i + 1, n }))}</span></div>` : '';
+  const labF = st.lab ? (n2 => st.lab[tId(n2)]) : null;
+  return `${bar}${st.msg ? `<div class="fb info tst-x" aria-live="polite">${st.html ? tx(st.msg) : esc(tx(st.msg))}</div>` : ''}${st.out ? `<p class="tst-out"><b>${esc(tx(st.outLab) || trt('out'))}:</b> <span class="mono">${esc(st.out)}</span></p>` : ''}${st.arr ? arrHTML(st.arr, st.ahl) : ''}${st.t !== undefined ? tSVG(st.t, { cls: st.rb ? (n2 => hlFn(st.hl)(n2) + (n2.c === 'r' ? ' rb-r' : ' rb-b')) : hlFn(st.hl), lab: labF, labPos: st.labPos || o.labPos, nil: st.nil, dx: st.dx || o.dx }) : ''}${st.note ? `<p class="small muted">${esc(tx(st.note))}</p>` : ''}`;
+}
+function stepClick(e) {
+  const b = e.target.closest('[data-sa]'); if (!b) return false;
+  const box = b.closest('.tst'), S = TSTEP[box.dataset.scope]; if (!S) return true;
+  const a = b.dataset.sa, n = S.steps.length;
+  S.i = a === 'next' ? Math.min(n - 1, S.i + 1) : a === 'prev' ? Math.max(0, S.i - 1) : a === 'first' ? 0 : n - 1;
+  box.innerHTML = stepInner(S);
+  const f = box.querySelector(`[data-sa="${a}"]`); (f && !f.disabled ? f : box.querySelector('[data-sa="next"]:not([disabled]), [data-sa="prev"]:not([disabled])'))?.focus({ preventScroll: true });
+  return true;
+}
+const snap = (t, hl, msg, extra) => ({ t: tClone(t), hl: hl || {}, msg, ...(extra || {}) });
+function bfLab(t) { const o = {}; tPre(t).forEach(n => { const b = tBal(n); o[tId(n)] = b > 0 ? '+' + b : String(b); }); return o; }
+const pathHL = (path, extra) => Object.assign(Object.fromEntries(path.map(k => [k, 'path'])), extra || {});
+
+/* ---------- BST operations with explanation steps ---------- */
+function bstInsertSteps(root, k, avl, compact) {
+  let t = tClone(root); const steps = [], path = [], cmp = [];
+  const S = (hl, m) => { const s = snap(t, hl, m); if (avl) s.lab = bfLab(t); steps.push(s); };
+  if (!t) { t = tN(k); S({ [k]: 'new' }, M(`Der Baum ist leer: ${k} wird die Wurzel.`, `The tree is empty: ${k} becomes the root.`)); return { root: t, steps, path }; }
+  let c = t;
+  for (;;) {
+    path.push(c.k);
+    if (k === c.k) { S(pathHL(path, { [k]: 'cur' }), M(`${k} steht schon im Baum. Ein Suchbaum speichert jeden Schlüssel nur einmal, es ändert sich nichts.`, `${k} is already in the tree. A search tree stores each key only once; nothing changes.`)); return { root: t, steps, path, dup: true }; }
+    const d = k < c.k ? 'l' : 'r';
+    cmp.push(`${k} ${d === 'l' ? '<' : '>'} ${c.k}`);
+    if (!compact) S(pathHL(path, { [c.k]: 'cur' }), d === 'l' ? M(`Vergleich mit ${c.k}: ${k} < ${c.k}, also nach links.`, `Compare with ${c.k}: ${k} < ${c.k}, so go left.`) : M(`Vergleich mit ${c.k}: ${k} > ${c.k}, also nach rechts.`, `Compare with ${c.k}: ${k} > ${c.k}, so go right.`));
+    if (!c[d]) {
+      c[d] = tN(k);
+      S(pathHL(path, { [k]: 'new' }), compact
+        ? M(`${k} einfügen: ${cmp.join(', ')}. Der Platz ist frei, ${k} wird ${d === 'l' ? 'linkes' : 'rechtes'} Kind von ${c.k}.`, `Insert ${k}: ${cmp.join(', ')}. The spot is free, ${k} becomes the ${d === 'l' ? 'left' : 'right'} child of ${c.k}.`)
+        : M(`Hier ist ${d === 'l' ? 'links' : 'rechts'} frei: ${k} wird ${d === 'l' ? 'linkes' : 'rechtes'} Kind von ${c.k}. Neue Schlüssel landen immer als Blatt.`, `The ${d === 'l' ? 'left' : 'right'} spot is free: ${k} becomes the ${d === 'l' ? 'left' : 'right'} child of ${c.k}. New keys always end up as leaves.`));
+      return { root: t, steps, path };
+    }
+    c = c[d];
+  }
+}
+function bstSearchSteps(root, k) {
+  const steps = [], path = []; let c = root, n = 0;
+  if (!c) return [snap(null, {}, M('Der Baum ist leer, es gibt nichts zu finden.', 'The tree is empty; there is nothing to find.'))];
+  while (c) {
+    n++; path.push(c.k);
+    if (k === c.k) { steps.push(snap(root, pathHL(path, { [k]: 'new' }), M(`Gefunden nach ${n} Vergleich${n > 1 ? 'en' : ''}.`, `Found after ${n} comparison${n > 1 ? 's' : ''}.`))); return steps; }
+    const d = k < c.k ? 'l' : 'r';
+    steps.push(snap(root, pathHL(path, { [c.k]: 'cur' }), d === 'l' ? M(`${k} < ${c.k}: Wenn ${k} im Baum ist, dann links. Rechts müssen wir gar nicht suchen.`, `${k} < ${c.k}: if ${k} is in the tree, it is on the left. We do not need to look on the right at all.`) : M(`${k} > ${c.k}: Wenn ${k} im Baum ist, dann rechts.`, `${k} > ${c.k}: if ${k} is in the tree, it is on the right.`)));
+    c = c[d];
+  }
+  steps.push(snap(root, pathHL(path), M(`Hier geht es nicht weiter (null). ${k} ist nicht im Baum. Wir haben ${n} Vergleich${n > 1 ? 'e' : ''} gebraucht.`, `There is nowhere left to go (null). ${k} is not in the tree. We needed ${n} comparison${n > 1 ? 's' : ''}.`)));
+  return steps;
+}
+/* delete; pred=true uses the in-order predecessor instead of the successor */
+function bstDeleteSteps(root, k, avl, pred) {
+  let t = tClone(root); const steps = [], path = [];
+  const S = (hl, m) => { const s = snap(t, hl, m); if (avl) s.lab = bfLab(t); steps.push(s); };
+  let c = t;
+  while (c && c.k !== k) { path.push(c.k); c = k < c.k ? c.l : c.r; }
+  if (!c) { S(pathHL(path), M(`${k} ist nicht im Baum, es gibt nichts zu löschen.`, `${k} is not in the tree; there is nothing to delete.`)); return { root: t, steps }; }
+  path.push(k);
+  if (!c.l && !c.r) {
+    S(pathHL(path, { [k]: 'bad' }), M(`${k} ist ein Blatt (keine Kinder). Fall 1: einfach entfernen.`, `${k} is a leaf (no children). Case 1: simply remove it.`));
+    t = tReplace(t, c, null);
+    S({}, M(`${k} ist gelöscht.`, `${k} is deleted.`));
+  } else if (!c.l || !c.r) {
+    const ch = c.l || c.r;
+    S(pathHL(path, { [k]: 'bad', [ch.k]: 'cur' }), M(`${k} hat genau ein Kind (${ch.k}). Fall 2: Das Kind rückt mit seinem ganzen Teilbaum an die Stelle von ${k}.`, `${k} has exactly one child (${ch.k}). Case 2: the child moves up, with its whole subtree, into the place of ${k}.`));
+    t = tReplace(t, c, ch);
+    S({ [ch.k]: 'new' }, M(`${k} ist gelöscht, ${ch.k} steht jetzt an seiner Stelle. Die Ordnung bleibt erhalten.`, `${k} is deleted; ${ch.k} now stands in its place. The order is preserved.`));
+  } else {
+    let s = pred ? c.l : c.r; const sp = [s.k];
+    while (pred ? s.r : s.l) { s = pred ? s.r : s.l; sp.push(s.k); }
+    S(pathHL(path, { [k]: 'bad' }), M(`${k} hat zwei Kinder. Fall 3: Wir brauchen einen Ersatz, der zwischen die beiden Teilbäume passt: den ${pred ? 'größten Schlüssel im linken' : 'kleinsten Schlüssel im rechten'} Teilbaum (Inorder-${pred ? 'Vorgänger' : 'Nachfolger'}).`, `${k} has two children. Case 3: we need a replacement that fits between the two subtrees: the ${pred ? 'largest key in the left' : 'smallest key in the right'} subtree (in-order ${pred ? 'predecessor' : 'successor'}).`));
+    S(Object.assign(pathHL(sp), { [k]: 'bad', [s.k]: 'cur' }), M(pred ? `Einmal nach links, dann immer nach rechts: ${sp.join(' → ')}. Ersatz ist ${s.k}.` : `Einmal nach rechts, dann immer nach links: ${sp.join(' → ')}. Ersatz ist ${s.k}.`, pred ? `Once left, then always right: ${sp.join(' → ')}. The replacement is ${s.k}.` : `Once right, then always left: ${sp.join(' → ')}. The replacement is ${s.k}.`));
+    const sk = s.k, sch = pred ? s.l : s.r;
+    t = tReplace(t, s, sch);
+    c.k = sk;
+    S({ [sk]: 'new' }, M(`${sk} übernimmt den Platz von ${k}. Am alten Platz von ${sk} ${sch ? `rückt sein Kind ${sch.k} nach` : 'bleibt nichts übrig (es war ein Blatt)'}.`, `${sk} takes the place of ${k}. At the old place of ${sk}, ${sch ? `its child ${sch.k} moves up` : 'nothing is left (it was a leaf)'}.`));
+  }
+  return { root: t, steps };
+}
+const ROTN = { R: M('Rechtsrotation', 'right rotation'), L: M('Linksrotation', 'left rotation'), LR: M('Doppelrotation links-rechts', 'left-right double rotation'), RL: M('Doppelrotation rechts-links', 'right-left double rotation') };
+function rotL(x) { const y = x.r; x.r = y.l; y.l = x; return y; }
+function rotR(x) { const y = x.l; x.l = y.r; y.r = x; return y; }
+/* restore the AVL property, bottom-up; records the cases used */
+function avlFix(t, steps, ev) {
+  for (let guard = 0; guard < 40; guard++) {
+    let z = null, zd = -1;
+    const scan = (n, d) => { if (!n) return; scan(n.l, d + 1); scan(n.r, d + 1); if (Math.abs(tBal(n)) > 1 && d > zd) { z = n; zd = d; } };
+    scan(t, 0);
+    if (!z) return t;
+    const b = tBal(z); let cs;
+    if (b < -1) cs = tBal(z.l) <= 0 ? 'R' : 'LR'; else cs = tBal(z.r) >= 0 ? 'L' : 'RL';
+    ev && ev.push(cs);
+    const why = b < -1 ? M(`links ist es um ${-b} höher`, `the left side is ${-b} taller`) : M(`rechts ist es um ${b} höher`, `the right side is ${b} taller`);
+    const ch = b < -1 ? z.l : z.r;
+    const caseTxt = { R: M(`Das schwere Kind ${ch.k} hängt links und ist selbst links-lastig oder ausgeglichen: eine Rechtsrotation um ${z.k} genügt.`, `The heavy child ${ch.k} is on the left and is itself left-heavy or balanced: one right rotation around ${z.k} is enough.`),
+      L: M(`Das schwere Kind ${ch.k} hängt rechts und ist selbst rechts-lastig oder ausgeglichen: eine Linksrotation um ${z.k} genügt.`, `The heavy child ${ch.k} is on the right and is itself right-heavy or balanced: one left rotation around ${z.k} is enough.`),
+      LR: M(`Das schwere Kind ${ch.k} hängt links, ist aber rechts-lastig (Knick). Dann braucht es zwei Schritte: erst Linksrotation um ${ch.k}, dann Rechtsrotation um ${z.k}.`, `The heavy child ${ch.k} is on the left but is right-heavy (a kink). Then two steps are needed: first a left rotation around ${ch.k}, then a right rotation around ${z.k}.`),
+      RL: M(`Das schwere Kind ${ch.k} hängt rechts, ist aber links-lastig (Knick). Dann braucht es zwei Schritte: erst Rechtsrotation um ${ch.k}, dann Linksrotation um ${z.k}.`, `The heavy child ${ch.k} is on the right but is left-heavy (a kink). Then two steps are needed: first a right rotation around ${ch.k}, then a left rotation around ${z.k}.`) }[cs];
+    steps && steps.push({ ...snap(t, { [z.k]: 'bad', [ch.k]: 'cur' }, M(`Knoten ${z.k} hat Balance ${b > 0 ? '+' + b : b}: ${why.de}. Erlaubt sind nur −1, 0, +1. ${caseTxt.de}`, `Node ${z.k} has balance ${b > 0 ? '+' + b : b}: ${why.en}. Only −1, 0, +1 are allowed. ${caseTxt.en}`)), lab: bfLab(t) });
+    if (cs === 'LR') { z.l = rotL(z.l); steps && steps.push({ ...snap(t, { [z.l.k]: 'cur' }, M(`Erster Teil: Linksrotation um ${ch.k}. Jetzt ist der Knick weg.`, `First part: left rotation around ${ch.k}. Now the kink is gone.`)), lab: bfLab(t) }); }
+    if (cs === 'RL') { z.r = rotR(z.r); steps && steps.push({ ...snap(t, { [z.r.k]: 'cur' }, M(`Erster Teil: Rechtsrotation um ${ch.k}. Jetzt ist der Knick weg.`, `First part: right rotation around ${ch.k}. Now the kink is gone.`)), lab: bfLab(t) }); }
+    const sub = cs === 'R' || cs === 'LR' ? rotR(z) : rotL(z);
+    t = tReplace(t, z, sub);
+    steps && steps.push({ ...snap(t, { [sub.k]: 'new' }, M(`${cs.length === 2 ? 'Zweiter Teil: ' : ''}${cs === 'R' || cs === 'LR' ? 'Rechtsrotation' : 'Linksrotation'} um ${z.k}: ${sub.k} steigt nach oben, ${z.k} rutscht ${cs === 'R' || cs === 'LR' ? 'nach rechts' : 'nach links'} darunter. Die Inorder-Reihenfolge bleibt gleich, aber der Baum ist wieder ausgeglichen.`, `${cs.length === 2 ? 'Second part: ' : ''}${cs === 'R' || cs === 'LR' ? 'right' : 'left'} rotation around ${z.k}: ${sub.k} moves up, ${z.k} slides down to the ${cs === 'R' || cs === 'LR' ? 'right' : 'left'}. The in-order sequence stays the same, but the tree is balanced again.`)), lab: bfLab(t) });
+  }
+  return t;
+}
+function avlInsertSteps(root, k, compact) {
+  const r = bstInsertSteps(root, k, true, compact); if (r.dup) return r;
+  const ev = [], n0 = r.steps.length;
+  r.root = avlFix(r.root, r.steps, ev); r.ev = ev;
+  if (r.steps.length === n0 && !compact) r.steps.push({ ...snap(r.root, {}, M('Alle Balancen liegen zwischen −1 und +1: Der Baum bleibt ein AVL-Baum, keine Rotation nötig.', 'All balances lie between −1 and +1: the tree is still an AVL tree, no rotation needed.')), lab: bfLab(r.root) });
+  return r;
+}
+function avlDeleteSteps(root, k) {
+  const r = bstDeleteSteps(root, k, true); const ev = [];
+  r.root = avlFix(r.root, r.steps, ev); r.ev = ev; return r;
+}
+function avlBuild(keys, ev) { let t = null; for (const k of keys) { if (tFindK(t, k)) continue; t = bstAdd(t, k); t = avlFix(t, null, ev); } return t; }
+
+/* ---------- heap (max-heap in an array, index from 0) ---------- */
+function hSnap(a, ahl, msg) { const hl = {}; for (const i in ahl) hl[i] = ahl[i]; return { t: heapTree(a), hl, arr: a.slice(), ahl: { ...ahl }, msg }; }
+function siftDown(a, i, n, steps) {
+  for (;;) {
+    const l = 2 * i + 1, r = 2 * i + 2; let m = i;
+    if (l < n && a[l] > a[m]) m = l;
+    if (r < n && a[r] > a[m]) m = r;
+    if (m === i) { steps && steps.push(hSnap(a, { [i]: 'new' }, l >= n ? M(`${a[i]} hat keine Kinder mehr: Er ist an seinem Platz.`, `${a[i]} has no children left: it is in place.`) : M(`${a[i]} ist größer als ${r < n ? 'beide Kinder' : 'sein Kind'} (${[l, r].filter(x => x < n).map(x => a[x]).join(', ')}): Die Heap-Eigenschaft gilt hier.`, `${a[i]} is larger than ${r < n ? 'both children' : 'its child'} (${[l, r].filter(x => x < n).map(x => a[x]).join(', ')}): the heap property holds here.`))); return; }
+    steps && steps.push(hSnap(a, { [i]: 'bad', [m]: 'cur' }, M(`${a[i]} ist kleiner als ${r < n && l < n ? 'das größere Kind' : 'sein Kind'} ${a[m]}: tauschen. (Immer mit dem größeren Kind, sonst stünde oben nicht das Maximum.)`, `${a[i]} is smaller than ${r < n && l < n ? 'the larger child' : 'its child'} ${a[m]}: swap. (Always with the larger child, otherwise the top would not hold the maximum.)`)));
+    [a[i], a[m]] = [a[m], a[i]]; i = m;
+  }
+}
+function heapInsertSteps(a0, x) {
+  const a = a0.slice(), steps = []; a.push(x); let i = a.length - 1;
+  steps.push(hSnap(a, { [i]: 'cur' }, M(`${x} kommt an die erste freie Stelle: Index ${i}, ganz unten links im Baum.`, `${x} goes into the first free slot: index ${i}, bottom left in the tree.`)));
+  while (i > 0) {
+    const p = (i - 1) >> 1;
+    if (a[i] > a[p]) { steps.push(hSnap(a, { [i]: 'cur', [p]: 'bad' }, M(`${a[i]} > Elternknoten ${a[p]} (Index ${p} = (${i} − 1) / 2, abgerundet): tauschen.`, `${a[i]} > parent ${a[p]} (index ${p} = (${i} − 1) / 2, rounded down): swap.`))); [a[i], a[p]] = [a[p], a[i]]; i = p; }
+    else { steps.push(hSnap(a, { [i]: 'new' }, M(`${a[i]} ≤ Elternknoten ${a[p]}: fertig.`, `${a[i]} ≤ parent ${a[p]}: done.`))); return { a, steps }; }
+  }
+  steps.push(hSnap(a, { 0: 'new' }, M(`${a[0]} ist ganz oben angekommen: das neue Maximum.`, `${a[0]} has reached the top: the new maximum.`)));
+  return { a, steps };
+}
+function heapExtractSteps(a0) {
+  const a = a0.slice(), steps = [];
+  if (!a.length) return { a, steps: [{ t: null, msg: M('Der Heap ist leer.', 'The heap is empty.') }] };
+  const mx = a[0], last = a.length - 1;
+  steps.push(hSnap(a, { 0: 'bad', [last]: 'cur' }, M(`Das Maximum ${mx} steht immer oben (Index 0). Es wird entfernt; das letzte Element ${a[last]} springt an seine Stelle.`, `The maximum ${mx} is always at the top (index 0). It is removed; the last element ${a[last]} jumps into its place.`)));
+  a[0] = a[last]; a.pop();
+  if (a.length) { steps.push(hSnap(a, { 0: 'cur' }, M(`${a[0]} steht jetzt oben, ist aber wohl zu klein. Es sinkt nach unten (versickern).`, `${a[0]} is now at the top but is probably too small. It sinks down (sift down).`))); siftDown(a, 0, a.length, steps); }
+  steps.push(hSnap(a, {}, M(`Fertig: ${mx} wurde entfernt.`, `Done: ${mx} was removed.`)));
+  return { a, steps, mx };
+}
+function buildHeapSteps(a0) {
+  const a = a0.slice(), steps = [], n = a.length;
+  steps.push(hSnap(a, {}, M(`Ausgangsarray. Die Blätter (ab Index ${n >> 1}) sind schon kleine Heaps. Wir reparieren von hinten nach vorn ab Index ${(n >> 1) - 1}.`, `Starting array. The leaves (from index ${n >> 1}) are already small heaps. We repair from back to front, starting at index ${(n >> 1) - 1}.`)));
+  for (let i = (n >> 1) - 1; i >= 0; i--) { steps.push(hSnap(a, { [i]: 'cur' }, M(`Jetzt Index ${i} (Wert ${a[i]}) versickern lassen.`, `Now sift down index ${i} (value ${a[i]}).`))); siftDown(a, i, n, steps); }
+  steps.push(hSnap(a, {}, M('Fertig: Jeder Knoten ist größer als seine Kinder.', 'Done: every node is larger than its children.')));
+  return { a, steps };
+}
+const heapBuild = a => buildHeapSteps(a).a;
+const heapInsertAll = a => a.reduce((h, x) => heapInsertSteps(h, x).a, []);
+
+/* ================= page widgets ================= */
+const TRS = {
+  words: { sel: null, t: null },
+  walk: { tree: 'ex', order: 'pre', seed: 7 },
+  bst: { root: null, steps: null, op: 0 },
+  avl: { root: null, steps: null, op: 0 },
+  heap: { a: [], steps: null, op: 0 },
+  calc: 1000
+};
+const TR_EXAMPLE = () => tN('A', tN('B', tN('D'), tN('E', tN('H'))), tN('C', null, tN('F', tN('G'))));
+const TR_EXPR = () => tN('×', tN('+', tN('3'), tN('4')), tN('2'));
+function trWords() {
+  const root = document.getElementById('tr-words'); if (!root) return;
+  const W = TRS.words; if (!W.t) W.t = TR_EXAMPLE();
+  const t = W.t, sel = W.sel && tFindK(t, W.sel);
+  let info = `<p class="small muted">${esc(trt('w_click'))}</p>`, cls = () => '';
+  if (sel) {
+    const par = tParent(t, sel), kids = [sel.l, sel.r].filter(Boolean), sub = new Set(tKeys(tPre(sel)));
+    const kind = !par ? trt('w_root') : kids.length ? trt('w_inner') : trt('w_leaf');
+    cls = n => n === sel ? 'cur' : sub.has(n.k) ? 'path' : '';
+    info = `<dl class="tw-dl"><div><dt>${esc(trt('key'))}</dt><dd><b class="mono">${esc(sel.k)}</b> · ${esc(kind)}</dd></div>
+      <div><dt>${esc(trt('w_parent'))}</dt><dd class="mono">${par ? esc(par.k) : '—'}</dd></div>
+      <div><dt>${esc(trt('w_kids'))}</dt><dd class="mono">${kids.length ? kids.map(k => esc(k.k)).join(', ') : esc(trt('w_none'))}</dd></div>
+      <div><dt>${esc(trt('w_depth'))}</dt><dd>${tDepth(t, sel)}</dd></div>
+      <div><dt>${esc(trt('w_height'))}</dt><dd>${tH(sel)}</dd></div></dl>
+      <p class="small">${esc(trt('w_sub', { k: sel.k }))}</p>`;
+  }
+  root.innerHTML = `<div class="tw-grid"><div>${tSVG(t, { click: true, cls })}</div><div class="tw-info">${info}</div></div>`;
+}
+function trCalc() {
+  const root = document.getElementById('tr-calc'); if (!root) return;
+  const n = TRS.calc, f = x => x.toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB'), lg = Math.ceil(Math.log2(n + 1));
+  const ex = [10, 100, 1000, 100000, 1000000, 1000000000];
+  root.innerHTML = `<div class="tc-ctrl"><span class="small muted">${esc(trt('calc_n'))}:</span>${ex.map(v => `<button type="button" class="gl-chip ${v === n ? 'on' : ''}" data-tcn="${v}" aria-pressed="${v === n}">${f(v)}</button>`).join('')}</div>
+    <div class="tc-bars"><div class="tc-row"><span>${esc(trt('calc_list'))}</span><span class="tc-bar"><span style="width:100%"></span></span><b>${esc(trt('calc_up', { n: f(n) }))}</b></div>
+    <div class="tc-row"><span>${esc(trt('calc_tree'))}</span><span class="tc-bar"><span class="acc" style="width:${Math.max(1.2, 100 * lg / n).toFixed(2)}%"></span></span><b>${esc(trt('calc_up', { n: f(lg) }))}</b></div></div>
+    <p class="small muted">${esc(trt('calc_note'))}</p>`;
+}
+function trExpr() { const el = document.getElementById('tr-expr'); if (el) el.innerHTML = tSVG(TR_EXPR(), { cls: n => /[+×]/.test(n.k) ? 'op' : '' }); }
+
+/* traversal stepper */
+function walkTree() { const W = TRS.walk; return W.tree === 'expr' ? TR_EXPR() : W.tree === 'rnd' ? tRandShape(tRng(W.seed), LETTERS.slice(0, 8)) : W.tree === 'custom' && W.custom ? tClone(W.custom) : TR_EXAMPLE(); }
+const ORDERS = { pre: tPre, in: tIn, post: tPost, level: tLevel };
+function walkSteps(t, order) {
+  const seq = ORDERS[order](t), steps = [], seen = [];
+  const why = {
+    pre: n => M(`Preorder: Knoten zuerst, dann links, dann rechts. Wir kommen bei ${n.k} an und schreiben es sofort auf.`, `Pre-order: node first, then left, then right. We arrive at ${n.k} and write it down at once.`),
+    in: n => M(`Inorder: erst den ganzen linken Teilbaum, dann den Knoten, dann rechts. Links von ${n.k} ist alles erledigt, also kommt jetzt ${n.k}.`, `In-order: first the whole left subtree, then the node, then right. Everything left of ${n.k} is done, so ${n.k} comes now.`),
+    post: n => M(`Postorder: erst links, dann rechts, ganz zum Schluss der Knoten. Beide Teilbäume von ${n.k} sind fertig, jetzt ${n.k}.`, `Post-order: first left, then right, the node last. Both subtrees of ${n.k} are done; now ${n.k}.`),
+    level: n => M(`Level-Order: Ebene für Ebene von oben nach unten, jede Ebene von links nach rechts. ${n.k} steht auf Tiefe ${tDepth(t, n)}.`, `Level order: level by level from top to bottom, each level from left to right. ${n.k} is at depth ${tDepth(t, n)}.`)
+  }[order];
+  steps.push({ t, hl: {}, msg: M('Start. Die Ausgabe ist noch leer.', 'Start. The output is still empty.'), out: '—' });
+  seq.forEach(n => { seen.push(n.k); const hl = Object.fromEntries(seen.map(k => [k, 'vis'])); hl[n.k] = 'cur'; steps.push({ t, hl, msg: why(n), out: seen.join(' ') }); });
+  return steps;
+}
+function trWalk() {
+  const root = document.getElementById('tr-walk'); if (!root) return;
+  const W = TRS.walk;
+  if (!W.cache || W.cache.key !== W.tree + W.order + W.seed + lang) { W.cache = { key: W.tree + W.order + W.seed + lang, steps: walkSteps(walkTree(), W.order) }; }
+  const sel = (name, opts, cur) => `<select data-tw="${name}">${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  root.innerHTML = `<div class="sld-ctrl"><label class="f"><span>${esc(trt('order'))}</span>${sel('order', [['pre', trt('o_pre')], ['in', trt('o_in')], ['post', trt('o_post')], ['level', trt('o_level')]], W.order)}</label>
+    <label class="f"><span>${esc(trt('tree'))}</span>${sel('tree', [['ex', trt('t_ex')], ['expr', trt('t_expr')], ['rnd', trt('t_rnd')]].concat(W.custom ? [['custom', lang === 'de' ? 'aus der Übung' : 'from the exercise']] : []), W.tree)}</label>
+    ${W.tree === 'rnd' ? `<button type="button" class="btn ghost" data-tw-new="1">↻ ${esc(trt('t_rnd'))}</button>` : ''}</div>
+    ${stepView('walk', W.cache.steps)}`;
+}
+
+/* BST / AVL playground */
+function pgParse(s) { const xs = String(s).split(/[\s,;]+/).filter(Boolean).map(Number); return xs.length && xs.every(x => Number.isInteger(x) && x >= 0 && x <= 999) ? xs.slice(0, 31) : null; }
+function pgRun(scope, act, val) {
+  const P = TRS[scope], avl = scope === 'avl';
+  if (act === 'clear') { P.root = null; P.steps = [{ t: null, msg: M('Der Baum ist leer. Füge Schlüssel ein.', 'The tree is empty. Insert some keys.') }]; P.op++; return; }
+  if (act === 'rnd' || act === 'sorted') {
+    const keys = act === 'sorted' ? [1, 2, 3, 4, 5, 6, 7] : rDistinct(tRng(newSeed()), 8, 1, 60);
+    P.root = null; act = 'ins'; val = keys.join(' ');
+  }
+  const xs = pgParse(val);
+  if (!xs) { P.err = trt('badkey'); return; }
+  P.err = null; let steps = [];
+  for (const k of xs) {
+    if (act === 'ins') {
+      if (tSize(P.root) >= 31) { P.err = trt('full'); break; }
+      const r = avl ? avlInsertSteps(P.root, k, xs.length > 1) : bstInsertSteps(P.root, k, false, xs.length > 1);
+      P.root = r.root; steps = steps.concat(r.steps);
+    } else if (act === 'find') { steps = steps.concat(bstSearchSteps(P.root, k)); }
+    else if (act === 'del') { const r = avl ? avlDeleteSteps(P.root, k) : bstDeleteSteps(P.root, k); P.root = r.root; steps = steps.concat(r.steps); }
+  }
+  if (act === 'ins' && xs.length > 1) {
+    const h = tH(P.root), n = tSize(P.root), best = Math.floor(Math.log2(n));
+    steps.push({ ...snap(P.root, {}, h > best + 1 && !avl ? M(`Fertig. Höhe ${h} bei ${n} Knoten – möglich wäre Höhe ${best}. Sortiert eingefügt wird der Suchbaum zur Liste: Genau dagegen helfen balancierte Bäume (AVL, Abschnitt 05).`, `Done. Height ${h} with ${n} nodes – height ${best} would be possible. Inserted in sorted order, the search tree turns into a list: balanced trees (AVL, section 05) fix exactly this.`) : M(`Fertig: ${n} Knoten, Höhe ${h}.`, `Done: ${n} nodes, height ${h}.`)), lab: avl ? bfLab(P.root) : null });
+  }
+  if (steps.length) { P.steps = steps; P.op++; }
+}
+function trPlay(scope) {
+  const root = document.getElementById('tr-' + scope); if (!root) return;
+  const P = TRS[scope];
+  if (!P.steps) { if (scope === 'avl') pgRun('avl', 'ins', '30 20 10 25 40 22'); else pgRun('bst', 'ins', '50 30 70 20 40 60 80'); }
+  const S = stepView(scope + ':' + P.op, P.steps, { start: P.steps.length > 6 ? 'end' : 0 });
+  const vals = tKeys(tIn(P.root));
+  root.innerHTML = `<div class="sld-ctrl pg-ctrl"><label class="f sld-q"><span>${esc(trt('key'))}</span><span class="row"><input class="mono" data-pgin="${scope}" inputmode="numeric" placeholder="${esc(trt('keyph'))}" autocomplete="off" value="${esc(P.inp || '')}"><button type="button" class="btn primary" data-pg="ins">${esc(trt('ins'))}</button><button type="button" class="btn" data-pg="find">${esc(trt('find'))}</button><button type="button" class="btn" data-pg="del">${esc(trt('del'))}</button></span></label>
+      <div class="row"><button type="button" class="btn ghost" data-pg="rnd">↻ ${esc(trt('rnd'))}</button><button type="button" class="btn ghost" data-pg="sorted">${esc(trt('sorted'))}</button><button type="button" class="btn ghost" data-pg="clear">${esc(trt('clear'))}</button></div></div>
+    ${P.err ? `<div class="fb bad">${esc(P.err)}</div>` : ''}
+    ${S}
+    <p class="small muted">${esc(trt('nodes'))}: ${tSize(P.root)} · ${esc(trt('height'))}: ${tH(P.root)} · ${esc(trt('inorder'))}: <span class="mono">${vals.length ? vals.join(' ') : '—'}</span>${scope === 'avl' ? ' · ' + esc(trt('bf')) : ''}</p>`;
+}
+function trHeap() {
+  const root = document.getElementById('tr-heap'); if (!root) return;
+  const H = TRS.heap;
+  if (!H.steps) { const r = buildHeapSteps([4, 10, 3, 5, 1, 8, 9]); H.a = r.a; H.steps = r.steps; }
+  root.innerHTML = `<div class="sld-ctrl pg-ctrl"><label class="f sld-q"><span>${esc(trt('key'))}</span><span class="row"><input class="mono" data-hpin="1" inputmode="numeric" placeholder="${esc(trt('keyph'))}" autocomplete="off" value="${esc(H.inp || '')}"><button type="button" class="btn primary" data-hp="ins">${esc(trt('h_ins'))}</button><button type="button" class="btn" data-hp="build">${esc(trt('h_build'))}</button></span></label>
+      <div class="row"><button type="button" class="btn" data-hp="max">${esc(trt('h_max'))}</button><button type="button" class="btn ghost" data-hp="rnd">↻ ${esc(trt('h_rnd'))}</button><button type="button" class="btn ghost" data-hp="clear">${esc(trt('clear'))}</button></div></div>
+    ${H.err ? `<div class="fb bad">${esc(H.err)}</div>` : ''}
+    ${stepView('heap:' + H.op, H.steps)}`;
+}
+function hpRun(act, val) {
+  const H = TRS.heap; H.err = null; let steps = [];
+  if (act === 'clear') { H.a = []; steps = [{ t: null, arr: [], msg: M('Der Heap ist leer.', 'The heap is empty.') }]; }
+  else if (act === 'max') { const r = heapExtractSteps(H.a); H.a = r.a; steps = r.steps; }
+  else if (act === 'rnd' || act === 'build') {
+    const xs = act === 'rnd' ? rDistinct(tRng(newSeed()), 9, 1, 99) : pgParse(val);
+    if (!xs) { H.err = trt('badkey'); return; }
+    const r = buildHeapSteps(xs.slice(0, 15)); H.a = r.a; steps = r.steps;
+  } else if (act === 'ins') {
+    const xs = pgParse(val); if (!xs) { H.err = trt('badkey'); return; }
+    for (const x of xs) { if (H.a.length >= 15) { H.err = lang === 'de' ? 'Höchstens 15 Elemente.' : 'At most 15 elements.'; break; } const r = heapInsertSteps(H.a, x); H.a = r.a; steps = steps.concat(r.steps); }
+  }
+  if (steps.length) { H.steps = steps; H.op++; }
+}
+
+/* ---------- render + events ---------- */
+function renderTrees() {
+  trCalc(); trExpr(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
+  try { renderTrEx(); } catch (e) { console.error(e); }
+}
+function initTrees() {
+  const view = document.getElementById('view-trees'); if (!view) return;
+  view.addEventListener('click', e => {
+    if (stepClick(e)) return;
+    const tc = e.target.closest('[data-tcn]'); if (tc) { TRS.calc = +tc.dataset.tcn; trCalc(); return; }
+    const tk = e.target.closest('#tr-words [data-tk]'); if (tk) { TRS.words.sel = TRS.words.sel === tk.dataset.tk ? null : tk.dataset.tk; trWords(); document.querySelector(`#tr-words [data-tk="${tk.dataset.tk}"]`)?.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-tw-new]')) { TRS.walk.seed = newSeed(); trWalk(); return; }
+    const pg = e.target.closest('[data-pg]');
+    if (pg) { const box = pg.closest('[id^="tr-"]'), scope = box.id.slice(3), inp = box.querySelector('[data-pgin]'); TRS[scope].inp = inp ? inp.value : ''; pgRun(scope, pg.dataset.pg, inp ? inp.value : ''); if (!TRS[scope].err && ['ins', 'del', 'find'].includes(pg.dataset.pg)) TRS[scope].inp = ''; trPlay(scope); box.querySelector(`[data-pg="${pg.dataset.pg}"]`)?.focus({ preventScroll: true }); return; }
+    const hp = e.target.closest('[data-hp]');
+    if (hp) { const inp = document.querySelector('[data-hpin]'); TRS.heap.inp = inp ? inp.value : ''; hpRun(hp.dataset.hp, TRS.heap.inp); if (!TRS.heap.err && ['ins', 'build'].includes(hp.dataset.hp)) TRS.heap.inp = ''; trHeap(); document.querySelector(`[data-hp="${hp.dataset.hp}"]`)?.focus({ preventScroll: true }); return; }
+    trExClick(e);
+  });
+  view.addEventListener('keydown', e => {
+    const tk = e.target.closest('#tr-words [data-tk]');
+    if (tk && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tk.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+    if (e.key !== 'Enter') return;
+    const pi = e.target.closest('[data-pgin]'); if (pi) { e.preventDefault(); pi.closest('[id^="tr-"]').querySelector('[data-pg="ins"]').click(); return; }
+    const hi = e.target.closest('[data-hpin]'); if (hi) { e.preventDefault(); document.querySelector('[data-hp="ins"]').click(); return; }
+    const xi = e.target.closest('[data-xf]'); if (xi && xi.tagName === 'INPUT') { e.preventDefault(); const card = xi.closest('[data-tex]'); card.querySelector('[data-xa="check"]')?.click(); }
+  });
+  view.addEventListener('change', e => {
+    const s = e.target.closest('[data-tw]'); if (s) { TRS.walk[s.dataset.tw] = s.value; trWalk(); view.querySelector(`[data-tw="${s.dataset.tw}"]`)?.focus(); return; }
+    trExInput(e);
+  });
+  view.addEventListener('input', e => { trExInput(e); });
+}
+/* ================= Bäume: exercises, levels 1–4 ================= */
+const TXT = {
+  de: { check: 'Prüfen', hint: 'Tipp', sol: 'Lösung Schritt für Schritt', solhide: 'Lösung ausblenden', fresh: 'Neue Aufgabe', expected: 'Richtig wäre:', any: 'Reihenfolge egal', yes: 'Ja', no: 'Nein',
+        ifyes: 'Falls ja:', ifno: 'Falls nein:', score: '{p} von {t} richtig', list_ph: 'z. B. A B C', num_ph: 'Zahl', walk: 'Im Durchlauf-Stepper oben ansehen ↑', tests: 'Tests', t_ok: 'bestanden', t_fail: 'nicht bestanden', got: 'Prolog liefert:', want: 'Erwartet:', none: 'keine Antwort (false)', yes_t: 'true',
+        lvl: 'Stufe', note: 'Eigene Aufgaben im Stil der Übungsblätter und Klausuren an der RWTH, keine Originalaufgaben. Jede Aufgabe wird neu erzeugt, wenn du „Neue Aufgabe“ wählst.' },
+  en: { check: 'Check', hint: 'Hint', sol: 'Step-by-step solution', solhide: 'Hide solution', fresh: 'New task', expected: 'Correct would be:', any: 'any order', yes: 'Yes', no: 'No',
+        ifyes: 'If yes:', ifno: 'If no:', score: '{p} of {t} correct', list_ph: 'e.g. A B C', num_ph: 'number', walk: 'View it in the traversal stepper above ↑', tests: 'Tests', t_ok: 'passed', t_fail: 'failed', got: 'Prolog returns:', want: 'Expected:', none: 'no answer (false)', yes_t: 'true',
+        lvl: 'Level', note: 'Original tasks in the style of RWTH exercise sheets and exams, not actual exam questions. Each task is generated anew when you choose “New task”.' }
+};
+const txt = (k, rep) => { let s = TXT[lang][k] ?? TXT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
+const tip = (de, en) => ({ m: M(de, en) });
+const lsP = s => String(s ?? '').replace(/[\[\]]/g, ' ').split(/[\s,;]+/).filter(Boolean).map(x => x.toUpperCase());
+const lsEq = (a, b) => a.length === b.length && a.every((x, i) => String(x) === String(b[i]).toUpperCase());
+const setEq = (a, b) => lsEq([...a].sort(), [...b].map(x => String(x).toUpperCase()).sort());
+const nP = s => { const t = String(s ?? '').trim().replace(/−/g, '-'); return /^-?\d+$/.test(t) ? +t : NaN; };
+const jl = a => a.join(' ');
+const codeB = (src, cls) => `<pre class="code ${cls || ''}">${esc(src)}</pre>`;
+const ORDN = { pre: M('Preorder', 'pre-order'), in: M('Inorder', 'in-order'), post: M('Postorder', 'post-order'), level: M('Level-Order', 'level order') };
+
+/* ---------- exercise definitions ---------- */
+const TEX = [];
+const LVL = {
+  1: { t: M('Grundlagen', 'Basics'), d: M('Begriffe und Durchläufe. Damit beginnt fast jedes Übungsblatt zu Bäumen.', 'Terms and traversals. Almost every exercise sheet on trees starts here.') },
+  2: { t: M('Binäre Suchbäume', 'Binary search trees'), d: M('Einfügen, Suchen, Löschen, Prüfen. Kommt in Programmierung vor und ist Kern von „Datenstrukturen und Algorithmen“ (DSAL, 2. Semester).', 'Insert, search, delete, check. Appears in Programmierung and is at the heart of “Datenstrukturen und Algorithmen” (DSAL, semester 2).') },
+  3: { t: M('Bäume programmieren', 'Programming with trees'), d: M('Rekursion auf Bäumen in den drei Sprachen der Vorlesung Programmierung: Java, Haskell, Prolog.', 'Recursion on trees in the three languages of the Programmierung lecture: Java, Haskell, Prolog.') },
+  4: { t: M('Balance, Heaps, Beweise', 'Balance, heaps, proofs'), d: M('AVL-Bäume, Heaps, Rot-Schwarz-Bäume und Abschätzungen, wie in den DSAL-Übungen.', 'AVL trees, heaps, red-black trees and bounds, as in the DSAL exercises.') }
+};
+
+/* 1.1 terms */
+TEX.push({ id: 'b1', lvl: 1, n: '1.1', topic: 'tree-struct', title: M('Die Wörter am Baum', 'The words on a tree'), src: M('Grundlagen', 'basics'),
+  gen(R) { const n = rInt(R, 7, 9), t = tRandShape(R, LETTERS.slice(0, n)); const cand = tPre(t).filter(x => tDepth(t, x) >= 2); const x = rPick(R, cand.length ? cand : tPre(t).slice(1)); return { t, x: x.k }; },
+  body: I => `<p>${esc(tx(M('Schau dir den Baum an und beantworte die Fragen. Höhe und Tiefe zählen Kanten (Verbindungen), nicht Knoten.', 'Look at the tree and answer the questions. Height and depth count edges (connections), not nodes.')))}</p>${tSVG(I.t)}`,
+  fields: I => [{ id: 'root', lab: M('Welcher Knoten ist die Wurzel?', 'Which node is the root?') }, { id: 'leaves', lab: M('Welche Knoten sind Blätter?', 'Which nodes are leaves?'), any: 1 }, { id: 'h', lab: M('Welche Höhe hat der Baum?', 'What is the height of the tree?'), num: 1 }, { id: 'd', lab: M(`Welche Tiefe hat ${I.x}?`, `What is the depth of ${I.x}?`), num: 1 }, { id: 'p', lab: M(`Wer ist der Elternknoten von ${I.x}?`, `Who is the parent of ${I.x}?`) }],
+  check(I, V) {
+    const t = I.t, x = tFindK(t, I.x), lv = tPre(t).filter(n => !n.l && !n.r).map(n => n.k), h = tH(t), d = tDepth(t, x), p = tParent(t, x).k, ans = lsP(V.leaves);
+    const inner = ans.filter(a => { const n = tFindK(t, a); return n && (n.l || n.r); });
+    return [
+      { f: 'root', ok: lsEq(lsP(V.root), [t.k]), exp: t.k },
+      { f: 'leaves', ok: setEq(ans, lv), exp: jl(lv), tip: inner.length ? tip(`${inner[0]} hat noch Kinder, ist also kein Blatt. Ein Blatt hat gar keine Kinder.`, `${inner[0]} still has children, so it is not a leaf. A leaf has no children at all.`) : null },
+      { f: 'h', ok: nP(V.h) === h, exp: h, tip: nP(V.h) === h + 1 ? tip('Du hast Knoten gezählt. Die Höhe zählt die Kanten auf dem längsten Weg von der Wurzel nach unten: Ein einzelner Knoten hat Höhe 0.', 'You counted nodes. Height counts the edges on the longest path down from the root: a single node has height 0.') : null },
+      { f: 'd', ok: nP(V.d) === d, exp: d, tip: nP(V.d) === d + 1 ? tip('Die Tiefe zählt Kanten von der Wurzel bis zum Knoten. Die Wurzel selbst hat Tiefe 0.', 'Depth counts edges from the root to the node. The root itself has depth 0.') : null },
+      { f: 'p', ok: lsEq(lsP(V.p), [p]), exp: p }
+    ];
+  },
+  hint: M('Die Wurzel ist der einzige Knoten ohne Elternknoten. Blätter sind die Knoten ganz unten in jedem Zweig, ohne Kinder.', 'The root is the only node without a parent. Leaves are the nodes at the very bottom of each branch, with no children.'),
+  sol(I) {
+    const t = I.t, x = tFindK(t, I.x), lv = tPre(t).filter(n => !n.l && !n.r).map(n => n.k), h = tH(t);
+    let deep = t; const longest = [t.k]; while (deep.l || deep.r) { deep = tH(deep.l) >= tH(deep.r) ? deep.l : deep.r; longest.push(deep.k); }
+    const up = []; let c = x; while (c) { up.unshift(c.k); c = tParent(t, c); }
+    return { steps: [
+      { t, hl: { [t.k]: 'cur' }, msg: M(`${t.k} ist die Wurzel: Sie steht oben und hat keinen Elternknoten.`, `${t.k} is the root: it is at the top and has no parent.`) },
+      { t, hl: Object.fromEntries(lv.map(k => [k, 'new'])), msg: M(`Blätter (keine Kinder): ${lv.join(', ')}. Alle anderen Knoten sind innere Knoten.`, `Leaves (no children): ${lv.join(', ')}. All other nodes are inner nodes.`) },
+      { t, hl: pathHL(longest), msg: M(`Längster Weg nach unten: ${longest.join(' – ')}. Das sind ${h} Kanten, also Höhe ${h}.`, `Longest path down: ${longest.join(' – ')}. That is ${h} edges, so height ${h}.`) },
+      { t, hl: pathHL(up, { [I.x]: 'cur' }), msg: M(`Weg von der Wurzel zu ${I.x}: ${up.join(' – ')}. ${up.length - 1} Kanten, also Tiefe ${up.length - 1}. Der Knoten direkt darüber, ${up[up.length - 2]}, ist der Elternknoten.`, `Path from the root to ${I.x}: ${up.join(' – ')}. ${up.length - 1} edges, so depth ${up.length - 1}. The node directly above, ${up[up.length - 2]}, is the parent.`) }
+    ] };
+  } });
+
+/* 1.2 traversals */
+TEX.push({ id: 'b2', lvl: 1, n: '1.2', topic: 'tree-struct', title: M('Vier Arten, einen Baum zu durchlaufen', 'Four ways to walk through a tree'), src: M('Klassiker in jeder Übung', 'a classic in every exercise class'),
+  gen(R) { return { t: tRandShape(R, LETTERS.slice(0, rInt(R, 7, 8))) }; },
+  body: I => `<p>${esc(tx(M('Schreibe die Knoten in der Reihenfolge auf, in der sie besucht werden. Trenne sie mit Leerzeichen.', 'Write the nodes down in the order in which they are visited. Separate them with spaces.')))}</p>${tSVG(I.t)}`,
+  fields: () => ['pre', 'in', 'post', 'level'].map(o => ({ id: o, lab: ORDN[o], ph: 1 })),
+  check(I, V) {
+    const R = {}, Mi = {}; for (const o in ORDERS) { R[o] = tKeys(ORDERS[o](I.t)); Mi[o] = tKeys(ORDERS[o](tMirror(I.t))); }
+    return ['pre', 'in', 'post', 'level'].map(o => {
+      const a = lsP(V[o]), ok = lsEq(a, R[o]); let tp = null;
+      if (!ok && a.length) {
+        const other = Object.keys(R).find(q => q !== o && lsEq(a, R[q]));
+        if (other) tp = tip(`Das ist die ${ORDN[other].de}. Gefragt ist die ${ORDN[o].de}.`, `That is the ${ORDN[other].en}. The ${ORDN[o].en} is asked for.`);
+        else if (lsEq(a, Mi[o])) tp = tip('Du hast rechts vor links besucht. Links kommt immer zuerst.', 'You visited right before left. Left always comes first.');
+        else if (o === 'post' && lsEq(a, R.pre.slice().reverse())) tp = tip('Postorder ist nicht einfach die umgedrehte Preorder. Umgedreht wäre „rechts, links, Knoten“ – in der Postorder kommt links aber vor rechts.', 'Post-order is not simply the reversed pre-order. Reversed would be “right, left, node” – but in post-order left comes before right.');
+      }
+      return { f: o, ok, exp: jl(R[o]), tip: tp };
+    });
+  },
+  hint: M('Fahre mit dem Finger außen um den Baum herum, links an der Wurzel beginnend. Preorder: Knoten aufschreiben, wenn du links an ihm vorbeikommst. Inorder: wenn du unter ihm bist. Postorder: wenn du rechts an ihm vorbeikommst.', 'Run your finger around the outside of the tree, starting on the left of the root. Pre-order: write a node down when you pass it on its left. In-order: when you are below it. Post-order: when you pass it on its right.'),
+  sol(I) {
+    const lab = o => { const m = {}; ORDERS[o](I.t).forEach((n, i) => m[n.k] = String(i + 1)); return m; };
+    const txs = { pre: M('Preorder: Knoten, links, rechts. Die Zahl am Knoten ist die Position in der Ausgabe.', 'Pre-order: node, left, right. The number at a node is its position in the output.'), in: M('Inorder: links, Knoten, rechts.', 'In-order: left, node, right.'), post: M('Postorder: links, rechts, Knoten. Die Wurzel kommt immer zuletzt.', 'Post-order: left, right, node. The root always comes last.'), level: M('Level-Order: Ebene für Ebene, jeweils von links nach rechts.', 'Level order: level by level, each from left to right.') };
+    return { walk: 1, steps: ['pre', 'in', 'post', 'level'].map(o => ({ t: I.t, hl: {}, lab: lab(o), msg: M(`${txs[o].de} Ergebnis: ${jl(tKeys(ORDERS[o](I.t)))}`, `${txs[o].en} Result: ${jl(tKeys(ORDERS[o](I.t)))}`) })) };
+  } });
+
+/* 2.1 build + search */
+TEX.push({ id: 'b3', lvl: 2, n: '2.1', topic: 'tree-struct', title: M('Suchbaum aufbauen und darin suchen', 'Build a search tree and search in it'), src: M('DSAL-Übung, auch Programmierung', 'DSAL exercise, also Programmierung'),
+  gen(R) { const keys = rDistinct(R, 7, 1, 40), t = bstBuild(keys); let x; if (R() < 0.5) x = rPick(R, keys.slice(1)); else { do { x = rInt(R, 1, 42); } while (keys.includes(x)); } return { keys, t, x }; },
+  body: I => `<p>${esc(tx(M(`Füge die Schlüssel der Reihe nach in einen leeren binären Suchbaum ein:`, `Insert the keys one after another into an empty binary search tree:`)))} <span class="mono tex-seq">${jl(I.keys)}</span></p><p class="small muted">${esc(tx(M('Zeichne den Baum auf Papier. Eingegeben wird die Preorder des fertigen Baums.', 'Draw the tree on paper. You enter the pre-order of the finished tree.')))}</p>`,
+  fields: I => [{ id: 'pre', lab: M('Preorder des fertigen Baums', 'Pre-order of the finished tree'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }, { id: 'path', lab: M(`Mit welchen Schlüsseln wird bei der Suche nach ${I.x} verglichen (in Reihenfolge)?`, `Which keys is ${I.x} compared with during the search (in order)?`), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }],
+  check(I, V) {
+    const pre = tKeys(tPre(I.t)), a = lsP(V.pre); let tp = null;
+    if (!lsEq(a, pre) && a.length) {
+      if (lsEq(a, I.keys)) tp = tip('Das ist die Einfügereihenfolge. Die Preorder beginnt auch mit der Wurzel, geht dann aber erst den ganzen linken Teilbaum durch.', 'That is the insertion order. The pre-order also starts with the root, but then goes through the whole left subtree first.');
+      else if (lsEq(a, tKeys(tIn(I.t)))) tp = tip('Das ist die Inorder: Bei einem Suchbaum ist sie immer sortiert. Gefragt ist die Preorder (Knoten, links, rechts).', 'That is the in-order: for a search tree it is always sorted. The pre-order is asked for (node, left, right).');
+      else if (lsEq(a, tKeys(tLevel(I.t)))) tp = tip('Das ist die Level-Order (Ebene für Ebene). Die Preorder geht zuerst in die Tiefe.', 'That is the level order (level by level). The pre-order goes deep first.');
+    }
+    const path = []; let c = I.t; while (c) { path.push(c.k); if (c.k === I.x) break; c = I.x < c.k ? c.l : c.r; }
+    const b = lsP(V.path); let tp2 = null;
+    if (!lsEq(b, path) && b.length) {
+      if (b.some(k => !path.map(String).includes(k))) tp2 = tip('Die Suche geht nur einen einzigen Weg von der Wurzel nach unten. Nach jedem Vergleich fällt eine Seite ganz weg.', 'The search follows a single path from the root downwards. After each comparison one side is dropped completely.');
+      else if (I.keys.includes(I.x) && !b.includes(String(I.x))) tp2 = tip('Der Vergleich mit dem gesuchten Schlüssel selbst zählt auch: So merkt die Suche, dass sie fertig ist.', 'The comparison with the key itself also counts: that is how the search knows it is done.');
+    }
+    return [{ f: 'pre', ok: lsEq(a, pre), exp: jl(pre), tip: tp }, { f: 'path', ok: lsEq(b, path), exp: jl(path), tip: tp2 }];
+  },
+  hint: M('Jeder neue Schlüssel startet an der Wurzel: kleiner → links, größer → rechts, bis ein Platz frei ist. Er wird immer ein Blatt.', 'Each new key starts at the root: smaller → left, larger → right, until a spot is free. It always becomes a leaf.'),
+  sol(I) { let t = null, steps = []; for (const k of I.keys) { const r = bstInsertSteps(t, k, false, true); t = r.root; steps = steps.concat(r.steps); }
+    steps.push({ t, hl: {}, lab: Object.fromEntries(tPre(t).map((n, i) => [n.k, String(i + 1)])), msg: M(`Fertig. Preorder (Zahlen am Knoten): ${jl(tKeys(tPre(t)))}`, `Done. Pre-order (numbers at the nodes): ${jl(tKeys(tPre(t)))}`) });
+    return { steps: steps.concat(bstSearchSteps(t, I.x)) }; } });
+
+/* 2.2 is it a BST? */
+function bstBounds(t) { const out = new Map(); const go = (n, lo, hi) => { if (!n) return; out.set(n, [lo, hi]); go(n.l, lo, n.k); go(n.r, n.k, hi); }; go(t, -Infinity, Infinity); return out; }
+function bstViol(t) { return [...bstBounds(t)].filter(([n, [lo, hi]]) => !(n.k > lo && n.k < hi)).map(([n]) => n.k); }
+TEX.push({ id: 'b4', lvl: 2, n: '2.2', topic: 'tree-struct', title: M('Ist das ein Suchbaum?', 'Is this a search tree?'), src: M('typische Fangfrage', 'a typical trick question'),
+  gen(R) {
+    for (let tries = 0; tries < 60; tries++) {
+      const keys = rDistinct(R, 7, 3, 60), t = bstBuild(keys); if (tH(t) < 3) continue;
+      const kind = rPick(R, ['ok', 'local', 'deep', 'deep']); if (kind === 'ok') return { t, kind };
+      const B = bstBounds(t), used = new Set(keys);
+      for (const L of rShuf(R, tPre(t).filter(n => !n.l && !n.r && n !== t))) {
+        const p = tParent(t, L), left = p.l === L, [lo, hi] = B.get(L); let nk = null;
+        if (kind === 'local') nk = left ? p.k + rInt(R, 1, 4) : p.k - rInt(R, 1, 4);
+        else if (left && lo > -Infinity) nk = lo - rInt(R, 1, 4); else if (!left && hi < Infinity) nk = hi + rInt(R, 1, 4);
+        if (nk == null || nk < 1 || used.has(nk)) continue;
+        const old = L.k; L.k = nk; if (bstViol(t).length === 1) return { t, kind }; L.k = old;
+      }
+    }
+    const t = bstBuild([30, 15, 45, 8, 20, 40, 50]); return { t, kind: 'ok' };
+  },
+  body: I => `<p>${esc(tx(M('Ist dieser Binärbaum ein binärer Suchbaum? Zur Erinnerung: Für jeden Knoten sind alle Schlüssel in seinem linken Teilbaum kleiner und alle im rechten Teilbaum größer.', 'Is this binary tree a binary search tree? Reminder: for every node, all keys in its left subtree are smaller and all keys in its right subtree are larger.')))}</p>${tSVG(I.t)}`,
+  fields: () => [{ id: 'ok', mc: [['y', M('Ja', 'Yes')], ['n', M('Nein', 'No')]], lab: M('Suchbaum?', 'Search tree?') }, { id: 'k', lab: M('Falls nein: Welcher Schlüssel steht an der falschen Stelle?', 'If no: which key is in the wrong place?'), short: 1 }],
+  check(I, V) {
+    const bad = bstViol(I.t), isOk = !bad.length, r = [{ f: 'ok', ok: V.ok === (isOk ? 'y' : 'n'), exp: isOk ? txt('yes') : txt('no'), tip: V.ok === 'y' && I.kind === 'deep' ? tip('Nur mit dem Elternknoten verglichen? Die Regel gilt für den ganzen Teilbaum: Alles links von einem Knoten muss kleiner sein als er, auch ganz unten.', 'Compared only with the parent? The rule applies to the whole subtree: everything to the left of a node must be smaller than it, all the way down.') : null }];
+    if (!isOk) r.push({ f: 'k', ok: bad.map(String).includes(lsP(V.k)[0]), exp: bad.join(', ') });
+    return r;
+  },
+  hint: M('Gib jedem Knoten einen erlaubten Bereich: Die Wurzel darf alles. Gehst du nach links, wird der Schlüssel des Knotens zur Obergrenze, nach rechts zur Untergrenze.', 'Give every node an allowed range: the root may be anything. Going left, the node’s key becomes the upper bound; going right, the lower bound.'),
+  sol(I) {
+    const B = bstBounds(I.t), f = v => v === -Infinity ? '−∞' : v === Infinity ? '∞' : v, bad = bstViol(I.t);
+    const lab = {}; for (const [n, [lo, hi]] of B) lab[n.k] = `${f(lo)}..${f(hi)}`;
+    return { steps: [{ t: I.t, hl: Object.fromEntries(bad.map(k => [k, 'bad'])), lab, labPos: 'below', dx: 66, msg: bad.length ? M(`Unter jedem Knoten steht der erlaubte Bereich (offen, also ohne die Grenzen). ${bad[0]} liegt nicht in seinem Bereich ${lab[bad[0]]}: Kein Suchbaum.${I.kind === 'deep' ? ' Mit seinem Elternknoten passt es zwar, aber nicht mit einem Knoten weiter oben.' : ''}`, `Below each node is its allowed range (open, i.e. without the bounds). ${bad[0]} is not in its range ${lab[bad[0]]}: not a search tree.${I.kind === 'deep' ? ' It fits with its parent, but not with a node further up.' : ''}`) : M('Unter jedem Knoten steht der erlaubte Bereich. Jeder Schlüssel liegt in seinem Bereich: Das ist ein Suchbaum. Probe: Die Inorder ist sortiert.', 'Below each node is its allowed range. Every key lies within its range: this is a search tree. Check: the in-order is sorted.') }] };
+  } });
+
+/* 2.3 delete */
+TEX.push({ id: 'b5', lvl: 2, n: '2.3', topic: 'tree-struct', title: M('Aus einem Suchbaum löschen', 'Deleting from a search tree'), src: M('DSAL-Übung', 'DSAL exercise'),
+  gen(R) {
+    for (let i = 0; i < 80; i++) {
+      const keys = rDistinct(R, 9, 1, 60), t = bstBuild(keys);
+      const b = rShuf(R, tPre(t).filter(n => n !== t && !(n.l && n.r)))[0]; if (!b) continue;
+      const t1 = bstDeleteSteps(t, b.k).root, a = rShuf(R, tPre(t1).filter(n => n.l && n.r && (n.r.l || n.l.r)))[0]; if (!a) continue;
+      return { keys, t, b: b.k, a: a.k };
+    }
+    return { keys: [40, 20, 60, 10, 30, 50, 70, 55, 65], t: bstBuild([40, 20, 60, 10, 30, 50, 70, 55, 65]), b: 10, a: 60 };
+  },
+  body: I => `<p>${esc(tx(M(`Lösche aus diesem Suchbaum zuerst ${I.b}, dann ${I.a}. Hat ein Knoten zwei Kinder, ersetze ihn durch den Inorder-Nachfolger (den kleinsten Schlüssel im rechten Teilbaum).`, `Delete ${I.b} from this search tree first, then ${I.a}. If a node has two children, replace it with its in-order successor (the smallest key in the right subtree).`)))}</p>${tSVG(I.t)}`,
+  fields: () => [{ id: 'pre', lab: M('Preorder nach beiden Löschungen', 'Pre-order after both deletions'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }],
+  check(I, V) {
+    const t1 = bstDeleteSteps(I.t, I.b).root, t2 = bstDeleteSteps(t1, I.a).root, exp = tKeys(tPre(t2)), a = lsP(V.pre); let tp = null;
+    if (!lsEq(a, exp) && a.length) {
+      if (lsEq(a, tKeys(tPre(bstDeleteSteps(t1, I.a, false, true).root)))) tp = tip('Du hast den Inorder-Vorgänger (größter Schlüssel links) genommen. Das ist auch ein korrektes Verfahren, gefragt ist hier aber der Nachfolger: kleinster Schlüssel im rechten Teilbaum.', 'You took the in-order predecessor (largest key on the left). That is also a correct method, but here the successor is asked for: the smallest key in the right subtree.');
+      else if (lsEq(a, tKeys(tPre(t1))) || lsEq(a, tKeys(tPre(bstDeleteSteps(I.t, I.a).root)))) tp = tip('Es sollen beide Schlüssel gelöscht werden, nacheinander.', 'Both keys are to be deleted, one after the other.');
+      else if (lsEq(a, tKeys(tIn(t2)))) tp = tip('Das ist die Inorder (sortiert). Gefragt ist die Preorder.', 'That is the in-order (sorted). The pre-order is asked for.');
+    }
+    return [{ f: 'pre', ok: lsEq(a, exp), exp: jl(exp), tip: tp }];
+  },
+  hint: M('Drei Fälle: Blatt → weg. Ein Kind → das Kind rückt hoch. Zwei Kinder → einmal nach rechts, dann immer nach links; dieser Schlüssel ersetzt den gelöschten.', 'Three cases: leaf → gone. One child → the child moves up. Two children → once right, then always left; that key replaces the deleted one.'),
+  sol(I) { const r1 = bstDeleteSteps(I.t, I.b), r2 = bstDeleteSteps(r1.root, I.a); const end = r2.root;
+    return { steps: [{ t: I.t, hl: {}, msg: M('Ausgangsbaum.', 'Starting tree.') }, ...r1.steps, ...r2.steps, { t: end, hl: {}, lab: Object.fromEntries(tPre(end).map((n, i) => [n.k, String(i + 1)])), msg: M(`Preorder (Zahlen am Knoten): ${jl(tKeys(tPre(end)))}`, `Pre-order (numbers at the nodes): ${jl(tKeys(tPre(end)))}`) }] }; } });
+
+/* 2.4 reconstruction */
+TEX.push({ id: 'b6', lvl: 2, n: '2.4', topic: 'tree-struct', title: M('Baum aus zwei Durchläufen rekonstruieren', 'Rebuild a tree from two traversals'), src: M('beliebte Klausuraufgabe', 'a popular exam task'),
+  gen(R) { return { t: tRandShape(R, LETTERS.slice(0, 7)) }; },
+  body: I => `<p>${esc(tx(M('Von einem Binärbaum (keine Suchbaum-Ordnung) kennst du nur zwei Durchläufe. Rekonstruiere den Baum auf Papier und gib die Postorder an.', 'Of a binary tree (no search-tree order) you only know two traversals. Rebuild the tree on paper and give the post-order.')))}</p>
+    <p class="mono tex-seq">Preorder: ${jl(tKeys(tPre(I.t)))}<br>Inorder: ${jl(tKeys(tIn(I.t)))}</p>`,
+  fields: () => [{ id: 'post', lab: M('Postorder', 'Post-order'), ph: 1 }],
+  check(I, V) { const exp = tKeys(tPost(I.t)), a = lsP(V.post); let tp = null;
+    if (!lsEq(a, exp) && a.length) { if (lsEq(a, tKeys(tPre(I.t)).reverse())) tp = tip('Postorder ist nicht die umgedrehte Preorder. Zeichne zuerst den Baum.', 'Post-order is not the reversed pre-order. Draw the tree first.'); else if (a[a.length - 1] !== String(I.t.k)) tp = tip(`In der Postorder steht die Wurzel ganz am Ende. Die Wurzel ist das erste Element der Preorder: ${I.t.k}.`, `In post-order the root is at the very end. The root is the first element of the pre-order: ${I.t.k}.`); }
+    return [{ f: 'post', ok: lsEq(a, exp), exp: jl(exp), tip: tp }]; },
+  hint: M('Das erste Element der Preorder ist die Wurzel. In der Inorder steht links von der Wurzel genau der linke Teilbaum, rechts davon der rechte. Dann wiederholst du das für jeden Teilbaum.', 'The first element of the pre-order is the root. In the in-order, exactly the left subtree stands to the left of the root, and the right subtree to the right. Then repeat this for each subtree.'),
+  sol(I) {
+    const order = tPre(I.t), inK = tKeys(tIn(I.t)), steps = [], shown = new Set();
+    const restrict = n => n && shown.has(n.k) ? { ...n, l: restrict(n.l), r: restrict(n.r) } : null;
+    for (const n of order) {
+      shown.add(n.k); const sub = tKeys(tIn(n)), i = sub.indexOf(n.k), L = sub.slice(0, i), Rr = sub.slice(i + 1), par = tParent(I.t, n);
+      steps.push({ t: restrict(I.t), hl: { [n.k]: 'new' }, msg: M(`${par ? `Im ${par.l === n ? 'linken' : 'rechten'} Teilbaum von ${par.k} kommt in der Preorder als Erstes ${n.k}: Das ist seine Wurzel.` : `Die Preorder beginnt mit ${n.k}: Das ist die Wurzel.`} In der Inorder stehen links von ${n.k}: ${L.length ? L.join(' ') : 'nichts'}, rechts: ${Rr.length ? Rr.join(' ') : 'nichts'}.`, `${par ? `In the ${par.l === n ? 'left' : 'right'} subtree of ${par.k}, ${n.k} comes first in the pre-order: it is its root.` : `The pre-order starts with ${n.k}: this is the root.`} In the in-order, to the left of ${n.k}: ${L.length ? L.join(' ') : 'nothing'}, to the right: ${Rr.length ? Rr.join(' ') : 'nothing'}.`) });
+    }
+    steps.push({ t: I.t, hl: {}, lab: Object.fromEntries(tPost(I.t).map((n, i) => [n.k, String(i + 1)])), msg: M(`Der Baum ist vollständig. Postorder (Zahlen am Knoten): ${jl(tKeys(tPost(I.t)))}`, `The tree is complete. Post-order (numbers at the nodes): ${jl(tKeys(tPost(I.t)))}`) });
+    return { steps };
+  } });
+
+/* 3.1 Java tracing */
+const JNODE = 'class Node {\n  int key;\n  Node left, right;   // null = kein Kind / no child\n}\n\n';
+const JV = {
+  sum: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  return n.key + f(n.left) + f(n.right);\n}', f: n => n ? n.k + JV.sum.f(n.l) + JV.sum.f(n.r) : 0, how: (n, a, b) => `${n.k} + ${a} + ${b}` },
+  leaves: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  if (n.left == null && n.right == null) return 1;\n  return f(n.left) + f(n.right);\n}', f: n => !n ? 0 : !n.l && !n.r ? 1 : JV.leaves.f(n.l) + JV.leaves.f(n.r), how: (n, a, b) => !n.l && !n.r ? (lang === 'de' ? 'Blatt' : 'leaf') : `${a} + ${b}` },
+  height: { code: 'static int f(Node n) {\n  if (n == null) return -1;\n  return 1 + Math.max(f(n.left), f(n.right));\n}', f: n => tH(n), how: (n, a, b) => `1 + max(${a}, ${b})` },
+  one: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  int c = 0;\n  if ((n.left == null) != (n.right == null)) c = 1;\n  return c + f(n.left) + f(n.right);\n}', f: n => n ? ((!n.l) !== (!n.r) ? 1 : 0) + JV.one.f(n.l) + JV.one.f(n.r) : 0, how: (n, a, b) => `${(!n.l) !== (!n.r) ? 1 : 0} + ${a} + ${b}` },
+  path: { code: 'static int walk(Node root) {\n  int s = 0;\n  Node c = root;\n  while (c != null) {\n    s = s + c.key;\n    if (c.key % 2 == 0) c = c.left;\n    else c = c.right;\n  }\n  return s;\n}' }
+};
+function jPath(t, even) { const p = []; let c = t; while (c) { p.push(c); c = (c.k % 2 === 0) === even ? c.l : c.r; } return p; }
+TEX.push({ id: 'b7', lvl: 3, n: '3.1', topic: 'tree-prog', title: M('Java: Was berechnet die Methode?', 'Java: what does the method compute?'), src: M('Programmierung, Kap. II.3', 'Programmierung, ch. II.3'),
+  gen(R) { const n = rInt(R, 6, 7); return { t: tRandShape(R, rDistinct(R, n, 1, 20)), v: rPick(R, ['sum', 'leaves', 'height', 'one', 'path']) }; },
+  body: I => `<p>${esc(tx(M(`Der Baum unten ist mit der Klasse Node gebaut, root zeigt auf die Wurzel. Was liefert ${I.v === 'path' ? 'walk(root)' : 'f(root)'}?`, `The tree below is built from the class Node; root points to the root. What does ${I.v === 'path' ? 'walk(root)' : 'f(root)'} return?`)))}</p><div class="tex-2">${codeB(JNODE + JV[I.v].code)}${tSVG(I.t)}</div>`,
+  fields: () => [{ id: 'v', lab: M('Rückgabewert', 'Return value'), num: 1 }],
+  check(I, V) {
+    const a = nP(V.v), t = I.t; let exp, tp = null;
+    if (I.v === 'path') { exp = jPath(t, true).reduce((s, n) => s + n.k, 0); if (a === jPath(t, false).reduce((s, n) => s + n.k, 0) && a !== exp) tp = tip('Richtung vertauscht: Bei geradem Schlüssel (key % 2 == 0) geht es nach links.', 'Direction swapped: with an even key (key % 2 == 0) the walk goes left.'); }
+    else { exp = JV[I.v].f(t);
+      if (I.v === 'height' && a === exp + 1) tp = tip('Der Basisfall liefert −1, nicht 0. Ein Blatt hat damit Höhe 1 + max(−1, −1) = 0.', 'The base case returns −1, not 0. So a leaf has height 1 + max(−1, −1) = 0.');
+      if (I.v === 'leaves' && a === tSize(t)) tp = tip('Gezählt werden nur Knoten ohne Kinder: Für alle anderen wird nur weitergereicht.', 'Only nodes without children are counted: all others just pass the results on.');
+      if (I.v === 'one' && a === tPre(t).filter(n => n.l && n.r).length) tp = tip('!= zwischen den beiden Tests ist ein exklusives Oder: genau eines der Kinder fehlt.', '!= between the two tests is an exclusive or: exactly one of the children is missing.');
+    }
+    return [{ f: 'v', ok: a === exp, exp, tip: tp }];
+  },
+  hint: I => I.v === 'path' ? M('Gehe die Schleife Durchlauf für Durchlauf durch und schreibe s und c in eine Tabelle.', 'Go through the loop iteration by iteration and write s and c into a table.') : M('Rechne von unten nach oben: Zuerst f für die Blätter (dort ist f(null) bekannt), dann für ihre Elternknoten und so weiter bis zur Wurzel.', 'Compute from the bottom up: first f for the leaves (where f(null) is known), then for their parents, and so on up to the root.'),
+  sol(I) {
+    const t = I.t;
+    if (I.v === 'path') { const p = jPath(t, true); let s = 0; return { steps: p.map((n, i) => { s += n.k; return { t, hl: pathHL(p.slice(0, i + 1).map(x => x.k), { [n.k]: 'cur' }), msg: M(`c = ${n.k}: s = ${s}. ${n.k} ist ${n.k % 2 === 0 ? 'gerade → links' : 'ungerade → rechts'}${(n.k % 2 === 0 ? n.l : n.r) ? '.' : ', dort ist null: Die Schleife endet.'}`, `c = ${n.k}: s = ${s}. ${n.k} is ${n.k % 2 === 0 ? 'even → left' : 'odd → right'}${(n.k % 2 === 0 ? n.l : n.r) ? '.' : '; there is null: the loop ends.'}`) }; }).concat([{ t, hl: pathHL(p.map(x => x.k)), msg: M(`Ergebnis: ${s}`, `Result: ${s}`) }]) }; }
+    const J = JV[I.v], lab = {}, steps = [], base = I.v === 'height' ? -1 : 0;
+    for (const n of tPost(t)) {
+      const a = n.l ? J.f(n.l) : base, b = n.r ? J.f(n.r) : base, v = J.f(n); lab[n.k] = String(v);
+      steps.push({ t, hl: Object.assign(Object.fromEntries(Object.keys(lab).map(k => [k, 'vis'])), { [n.k]: 'cur' }), lab: { ...lab }, msg: M(`f(${n.k}) = ${J.how(n, a, b)} = ${v}${!n.l || !n.r ? ` (f(null) = ${base})` : ''}`, `f(${n.k}) = ${J.how(n, a, b)} = ${v}${!n.l || !n.r ? ` (f(null) = ${base})` : ''}`) });
+    }
+    steps.push({ t, hl: { [t.k]: 'new' }, lab, msg: M(`Die Rekursion liefert die Werte von unten nach oben (wie eine Postorder). f(root) = ${J.f(t)}.`, `The recursion delivers the values from the bottom up (like a post-order). f(root) = ${J.f(t)}.`) });
+    return { steps };
+  } });
+
+/* 3.2 Haskell foldTree */
+const hsTerm = n => n ? `Node ${n.l ? '(' + hsTerm(n.l) + ')' : 'Leaf'} ${n.k} ${n.r ? '(' + hsTerm(n.r) + ')' : 'Leaf'}` : 'Leaf';
+const HSDEF = 'data Tree a = Leaf | Node (Tree a) a (Tree a)\n\nfoldTree :: (b -> a -> b -> b) -> b -> Tree a -> b\nfoldTree f z Leaf         = z\nfoldTree f z (Node l x r) = f (foldTree f z l) x (foldTree f z r)\n\nt :: Tree Int\nt = ';
+TEX.push({ id: 'b8', lvl: 3, n: '3.2', topic: 'tree-prog', title: M('Haskell: foldTree auswerten', 'Haskell: evaluating foldTree'), src: M('Programmierung, Kap. III, Klausurstil', 'Programmierung, ch. III, exam style'),
+  gen(R) { const n = rInt(R, 4, 6); return { t: tRandShape(R, rDistinct(R, n, 1, 9)) }; },
+  body: I => `<p>${esc(tx(M('Ein Baum mit Werten in den Knoten und eine Faltung, die jeden Node durch eine Funktion f ersetzt und jedes Leaf durch z.', 'A tree with values in its nodes and a fold that replaces every Node by a function f and every Leaf by z.')))}</p><div class="tex-stack">${codeB(HSDEF + hsTerm(I.t))}${tSVG(I.t)}</div>`,
+  fields: () => [{ id: 'a', lab: M('foldTree (\\l x r -> l + x + r) 0 t', 'foldTree (\\l x r -> l + x + r) 0 t'), num: 1, code: 1 }, { id: 'b', lab: M('foldTree (\\l x r -> l ++ [x] ++ r) [] t', 'foldTree (\\l x r -> l ++ [x] ++ r) [] t'), code: 1, phx: '[1,2,3]' }, { id: 'c', lab: M('foldTree (\\l x r -> 1 + max l r) 0 t', 'foldTree (\\l x r -> 1 + max l r) 0 t'), num: 1, code: 1 }, { id: 'd', lab: M('Typ von foldTree (\\l x r -> l ++ [x] ++ r) []', 'Type of foldTree (\\l x r -> l ++ [x] ++ r) []'), code: 1, phx: 'Tree a -> …' }],
+  check(I, V) {
+    const t = I.t, s = tKeys(tPre(t)).reduce((a, b) => a + b, 0), inl = tKeys(tIn(t)), h = tH(t) + 1, b = lsP(V.b), te = HT.eq(String(V.d || ''), 'Tree a -> [a]');
+    return [
+      { f: 'a', ok: nP(V.a) === s, exp: s },
+      { f: 'b', ok: lsEq(b, inl), exp: `[${inl.join(',')}]`, tip: !lsEq(b, inl) && lsEq(b, tKeys(tPre(t))) ? tip('Das wäre [x] ++ l ++ r (Preorder). Hier steht x zwischen l und r: Inorder.', 'That would be [x] ++ l ++ r (pre-order). Here x stands between l and r: in-order.') : null },
+      { f: 'c', ok: nP(V.c) === h, exp: h, tip: nP(V.c) === h - 1 ? tip('Leaf liefert 0, und jeder Node zählt 1 dazu: Hier werden Knoten auf dem längsten Weg gezählt, nicht Kanten.', 'Leaf gives 0 and every Node adds 1: here the nodes on the longest path are counted, not the edges.') : null },
+      { f: 'd', ok: te === true, exp: 'Tree a -> [a]', tip: te === null && String(V.d || '').trim() ? tip('Der Typ ist nicht lesbar. Beispiel: Tree a -> Int', 'The type cannot be read. Example: Tree a -> Int') : te === false ? tip('foldTree hat zwei von drei Argumenten bekommen, es fehlt noch der Baum. Der Startwert [] zeigt: b ist ein Listentyp, und wegen [x] gilt b = [a].', 'foldTree has received two of its three arguments; the tree is still missing. The start value [] shows that b is a list type, and because of [x], b = [a].') : null }
+    ];
+  },
+  hint: M('Ersetze in Gedanken jedes Leaf durch z und jeden Node l x r durch f l x r. Dann rechnest du von den Blättern nach oben.', 'In your head, replace every Leaf by z and every Node l x r by f l x r. Then compute from the leaves upwards.'),
+  sol(I) {
+    const t = I.t, mk = (fn, fmt) => { const v = new Map(); for (const n of tPost(t)) v.set(n, fn(n.l ? v.get(n.l) : null, n.k, n.r ? v.get(n.r) : null)); return Object.fromEntries([...v].map(([n, x]) => [n.k, fmt(x)])); };
+    const S = mk((l, x, r) => (l ?? 0) + x + (r ?? 0), String), L = mk((l, x, r) => [...(l || []), x, ...(r || [])], a => `[${a.join(',')}]`), H = mk((l, x, r) => 1 + Math.max(l ?? 0, r ?? 0), String);
+    return { steps: [
+      { t, hl: {}, lab: S, msg: M(`Summe: An jedem Knoten steht foldTree für seinen Teilbaum, Leaf zählt 0. Wurzel: ${S[t.k]}.`, `Sum: each node shows foldTree for its subtree, Leaf counts 0. Root: ${S[t.k]}.`) },
+      { t, hl: {}, lab: L, labPos: 'below', dx: 70, msg: M(`Liste: l ++ [x] ++ r setzt den Knoten zwischen die Listen seiner Teilbäume – das ist die Inorder: ${L[t.k]}.`, `List: l ++ [x] ++ r puts the node between the lists of its subtrees – that is the in-order: ${L[t.k]}.`) },
+      { t, hl: {}, lab: H, msg: M(`1 + max l r: Jeder Node zählt 1, Leaf 0. Das ist die Anzahl der Knoten auf dem längsten Weg: ${H[t.k]} (Höhe in Kanten + 1).`, `1 + max l r: every Node counts 1, Leaf 0. This is the number of nodes on the longest path: ${H[t.k]} (height in edges + 1).`) },
+      { msg: M('Typ: foldTree :: (b -> a -> b -> b) -> b -> Tree a -> b. Die Funktion baut mit [x] und ++ Listen, der Startwert ist [], also b = [a]. Nach zwei Argumenten bleibt Tree a -> [a].', 'Type: foldTree :: (b -> a -> b -> b) -> b -> Tree a -> b. The function builds lists with [x] and ++, the start value is [], so b = [a]. After two arguments, Tree a -> [a] remains.') }
+    ] };
+  } });
+
+/* 3.3 Prolog predicates on trees */
+const PT1 = 'node(node(nil, 1, nil), 2, node(nil, 3, nil))', PT3 = 'node(node(node(nil, 4, nil), 5, nil), 6, nil)';
+const PV = {
+  summe: { q: M('Schreibe summe(T, S): S ist die Summe aller Zahlen im Baum T.', 'Write summe(T, S): S is the sum of all numbers in the tree T.'), model: 'summe(nil, 0).\nsumme(node(L, X, R), S) :- summe(L, SL), summe(R, SR), S is SL + X + SR.',
+    tests: [{ q: 'summe(nil, S)', exp: ['S = 0'] }, { q: `summe(${PT1}, S)`, exp: ['S = 6'] }, { q: `summe(${PT3}, S)`, exp: ['S = 15'] }, { q: `summe(${PT1}, 5)`, exp: false }] },
+  anzahl: { q: M('Schreibe anzahl(T, N): N ist die Anzahl der Knoten im Baum T.', 'Write anzahl(T, N): N is the number of nodes in the tree T.'), model: 'anzahl(nil, 0).\nanzahl(node(L, _, R), N) :- anzahl(L, NL), anzahl(R, NR), N is NL + NR + 1.',
+    tests: [{ q: 'anzahl(nil, N)', exp: ['N = 0'] }, { q: `anzahl(${PT1}, N)`, exp: ['N = 3'] }, { q: `anzahl(node(${PT1}, 9, ${PT3}), N)`, exp: ['N = 7'] }, { q: 'anzahl(node(nil, a, nil), 1)', exp: true }] },
+  blaetter: { q: M('Schreibe blaetter(T, N): N ist die Anzahl der Blätter von T. Ein Blatt ist ein Knoten node(nil, X, nil). Jede Anfrage soll genau eine Antwort liefern.', 'Write blaetter(T, N): N is the number of leaves of T. A leaf is a node node(nil, X, nil). Every query should give exactly one answer.'),
+    model: 'blaetter(nil, 0).\nblaetter(node(nil, _, nil), 1).\nblaetter(node(L, _, R), N) :- L \\= nil, blaetter(L, NL), blaetter(R, NR), N is NL + NR.\nblaetter(node(nil, _, R), N) :- R \\= nil, blaetter(R, N).',
+    tests: [{ q: 'blaetter(nil, N)', exp: ['N = 0'] }, { q: 'blaetter(node(nil, 5, nil), N)', exp: ['N = 1'] }, { q: `blaetter(${PT1}, N)`, exp: ['N = 2'] }, { q: `blaetter(${PT3}, N)`, exp: ['N = 1'] }] },
+  spiegel: { q: M('Schreibe spiegel(T, S): S ist T gespiegelt, also mit vertauschten linken und rechten Teilbäumen auf allen Ebenen.', 'Write spiegel(T, S): S is T mirrored, i.e. with left and right subtrees swapped on every level.'), model: 'spiegel(nil, nil).\nspiegel(node(L, X, R), node(R2, X, L2)) :- spiegel(L, L2), spiegel(R, R2).',
+    tests: [{ q: 'spiegel(nil, S)', exp: ['S = nil'] }, { q: `spiegel(${PT1}, S)`, exp: ['S = node(node(nil,3,nil),2,node(nil,1,nil))'] }, { q: `spiegel(${PT3}, S)`, exp: ['S = node(nil,6,node(nil,5,node(nil,4,nil)))'] }, { q: 'spiegel(node(nil, 1, nil), node(nil, 1, nil))', exp: true }] }
+};
+TEX.push({ id: 'b9', lvl: 3, n: '3.3', topic: 'tree-prog', title: M('Prolog: Prädikate über Bäume', 'Prolog: predicates on trees'), src: M('Programmierung, Kap. IV', 'Programmierung, ch. IV'),
+  gen(R) { return { v: rPick(R, Object.keys(PV)) }; },
+  body: I => `<p>${esc(tx(M('Bäume sind in Prolog Terme: nil ist der leere Baum, node(L, X, R) ein Knoten mit linkem Teilbaum L, Wert X und rechtem Teilbaum R.', 'In Prolog, trees are terms: nil is the empty tree, node(L, X, R) a node with left subtree L, value X and right subtree R.')))}</p><p><b>${esc(tx(PV[I.v].q))}</b></p>`,
+  fields: I => [{ id: 'code', area: 1, lab: M('Dein Programm', 'Your program'), start: `% ${I.v}(T, ...)\n` }],
+  check(I, V) {
+    const P = PV[I.v], prog = V.code || '', items = []; let tp = null;
+    P.tests.forEach(ts => {
+      const r = PL.run(prog, ts.q); let ok = false, got = null, err = null;
+      if (r.error) err = r.error === 'unknown' ? lt('perr_unknown', { d: r.detail }) : r.error === 'limit' ? lt('perr_limit') : r.error === 'inst' ? lt('perr_inst') : lt('perr_syntax');
+      else { got = [...new Set(r.answers.map(fmtAns))]; ok = ts.exp === false ? !r.answers.length : ts.exp === true ? r.answers.length > 0 : got.length === ts.exp.length && ts.exp.every(e => got.map(normV).includes(normV(e))); }
+      items.push({ f: 'code', test: ts, ok, got, err });
+    });
+    if (!items.every(i => i.ok) && prog.trim()) {
+      const gotAll = items.flatMap(i => i.got || []).join(' ');
+      if (/\d\s*\+|\+\s*\d/.test(gotAll)) tp = tip('Prolog rechnet nur mit is: S is SL + X + SR. Mit = wird der Ausdruck nur als Term gespeichert.', 'Prolog only computes with is: S is SL + X + SR. With = the expression is merely stored as a term.');
+      else if (items.some(i => i.err === lt('perr_limit'))) tp = tip('Endlosschleife: Ruft sich das Prädikat mit demselben Baum wieder auf? Rekursiv geht es immer mit den Teilbäumen L und R weiter.', 'Infinite loop: does the predicate call itself with the same tree again? The recursion always continues with the subtrees L and R.');
+      else if (!items[0].ok && !items[0].err && (items[0].got || []).length === 0) tp = tip('Der leere Baum nil braucht eine eigene Klausel (Basisfall).', 'The empty tree nil needs its own clause (base case).');
+      else if (I.v === 'blaetter' && items.some(i => (i.got || []).length > 1)) tp = tip('Für ein Blatt passen zwei Klauseln: die Blatt-Klausel und die allgemeine Knoten-Klausel. Schließe in der allgemeinen Klausel mit L \\= nil bzw. R \\= nil aus, dass beide Teilbäume leer sind.', 'Two clauses match a leaf: the leaf clause and the general node clause. In the general clause, use L \\= nil or R \\= nil to rule out that both subtrees are empty.');
+    }
+    if (tp) items[items.length - 1].tip = tp;
+    return items;
+  },
+  hint: M('Zwei Fälle wie bei Listen: eine Klausel für nil, eine für node(L, X, R), die das Prädikat für L und R aufruft und die Ergebnisse verbindet.', 'Two cases, as with lists: one clause for nil, one for node(L, X, R) that calls the predicate for L and R and combines the results.'),
+  sol(I) { return { html: `<div class="lxsol"><span class="lab">${esc(lt('solution'))}</span>${codeB(PV[I.v].model)}<p class="small muted">${esc(tx(M('Der Aufbau folgt dem Datentyp: Für jeden Konstruktor (nil, node) gibt es eine Klausel. Der rekursive Aufruf geht nur auf die Teilbäume, deshalb endet er immer.', 'The structure follows the data type: one clause per constructor (nil, node). The recursive call only goes to the subtrees, which is why it always terminates.')))}</p></div>` }; } });
+
+/* 4.1 AVL */
+TEX.push({ id: 'b10', lvl: 4, n: '4.1', topic: 'tree-struct', title: M('AVL-Baum: einfügen und rotieren', 'AVL tree: insert and rotate'), src: M('DSAL-Übung', 'DSAL exercise'),
+  gen(R) { let best = null; for (let i = 0; i < 60; i++) { const keys = rDistinct(R, 7, 1, 60), ev = []; avlBuild(keys, ev); const sc = ev.length + (ev.some(e => e.length === 2) ? 3 : 0); if (!best || sc > best.sc) best = { keys, sc }; if (sc >= 5) break; } return { keys: best.sc ? best.keys : [10, 20, 30, 25, 28, 5, 3] }; },
+  body: I => `<p>${esc(tx(M('Füge die Schlüssel der Reihe nach in einen leeren AVL-Baum ein. Nach jedem Einfügen wird sofort ausgeglichen, wenn eine Balance −2 oder +2 entsteht.', 'Insert the keys one after another into an empty AVL tree. After each insertion, rebalance immediately when a balance of −2 or +2 appears.')))} <span class="mono tex-seq">${jl(I.keys)}</span></p>`,
+  fields: () => [{ id: 'pre', lab: M('Preorder des fertigen AVL-Baums', 'Pre-order of the finished AVL tree'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }, { id: 'first', lab: M('Welche Rotation ist beim ersten Ausgleich nötig?', 'Which rotation is needed for the first rebalancing?'), mc: Object.entries(ROTN) }, { id: 'n', lab: M('Wie oft wird insgesamt ausgeglichen (einfache oder Doppelrotation)?', 'How many times is the tree rebalanced in total (single or double rotation)?'), num: 1 }],
+  check(I, V) {
+    const ev = [], t = avlBuild(I.keys, ev), exp = tKeys(tPre(t)), a = lsP(V.pre);
+    return [
+      { f: 'pre', ok: lsEq(a, exp), exp: jl(exp), tip: !lsEq(a, exp) && lsEq(a, tKeys(tPre(bstBuild(I.keys)))) ? tip('Das ist der gewöhnliche Suchbaum ohne Ausgleich. Nach jedem Einfügen musst du die Balancen auf dem Weg zur Wurzel prüfen und sofort rotieren.', 'That is the ordinary search tree without rebalancing. After each insertion you must check the balances on the way up to the root and rotate immediately.') : null },
+      { f: 'first', ok: V.first === ev[0], exp: tx(ROTN[ev[0]]), tip: V.first && V.first.length !== ev[0].length ? (ev[0].length === 2 ? tip('Schau dir das Kind auf der schweren Seite an: Ist es zur anderen Seite geneigt (ein Knick), reicht eine einfache Rotation nicht.', 'Look at the child on the heavy side: if it leans the other way (a kink), a single rotation is not enough.') : tip('Hier liegen schwerer Knoten und schweres Kind auf derselben Seite (gerade Linie): Eine einfache Rotation genügt.', 'Here the heavy node and the heavy child are on the same side (a straight line): a single rotation is enough.')) : null },
+      { f: 'n', ok: nP(V.n) === ev.length, exp: ev.length }
+    ];
+  },
+  hint: M('Balance = Höhe(rechts) − Höhe(links). Nach dem Einfügen gehst du vom neuen Blatt nach oben; der erste Knoten mit −2 oder +2 wird repariert. Gleiches Vorzeichen beim Kind: einfache Rotation. Verschiedenes Vorzeichen: Doppelrotation.', 'Balance = height(right) − height(left). After inserting, walk up from the new leaf; the first node with −2 or +2 is repaired. Same sign at the child: single rotation. Different sign: double rotation.'),
+  sol(I) { let t = null, steps = []; for (const k of I.keys) { const r = avlInsertSteps(t, k, true); t = r.root; steps = steps.concat(r.steps); }
+    steps.push({ t, hl: {}, lab: bfLab(t), msg: M(`Fertig. Preorder: ${jl(tKeys(tPre(t)))}`, `Done. Pre-order: ${jl(tKeys(tPre(t)))}`) }); return { steps }; } });
+
+/* 4.2 build heap */
+TEX.push({ id: 'b11', lvl: 4, n: '4.2', topic: 'tree-struct', title: M('Max-Heap aufbauen: zwei Wege', 'Building a max-heap: two ways'), src: M('DSAL-Übung (Heapsort)', 'DSAL exercise (heapsort)'),
+  gen(R) { for (let i = 0; i < 30; i++) { const a = rDistinct(R, 7, 1, 50); if (!lsEq(heapBuild(a).map(String), heapInsertAll(a))) return { a }; } return { a: [3, 9, 2, 7, 5, 8, 1] }; },
+  body: I => `<p>${esc(tx(M('Gegeben ist das Array (Index ab 0):', 'Given the array (index from 0):')))}</p>${arrHTML(I.a)}<p class="small muted">${esc(tx(M('Kinder von Index i: 2i + 1 und 2i + 2. Gib Arrays mit Leerzeichen getrennt ein.', 'Children of index i: 2i + 1 and 2i + 2. Enter arrays separated by spaces.')))}</p>`,
+  fields: () => [{ id: 'b', lab: M('Ergebnis von Build-Max-Heap (von unten nach oben, im Array selbst)', 'Result of Build-Max-Heap (bottom-up, in place)'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }, { id: 's', lab: M('Ergebnis, wenn man die Zahlen von links nach rechts nacheinander in einen leeren Max-Heap einfügt', 'Result of inserting the numbers from left to right, one by one, into an empty max-heap'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }],
+  check(I, V) {
+    const B = heapBuild(I.a), S = heapInsertAll(I.a), b = lsP(V.b), s = lsP(V.s), desc = I.a.slice().sort((x, y) => y - x);
+    const t1 = !lsEq(b, B) && lsEq(b, S) ? tip('Das ist das Ergebnis des Einfügens nacheinander. Build-Max-Heap lässt das Array, wie es ist, und lässt die Knoten von Index ⌊n/2⌋ − 1 rückwärts bis 0 versickern.', 'That is the result of inserting one by one. Build-Max-Heap leaves the array as it is and sifts down the nodes from index ⌊n/2⌋ − 1 backwards to 0.') : !lsEq(b, B) && lsEq(b, desc) ? tip('Ein Heap ist nicht sortiert: Es muss nur jeder Elternknoten größer als seine Kinder sein.', 'A heap is not sorted: each parent only has to be larger than its children.') : null;
+    const t2 = !lsEq(s, S) && lsEq(s, B) ? tip('Das ist Build-Max-Heap. Beim Einfügen kommt jede Zahl ans Ende und steigt nach oben, solange sie größer als ihr Elternknoten ist.', 'That is Build-Max-Heap. When inserting, each number goes to the end and rises as long as it is larger than its parent.') : null;
+    return [{ f: 'b', ok: lsEq(b, B), exp: jl(B), tip: t1 }, { f: 's', ok: lsEq(s, S), exp: jl(S), tip: t2 }];
+  },
+  hint: M('Build-Max-Heap: Starte beim letzten Knoten mit Kind (Index ⌊n/2⌋ − 1) und gehe rückwärts. Jeden Knoten tauschst du nach unten mit dem größeren Kind, bis er größer als beide Kinder ist.', 'Build-Max-Heap: start at the last node that has a child (index ⌊n/2⌋ − 1) and go backwards. Swap each node down with its larger child until it is larger than both children.'),
+  sol(I) { let h = [], steps = buildHeapSteps(I.a).steps; steps = steps.concat([{ msg: M('Jetzt der zweite Weg: nacheinander einfügen.', 'Now the second way: inserting one by one.') }]); for (const x of I.a) { const r = heapInsertSteps(h, x); h = r.a; steps = steps.concat(r.steps); } return { steps }; } });
+
+/* 4.3 extract max */
+function extractLeftFirst(a0) { const a = a0.slice(); a[0] = a[a.length - 1]; a.pop(); let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < a.length && a[l] > a[i]) m = l; else if (r < a.length && a[r] > a[i]) m = r; if (m === i) return a; [a[i], a[m]] = [a[m], a[i]]; i = m; } }
+TEX.push({ id: 'b12', lvl: 4, n: '4.3', topic: 'tree-struct', title: M('Zweimal das Maximum entfernen', 'Removing the maximum twice'), src: M('DSAL-Übung (Prioritätswarteschlange)', 'DSAL exercise (priority queue)'),
+  gen(R) { return { a: heapBuild(rDistinct(R, 9, 1, 60)) }; },
+  body: I => `<p>${esc(tx(M('Dieses Array ist ein Max-Heap. Entferne zweimal das Maximum (extractMax). Wie sieht das Array danach jeweils aus?', 'This array is a max-heap. Remove the maximum twice (extractMax). What does the array look like after each step?')))}</p>${arrHTML(I.a)}${tSVG(heapTree(I.a))}`,
+  fields: () => [{ id: 'a1', lab: M('Array nach dem ersten extractMax', 'Array after the first extractMax'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }, { id: 'a2', lab: M('Array nach dem zweiten extractMax', 'Array after the second extractMax'), ph: 1, phx: lang === 'de' ? 'z. B. 12 5 30' : 'e.g. 12 5 30' }],
+  check(I, V) {
+    const r1 = heapExtractSteps(I.a).a, r2 = heapExtractSteps(r1).a, x = lsP(V.a1), y = lsP(V.a2);
+    const tp = (ans, base, exp) => lsEq(ans, exp) || !ans.length ? null : lsEq(ans, extractLeftFirst(base)) ? tip('Du hast mit dem ersten Kind getauscht, das größer ist. Getauscht wird immer mit dem größeren der beiden Kinder, sonst stünde das kleinere Kind über dem größeren.', 'You swapped with the first child that is larger. Always swap with the larger of the two children, otherwise the smaller child would end up above the larger one.') : lsEq(ans, base.slice(1)) ? tip('Nicht alles nach vorn schieben: Das letzte Element kommt an die Wurzel und sinkt dann nach unten.', 'Do not shift everything forward: the last element goes to the root and then sinks down.') : null;
+    return [{ f: 'a1', ok: lsEq(x, r1), exp: jl(r1), tip: tp(x, I.a, r1) }, { f: 'a2', ok: lsEq(y, r2), exp: jl(r2), tip: tp(y, r1, r2) }];
+  },
+  hint: M('Maximum oben weg, letztes Element an die Wurzel, dann versickern: immer mit dem größeren Kind tauschen, bis beide Kinder kleiner sind.', 'Remove the top, move the last element to the root, then sift down: always swap with the larger child until both children are smaller.'),
+  sol(I) { const r1 = heapExtractSteps(I.a), r2 = heapExtractSteps(r1.a); return { steps: r1.steps.concat(r2.steps) }; } });
+
+/* 4.4 red-black */
+function rbInfo(t) {
+  const v = { rootRed: !!t && t.c === 'r', redRed: [], bh: null, bhDiff: false, lab: {} };
+  const go = n => { if (!n) return 1; const a = go(n.l), b = go(n.r); if (n.c === 'r' && ((n.l && n.l.c === 'r') || (n.r && n.r.c === 'r'))) v.redRed.push(n.k); if (a !== b || a < 0 || b < 0) { v.bhDiff = true; v.lab[n.k] = '≠'; return -99; } v.lab[n.k] = String(a); return a + (n.c === 'b' ? 1 : 0); };
+  const r = go(t); v.bh = v.bhDiff ? null : r - (t.c === 'b' ? 1 : 0);
+  v.rules = [v.rootRed && 'root', v.redRed.length && 'rr', v.bhDiff && 'bh'].filter(Boolean); return v;
+}
+function balanced(keys) { if (!keys.length) return null; const m = keys.length >> 1; return { k: keys[m], l: balanced(keys.slice(0, m)), r: balanced(keys.slice(m + 1)) }; }
+const RBR = { root: M('Die Wurzel ist rot.', 'The root is red.'), rr: M('Ein roter Knoten hat ein rotes Kind.', 'A red node has a red child.'), bh: M('Nicht alle Wege haben gleich viele schwarze Knoten.', 'Not all paths have the same number of black nodes.') };
+TEX.push({ id: 'b13', lvl: 4, n: '4.4', topic: 'tree-struct', title: M('Rot-Schwarz-Baum prüfen', 'Checking a red-black tree'), src: M('DSAL-Übung', 'DSAL exercise'),
+  gen(R) {
+    for (let tries = 0; tries < 80; tries++) {
+      const keys = rDistinct(R, rInt(R, 6, 10), 1, 60).sort((a, b) => a - b), t = balanced(keys), d = tH(t);
+      const red = new Set(); for (let L = 1; L <= d; L++) if (!red.has(L - 1) && R() < 0.55) red.add(L);
+      tPre(t).forEach(n => n.c = red.has(tDepth(t, n)) ? 'r' : 'b');
+      if (rbInfo(t).rules.length) continue;
+      const kind = rPick(R, ['ok', 'ok', 'root', 'rr', 'bh']);
+      if (kind === 'root') t.c = 'r';
+      if (kind === 'rr') { const c = rShuf(R, tPre(t).filter(n => n.c === 'r' && tParent(t, n) && tParent(t, n) !== t))[0]; if (!c) continue; tParent(t, c).c = 'r'; }
+      if (kind === 'bh') { const c = rShuf(R, tPre(t).filter(n => n !== t && n.c === 'r'))[0]; if (!c) continue; c.c = 'b'; }
+      const inf = rbInfo(t); if (kind !== 'ok' && !inf.rules.length) continue;
+      return { t, kind };
+    }
+    const t = balanced([10, 20, 30]); t.c = 'b'; t.l.c = 'r'; t.r.c = 'r'; return { t, kind: 'ok' };
+  },
+  body: I => `<p>${esc(tx(M('Ein Rot-Schwarz-Baum ist ein Suchbaum mit Farben. Regeln: (1) Jeder Knoten ist rot oder schwarz. (2) Die Wurzel ist schwarz. (3) Die nil-Blätter (kleine Quadrate) sind schwarz. (4) Ein roter Knoten hat nur schwarze Kinder. (5) Jeder Weg von einem Knoten nach unten zu einem nil-Blatt hat gleich viele schwarze Knoten.', 'A red-black tree is a search tree with colours. Rules: (1) Every node is red or black. (2) The root is black. (3) The nil leaves (small squares) are black. (4) A red node has only black children. (5) Every path from a node down to a nil leaf contains the same number of black nodes.')))}</p>${tSVG(I.t, { nil: true, cls: n => n.c === 'r' ? 'rb-r' : 'rb-b' })}`,
+  fields: () => [{ id: 'ok', lab: M('Gültiger Rot-Schwarz-Baum?', 'Valid red-black tree?'), mc: [['y', M('Ja', 'Yes')], ['n', M('Nein', 'No')]] }, { id: 'bh', lab: M('Falls ja: Schwarzhöhe der Wurzel (schwarze Knoten auf dem Weg nach unten, ohne die Wurzel, mit dem nil-Blatt)', 'If yes: black height of the root (black nodes on the way down, without the root, including the nil leaf)'), num: 1, short: 1 }, { id: 'rule', lab: M('Falls nein: Welche Regel ist verletzt?', 'If no: which rule is broken?'), mc: Object.entries(RBR) }],
+  check(I, V) {
+    const inf = rbInfo(I.t), ok = !inf.rules.length, r = [{ f: 'ok', ok: V.ok === (ok ? 'y' : 'n'), exp: ok ? txt('yes') : txt('no') }];
+    if (ok) { const a = nP(V.bh); r.push({ f: 'bh', ok: a === inf.bh, exp: inf.bh, tip: a === inf.bh - 1 ? tip('Die nil-Blätter zählen mit, sie sind schwarz.', 'The nil leaves count too; they are black.') : a === inf.bh + 1 ? tip('Die Wurzel selbst wird nicht mitgezählt.', 'The root itself is not counted.') : null }); }
+    else r.push({ f: 'rule', ok: inf.rules.includes(V.rule), exp: inf.rules.map(x => tx(RBR[x])).join(' / ') });
+    return r;
+  },
+  hint: M('Prüfe drei Dinge: Farbe der Wurzel, rote Knoten mit rotem Kind, und zähle auf ein paar Wegen von oben bis zum nil-Quadrat die schwarzen Knoten.', 'Check three things: the colour of the root, red nodes with a red child, and count the black nodes on a few paths from the top down to a nil square.'),
+  sol(I) { const inf = rbInfo(I.t), hl = Object.fromEntries(inf.redRed.map(k => [k, 'bad']));
+    return { steps: [{ t: I.t, nil: true, rb: 1, hl, lab: inf.lab, msg: M(`Die Zahl an jedem Knoten ist seine Schwarzhöhe (≠: die Wege darunter sind ungleich). ${inf.rules.length ? 'Verletzt: ' + inf.rules.map(x => RBR[x].de).join(' ') : `Alles in Ordnung. Schwarzhöhe der Wurzel: ${inf.bh}.`}${inf.redRed.length ? ` Rot-rot bei ${inf.redRed.join(', ')}.` : ''}`, `The number at each node is its black height (≠: the paths below it differ). ${inf.rules.length ? 'Broken: ' + inf.rules.map(x => RBR[x].en).join(' ') : `Everything is fine. Black height of the root: ${inf.bh}.`}${inf.redRed.length ? ` Red-red at ${inf.redRed.join(', ')}.` : ''}`) }] }; } });
+
+/* 4.5 counting + proof */
+const avlMin = h => h < 0 ? 0 : h === 0 ? 1 : avlMin(h - 1) + avlMin(h - 2) + 1;
+function fibTree(h) { if (h < 0) return null; if (h === 0) return tN(0); return tN(0, fibTree(h - 1), fibTree(h - 2)); }
+TEX.push({ id: 'b14', lvl: 4, n: '4.5', topic: 'tree-struct', title: M('Zählen und beweisen', 'Counting and proving'), src: M('DSAL-Übung, „Beweisen Sie …“', 'DSAL exercise, “Prove that …”'),
+  gen(R) { let n; do { n = rInt(R, 9, 60); } while ((n & (n + 1)) === 0); return { h: rInt(R, 2, 5), n, ha: rInt(R, 2, 5), m: rInt(R, 5, 30) }; },
+  body: I => `<p>${esc(tx(M('Höhe zählt Kanten (ein einzelner Knoten hat Höhe 0). Rechne zuerst an kleinen Beispielen und erkenne das Muster.', 'Height counts edges (a single node has height 0). Work out small examples first and spot the pattern.')))}</p>`,
+  fields: I => [{ id: 'a', lab: M(`Höchstens wie viele Knoten hat ein Binärbaum der Höhe ${I.h}?`, `At most how many nodes does a binary tree of height ${I.h} have?`), num: 1 }, { id: 'b', lab: M(`Wie klein kann die Höhe eines Binärbaums mit ${I.n} Knoten höchstens werden (minimale Höhe)?`, `How small can the height of a binary tree with ${I.n} nodes be (minimum height)?`), num: 1 }, { id: 'c', lab: M(`Wie viele Knoten hat ein AVL-Baum der Höhe ${I.ha} mindestens?`, `At least how many nodes does an AVL tree of height ${I.ha} have?`), num: 1 }, { id: 'd', lab: M(`Wie viele null-Referenzen (leere Teilbäume) hat ein Binärbaum mit ${I.m} Knoten?`, `How many null references (empty subtrees) does a binary tree with ${I.m} nodes have?`), num: 1 }],
+  check(I, V) {
+    const A = 2 ** (I.h + 1) - 1, B = Math.floor(Math.log2(I.n)), C = avlMin(I.ha), D = I.m + 1, a = nP(V.a), b = nP(V.b), c = nP(V.c), d = nP(V.d);
+    return [
+      { f: 'a', ok: a === A, exp: A, tip: a === 2 ** I.h - 1 ? tip(`Höhe ${I.h} heißt ${I.h + 1} Ebenen (0 bis ${I.h}). Ebene i hat höchstens 2^i Knoten.`, `Height ${I.h} means ${I.h + 1} levels (0 to ${I.h}). Level i has at most 2^i nodes.`) : a === 2 ** (I.h + 1) ? tip('Fast: 1 + 2 + 4 + … + 2^h = 2^(h+1) − 1.', 'Almost: 1 + 2 + 4 + … + 2^h = 2^(h+1) − 1.') : null },
+      { f: 'b', ok: b === B, exp: B, tip: b === B + 1 ? tip('Das wäre die Zahl der Ebenen. Die Höhe ist eins kleiner: ⌊log₂ n⌋.', 'That would be the number of levels. The height is one less: ⌊log₂ n⌋.') : null },
+      { f: 'c', ok: c === C, exp: C, tip: c === 2 ** I.ha ? tip('Der dünnste AVL-Baum: Wurzel + ein Teilbaum der Höhe h−1 + einer der Höhe h−2. Also N(h) = N(h−1) + N(h−2) + 1 mit N(0) = 1, N(1) = 2.', 'The thinnest AVL tree: root + a subtree of height h−1 + one of height h−2. So N(h) = N(h−1) + N(h−2) + 1 with N(0) = 1, N(1) = 2.') : null },
+      { f: 'd', ok: d === D, exp: D, tip: d === I.m - 1 ? tip('n − 1 ist die Zahl der Kanten. Jeder Knoten hat zwei Kinder-Plätze, insgesamt 2n; davon sind n − 1 belegt.', 'n − 1 is the number of edges. Each node has two child slots, 2n in total; n − 1 of them are taken.') : d === I.m ? tip('Probiere es an einem einzelnen Knoten: Er hat zwei null-Referenzen.', 'Try it on a single node: it has two null references.') : null }
+    ];
+  },
+  hint: M('Male für kleine Höhen (0, 1, 2) den vollsten bzw. dünnsten Baum und zähle. Für die null-Referenzen: Zähle Kinder-Plätze (2 pro Knoten) und Kanten.', 'For small heights (0, 1, 2), draw the fullest or the thinnest tree and count. For the null references: count child slots (2 per node) and edges.'),
+  sol(I) {
+    const A = 2 ** (I.h + 1) - 1, full = I.h <= 3 ? heapTree(Array.from({ length: A }, (_, i) => i + 1)) : heapTree(Array.from({ length: 7 }, (_, i) => i + 1));
+    const ft = fibTree(Math.min(I.ha, 4)); let c = 1; tIn(ft).forEach(n => n.k = c++);
+    return { steps: [
+      { t: full, hl: {}, msg: M(`a) Der vollste Baum hat auf Ebene i genau 2^i Knoten. Für Höhe ${I.h}: 1 + 2 + … + 2^${I.h} = 2^${I.h + 1} − 1 = ${A}.${I.h > 3 ? ' (Bild: Höhe 2.)' : ''}`, `a) The fullest tree has exactly 2^i nodes on level i. For height ${I.h}: 1 + 2 + … + 2^${I.h} = 2^${I.h + 1} − 1 = ${A}.${I.h > 3 ? ' (Picture: height 2.)' : ''}`) },
+      { msg: M(`b) Mit Höhe h passen höchstens 2^(h+1) − 1 Knoten hinein. Gesucht ist das kleinste h mit 2^(h+1) − 1 ≥ ${I.n}, also h = ⌊log₂ ${I.n}⌋ = ${Math.floor(Math.log2(I.n))}.`, `b) A tree of height h holds at most 2^(h+1) − 1 nodes. We need the smallest h with 2^(h+1) − 1 ≥ ${I.n}, i.e. h = ⌊log₂ ${I.n}⌋ = ${Math.floor(Math.log2(I.n))}.`) },
+      { t: ft, hl: {}, lab: bfLab(ft), msg: M(`c) Der dünnste AVL-Baum der Höhe h: Wurzel, darunter ein dünnster Baum der Höhe h−1 und einer der Höhe h−2. N(0) = 1, N(1) = 2, N(h) = N(h−1) + N(h−2) + 1. Werte: ${[0, 1, 2, 3, 4, 5].map(h => avlMin(h)).join(', ')}. Für Höhe ${I.ha}: ${avlMin(I.ha)}.${I.ha > 4 ? ' (Bild: Höhe 4.)' : ''} Weil N(h) wie die Fibonacci-Zahlen wächst, ist die Höhe eines AVL-Baums höchstens etwa 1,44 · log₂ n.`, `c) The thinnest AVL tree of height h: a root with a thinnest tree of height h−1 and one of height h−2 below. N(0) = 1, N(1) = 2, N(h) = N(h−1) + N(h−2) + 1. Values: ${[0, 1, 2, 3, 4, 5].map(h => avlMin(h)).join(', ')}. For height ${I.ha}: ${avlMin(I.ha)}.${I.ha > 4 ? ' (Picture: height 4.)' : ''} Since N(h) grows like the Fibonacci numbers, the height of an AVL tree is at most about 1.44 · log₂ n.`) },
+      { msg: M(`d) Behauptung: Ein Binärbaum mit n Knoten hat n + 1 null-Referenzen. Für n = ${I.m}: ${I.m + 1}. Beweis mit struktureller Induktion über den Aufbau des Baums – weiter mit dem nächsten Schritt.`, `d) Claim: a binary tree with n nodes has n + 1 null references. For n = ${I.m}: ${I.m + 1}. Proof by structural induction over how the tree is built – continue with the next step.`) },
+      { msg: M('Induktionsanfang: Der leere Baum (null) hat 0 Knoten und ist selbst genau 1 null-Referenz. 0 + 1 = 1 ✓', 'Base case: the empty tree (null) has 0 nodes and is itself exactly 1 null reference. 0 + 1 = 1 ✓') },
+      { msg: M('Induktionsvoraussetzung: Für die Teilbäume L (mit nL Knoten) und R (mit nR Knoten) gilt die Behauptung schon: L hat nL + 1, R hat nR + 1 null-Referenzen.', 'Induction hypothesis: the claim already holds for the subtrees L (with nL nodes) and R (with nR nodes): L has nL + 1, R has nR + 1 null references.') },
+      { msg: M('Induktionsschritt: Der Baum Node(L, x, R) hat n = nL + nR + 1 Knoten. Seine null-Referenzen sind genau die von L und R: (nL + 1) + (nR + 1) = (nL + nR + 1) + 1 = n + 1 ✓. Damit gilt die Behauptung für alle Binärbäume. ∎', 'Induction step: the tree Node(L, x, R) has n = nL + nR + 1 nodes. Its null references are exactly those of L and R: (nL + 1) + (nR + 1) = (nL + nR + 1) + 1 = n + 1 ✓. So the claim holds for all binary trees. ∎') }
+    ] };
+  } });
+
+/* ---------- state ---------- */
+const TXKEY = 'hoarelab-trees';
+let TXS = (() => { try { const j = JSON.parse(localStorage.getItem(TXKEY)); if (j && j.v === 1) return j; } catch (e) {} return { v: 1, x: {} }; })();
+function txSave() { try { localStorage.setItem(TXKEY, JSON.stringify(TXS)); } catch (e) {} }
+const TXI = {};
+function txSt(id) { const s = TXS.x[id] || (TXS.x[id] = { seed: newSeed(), vals: {} }); return s; }
+function txInst(def) { const s = txSt(def.id); if (!TXI[def.id] || TXI[def.id].seed !== s.seed) TXI[def.id] = { seed: s.seed, I: def.gen(tRng(s.seed)), sol: null }; return TXI[def.id]; }
+const txDef = id => TEX.find(d => d.id === id);
+
+/* ---------- rendering ---------- */
+function txFieldHTML(def, f, s, res) {
+  const v = s.vals[f.id] ?? '', it = res ? res.filter(r => r.f === f.id) : [], dis = '';
+  const lab = f.code ? `<code>${esc(tx(f.lab))}</code>` : esc(tx(f.lab));
+  let inp;
+  if (f.mc) inp = `<div class="lxmc tex-mc">${f.mc.map(([k, l]) => `<label class="lxopt ${it.length && !it[0].ok && it[0].exp === tx(l) ? 'right' : ''}"><input type="radio" name="tx-${def.id}-${f.id}" data-xf="${f.id}" value="${k}" ${v === k ? 'checked' : ''}${dis}> <span>${esc(tx(l))}</span></label>`).join('')}</div>`;
+  else if (f.area) inp = `<textarea class="lxarea mono" rows="6" data-xf="${f.id}" spellcheck="false" autocomplete="off">${esc(v || f.start || '')}</textarea>`;
+  else inp = `<span class="row"><input data-xf="${f.id}" class="${f.short || f.num ? 'tex-short' : ''} mono" value="${esc(v)}" placeholder="${esc(f.phx || (f.num ? txt('num_ph') : f.ph ? txt('list_ph') : ''))}" autocomplete="off" spellcheck="false" ${f.num ? 'inputmode="numeric"' : ''}>${f.any ? `<span class="small muted">${esc(txt('any'))}</span>` : ''}${it.length && !f.area ? (it[0].ok ? '<span class="lxm yes" aria-label="ok">✓</span>' : '<span class="lxm no" aria-label="falsch">✗</span>') : ''}</span>`;
+  let fb = '';
+  if (it.length && f.area) fb = `<div class="lxtests">${it.map((r, i) => `<div class="lxtest ${r.ok ? 'yes' : 'no'}"><span class="mono">Test ${i + 1}: ?- ${esc(r.test.q)}.</span><span class="small">${esc(r.ok ? txt('t_ok') : txt('t_fail'))}${r.err ? ' · ' + esc(r.err) : ''}</span>${!r.ok && !r.err ? `<span class="small">${esc(txt('got'))} <span class="mono">${esc(r.got && r.got.length ? r.got.join(' ; ') : txt('none'))}</span> · ${esc(txt('want'))} <span class="mono">${esc(r.test.exp === false ? txt('none') : r.test.exp === true ? txt('yes_t') : r.test.exp.join(' ; '))}</span></span>` : ''}</div>`).join('')}</div>${it.map(r => dgBox(r.tip)).join('')}`;
+  else if (it.length && !it[0].ok) fb = `<span class="lxexp">${esc(txt('expected'))} <span class="mono">${esc(it[0].exp)}</span></span>${dgBox(it[0].tip)}`;
+  else if (it.length) fb = dgBox(null);
+  return f.mc ? `<fieldset class="lxf tex-fs"><legend>${lab}</legend>${inp}${fb}</fieldset>` : `<label class="lxf"><span>${lab}</span>${inp}${fb}</label>`;
+}
+function txCardHTML(def) {
+  const s = txSt(def.id), X = txInst(def), I = X.I, res = s.res || null, fields = def.fields(I);
+  const pts = res ? res.filter(r => r.ok).length : 0, tot = res ? res.length : 0;
+  const badge = res ? `<span class="lxbadge ${pts === tot ? 'full' : pts ? 'part' : 'zero'}">${esc(txt('score', { p: pts, t: tot }))}</span>` : '';
+  let sol = '';
+  if (s.sol) {
+    if (!X.sol) X.sol = def.sol(I);
+    const S = X.sol;
+    sol = `<div class="tex-sol"><span class="lab">${esc(lt('solution'))}</span>${S.html || ''}${S.steps ? stepView('sol-' + def.id + '-' + X.seed, S.steps) : ''}${S.walk ? `<button type="button" class="btn ghost" data-xa="walk">${esc(txt('walk'))}</button>` : ''}</div>`;
+  }
+  const hint = s.hint ? `<div class="fb info"><span class="lab">${esc(txt('hint'))}</span><span>${esc(tx(typeof def.hint === 'function' ? def.hint(I) : def.hint))}</span></div>` : '';
+  const ans = fields.map(f => s.vals[f.id]).filter(Boolean).join(' | ');
+  return `<article class="xt tex" data-tex="${def.id}" id="tex-${def.id}">
+    <div class="xt-h"><span class="xt-n">${def.n}</span><h3>${esc(tx(def.title))}</h3><span class="tex-src">${esc(tx(def.src))}</span>${badge}</div>
+    ${def.body(I)}
+    <div class="lxfields">${fields.map(f => txFieldHTML(def, f, s, res)).join('')}</div>
+    <div class="row"><button type="button" class="btn primary" data-xa="check">${esc(def.id === 'b9' ? lt('run_tests') : txt('check'))}</button><button type="button" class="btn" data-xa="hint" aria-pressed="${!!s.hint}">${esc(txt('hint'))}</button><button type="button" class="btn" data-xa="sol" aria-expanded="${!!s.sol}">${esc(s.sol ? txt('solhide') : txt('sol'))}</button><button type="button" class="btn ghost" data-xa="new">↻ ${esc(txt('fresh'))}</button>${reportLink({ area: 'Bäume', id: def.id + '#' + X.seed, name: tx(def.title), answer: ans })}</div>
+    ${hint}${sol}
+  </article>`;
+}
+function renderTrEx() {
+  const root = document.getElementById('tr-ex'); if (!root) return;
+  root.innerHTML = `<p class="small muted">${esc(txt('note'))}</p>` + [1, 2, 3, 4].map(l => `<div class="tex-lvl"><div class="tex-lh"><span class="tex-ln">${esc(txt('lvl'))} ${l}</span><h3>${esc(tx(LVL[l].t))}</h3><p class="small muted">${esc(tx(LVL[l].d))}</p></div><div class="xts">${TEX.filter(d => d.lvl === l).map(txCardHTML).join('')}</div></div>`).join('');
+}
+function txRerender(id, focusSel) {
+  const el = document.getElementById('tex-' + id); if (!el) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = txCardHTML(txDef(id)); const neu = tmp.firstElementChild; el.replaceWith(neu);
+  if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
+}
+function trExClick(e) {
+  const b = e.target.closest('[data-xa]'); if (!b) return;
+  const card = b.closest('[data-tex]'), id = card.dataset.tex, def = txDef(id), s = txSt(id), a = b.dataset.xa;
+  if (a === 'check') {
+    card.querySelectorAll('[data-xf]').forEach(i => { if (i.type === 'radio') { if (i.checked) s.vals[i.dataset.xf] = i.value; } else s.vals[i.dataset.xf] = i.value; });
+    s.res = def.check(txInst(def).I, s.vals);
+    if (def.id === 'b9') { const all = s.res.every(r => r.ok); try { stRecord(def.topic, all, s.res.map(r => r.tip).find(Boolean)); } catch (er) {} }
+    else s.res.forEach(r => { try { stRecord(def.topic, r.ok, r.tip); } catch (er) {} });
+  }
+  if (a === 'hint') s.hint = !s.hint;
+  if (a === 'sol') s.sol = !s.sol;
+  if (a === 'new') { TXS.x[id] = { seed: newSeed(), vals: {} }; }
+  if (a === 'walk') { const I = txInst(def).I; TRS.walk.custom = tClone(I.t); TRS.walk.tree = 'custom'; TRS.walk.cache = null; trWalk(); document.getElementById('trees-walk')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); return; }
+  txSave(); txRerender(id, `[data-xa="${a}"]`);
+}
+function trExInput(e) {
+  const i = e.target.closest('[data-xf]'); if (!i) return;
+  const id = i.closest('[data-tex]').dataset.tex, s = txSt(id);
+  if (i.type === 'radio') { if (i.checked) s.vals[i.dataset.xf] = i.value; } else s.vals[i.dataset.xf] = i.value;
+  txSave();
 }
 /* ===== Klausur-Training per language ===== */
 const LXT = {

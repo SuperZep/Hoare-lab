@@ -59,9 +59,24 @@ const GLOSS = [
   ['Occurs-Check', 'occurs check', 'prolog', 'Prüft, dass eine Variable nicht an einen Term gebunden wird, der sie selbst enthält, wie X = f(X).', 'Checks that a variable is not bound to a term that contains it, like X = f(X).', '#daily'],
   ['Backtracking', 'backtracking', 'prolog', 'Scheitert ein Teilziel oder wird eine weitere Antwort verlangt, geht Prolog zur letzten Wahlmöglichkeit zurück.', 'When a subgoal fails or another answer is requested, Prolog goes back to the last choice point.', '#exam-prolog'],
   ['SLD-Resolution', 'SLD resolution', 'prolog', 'Prologs Beweisverfahren: Ziele von links nach rechts, Klauseln von oben nach unten.', 'Prolog’s proof procedure: goals left to right, clauses top to bottom.', '#prolog'],
-  ['Closed World Assumption', 'closed-world assumption', 'prolog', 'Was nicht ableitbar ist, gilt als falsch.', 'Whatever cannot be derived is considered false.', '#exam-prolog']
+  ['Closed World Assumption', 'closed-world assumption', 'prolog', 'Was nicht ableitbar ist, gilt als falsch.', 'Whatever cannot be derived is considered false.', '#exam-prolog'],
+
+  ['Baum', 'tree', 'tree', 'Datenstruktur aus Knoten: ein Knoten oben (die Wurzel), jeder andere hängt an genau einem Elternknoten.', 'A data structure of nodes: one node at the top (the root), every other node hangs from exactly one parent.', '#trees-why'],
+  ['Wurzel', 'root', 'tree', 'Der oberste Knoten eines Baums, der einzige ohne Elternknoten.', 'The top node of a tree, the only one without a parent.', '#trees-words'],
+  ['Blatt', 'leaf', 'tree', 'Ein Knoten ohne Kinder.', 'A node without children.', '#trees-words'],
+  ['Teilbaum', 'subtree', 'tree', 'Ein Knoten zusammen mit allem, was darunter hängt; selbst wieder ein Baum.', 'A node together with everything below it; itself a tree again.', '#trees-words'],
+  ['Höhe', 'height', 'tree', 'Anzahl der Kanten auf dem längsten Weg von einem Knoten nach unten. Blatt: 0, leerer Baum: −1.', 'Number of edges on the longest path down from a node. Leaf: 0, empty tree: −1.', '#trees-words'],
+  ['Tiefe', 'depth', 'tree', 'Anzahl der Kanten von der Wurzel bis zu einem Knoten. Die Wurzel hat Tiefe 0.', 'Number of edges from the root to a node. The root has depth 0.', '#trees-words'],
+  ['Binärbaum', 'binary tree', 'tree', 'Baum, in dem jeder Knoten höchstens ein linkes und ein rechtes Kind hat.', 'A tree in which every node has at most a left and a right child.', '#trees-words'],
+  ['Preorder, Inorder, Postorder', 'pre-order, in-order, post-order', 'tree', 'Durchlaufreihenfolgen: Knoten vor, zwischen oder nach seinen Teilbäumen (links vor rechts).', 'Traversal orders: a node before, between or after its subtrees (left before right).', '#trees-walk'],
+  ['binärer Suchbaum', 'binary search tree', 'tree', 'Binärbaum, in dem für jeden Knoten alle Schlüssel links kleiner und alle rechts größer sind.', 'A binary tree in which, for every node, all keys on the left are smaller and all on the right are larger.', '#trees-bst'],
+  ['Inorder-Nachfolger', 'in-order successor', 'tree', 'Der nächstgrößere Schlüssel: einmal nach rechts, dann immer nach links. Ersetzt beim Löschen einen Knoten mit zwei Kindern.', 'The next larger key: once right, then always left. Replaces a node with two children when deleting.', '#trees-bst'],
+  ['AVL-Baum', 'AVL tree', 'tree', 'Suchbaum, in dem sich an jedem Knoten die Höhen der beiden Teilbäume höchstens um 1 unterscheiden.', 'A search tree in which, at every node, the heights of the two subtrees differ by at most 1.', '#trees-avl'],
+  ['Rotation', 'rotation', 'tree', 'Umbau eines Suchbaums, bei dem ein Kind nach oben steigt; die Inorder-Reihenfolge bleibt gleich.', 'Restructuring of a search tree in which a child moves up; the in-order sequence stays the same.', '#trees-avl'],
+  ['Rot-Schwarz-Baum', 'red-black tree', 'tree', 'Suchbaum mit gefärbten Knoten; die Farbregeln halten die Höhe bei höchstens 2 · log₂(n + 1).', 'A search tree with coloured nodes; the colour rules keep the height at most 2 · log₂(n + 1).', '#trees-ex'],
+  ['Heap', 'heap', 'tree', 'Fast vollständiger Binärbaum, in dem jeder Knoten größer (Max-Heap) als seine Kinder ist; meist als Array gespeichert.', 'An almost complete binary tree in which every node is larger (max-heap) than its children; usually stored as an array.', '#trees-heap']
 ];
-const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog']];
+const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog'], ['tree', { de: 'Bäume', en: 'Trees' }]];
 let GL = { q: '', topic: 'all' };
 function glNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function renderGlossary() {

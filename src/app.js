@@ -586,11 +586,11 @@ function renderTracer() {
 }
 
 /* ---- view routing & language ---- */
-const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
+const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'trees', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
 const PROG_VIEWS = VIEWS.filter(v => v !== 'plan' && v !== 'daily');
-const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
+const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', trees: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
 const SUB_OF = { print: 'exam', mock: 'exam', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
-const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
+const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', trees: 'Bäume · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
 
 /* section bar (Java/Haskell/Prolog): jump, scrollspy, progress */
 function hdrH() { const h = document.querySelector('header.top'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; }
@@ -648,6 +648,7 @@ function showView(v, scroll) {
   if (v === 'progress') renderProgress();
   if (v === 'mock') renderMock();
   if (v === 'prolog') renderSLD();
+  if (v === 'trees') renderTrees();
   if (v === 'haskell') renderHS();
   if (v === 'print') renderPrint();
   if (v === 'resources') renderResources();
@@ -673,6 +674,7 @@ function setLang(l) {
   if (ST.view === 'progress') renderProgress();
   if (ST.view === 'mock') renderMock();
   if (ST.view === 'prolog') renderSLD();
+  if (ST.view === 'trees') renderTrees();
   if (ST.view === 'haskell') renderHS();
   if (ST.view === 'print') renderPrint();
   try { renderInstall(); } catch (e) {}
@@ -699,6 +701,7 @@ function start(data) {
   initProgress();
   initMock();
   initSLD();
+  initTrees();
   initHS();
   initPrint();
   initPWA();

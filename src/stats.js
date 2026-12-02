@@ -10,7 +10,9 @@ const ST_TOPICS = [
   ['hs-eval', { de: 'Haskell: Auswerten, Muster, Lazy Evaluation', en: 'Haskell: evaluation, patterns, laziness' }, { href: '#haskell-steps' }, '#haskell'],
   ['pl-unify', { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, { gen: 'unify' }, '#prolog'],
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
-  ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog']
+  ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
+  ['tree-struct', { de: 'Bäume: Durchläufe, Suchbäume, AVL, Heaps', en: 'Trees: traversals, search trees, AVL, heaps' }, { href: '#trees-ex' }, '#trees'],
+  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { href: '#trees-ex' }, '#trees']
 ];
 const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',

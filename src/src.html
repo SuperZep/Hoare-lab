@@ -548,7 +548,7 @@ body.touring{overflow:hidden}
 .gl-m{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--display);font-size:13px}
 .gl-m a{color:var(--accent);text-decoration:none;font-weight:600}
 .gl-tag{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;color:var(--tc,var(--muted));background:color-mix(in srgb,var(--tc,var(--muted)) 12%,transparent)}
-.gl-tag.k-gen{--tc:var(--muted)}
+.gl-tag.k-gen{--tc:var(--muted)}.gl-tag.k-tree{--tc:#1F7A8C}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* exam hub print card */
 .print-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px dashed var(--rule);border-radius:14px;padding:12px 16px;margin:14px 0 6px;max-width:980px}
@@ -945,6 +945,64 @@ footer a{color:var(--muted)}
 .hs-steps code{font-family:var(--mono);font-size:14px;background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .hs-eq{font-family:var(--mono);color:var(--accent)}
 @media (max-width:760px){.sld-grid{grid-template-columns:minmax(0,1fr)}.sld-prog{position:static}.sld-q .row{flex-wrap:wrap}.sld-q .row .btn{width:100%}}
+/* ===== Bäume / trees ===== */
+.tv-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 8px;display:flex;justify-content:center}
+.tv-empty{padding:22px}
+svg.tv{width:100%;height:auto;display:block;overflow:visible}
+.tv .te{stroke:var(--muted);stroke-width:1.6}
+.tv .te.nil{stroke-dasharray:3 3;stroke-width:1.2;opacity:.7}
+.tv .tnil{fill:var(--ink);opacity:.75}
+.tv .tn circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;transition:fill .2s,stroke .2s}
+.tv .tn text{font-family:var(--mono);font-size:14px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+.tv .tn text.tlab{font-size:11px;font-weight:600;fill:var(--accent)}
+.tv .tn[data-tk]{cursor:pointer}.tv .tn[data-tk]:hover circle{stroke:var(--accent)}
+.tv .tn[data-tk]:focus{outline:none}.tv .tn[data-tk]:focus-visible circle{stroke:var(--accent);stroke-width:3}
+.tv .tn.cur circle{fill:var(--accent);stroke:var(--accent)}.tv .tn.cur text:not(.tlab){fill:var(--accent-ink)}
+.tv .tn.path circle{fill:var(--accent-soft);stroke:var(--accent)}
+.tv .tn.vis circle{fill:var(--code-bg);stroke:var(--muted)}.tv .tn.vis text:not(.tlab){fill:var(--muted)}
+.tv .tn.new circle{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.4}
+.tv .tn.bad circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:2.4}
+.tv .tn.op circle{fill:var(--accent-soft)}
+.tv .tn.rb-b circle{fill:var(--ink);stroke:var(--ink)}.tv .tn.rb-b text:not(.tlab){fill:var(--paper)}
+.tv .tn.rb-r circle{fill:var(--brick);stroke:var(--brick)}.tv .tn.rb-r text:not(.tlab){fill:#fff}
+.tv .tn.rb-b.bad circle,.tv .tn.rb-r.bad circle{stroke:var(--warn);stroke-width:4}
+.tw-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.tw-grid{grid-template-columns:minmax(0,1fr)}}
+.tw-info{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px;min-height:100%}
+.tw-dl{display:grid;gap:6px;margin:0}.tw-dl>div{display:grid;grid-template-columns:150px 1fr;gap:8px;font-size:16px}.tw-dl dt{color:var(--muted);font-size:14px;padding-top:2px}.tw-dl dd{margin:0}
+.tdefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px 18px;margin:0}
+.tdefs>div{border-left:3px solid var(--accent);padding:4px 0 4px 12px}.tdefs dt{font-family:var(--display);font-weight:600;font-size:16px}.tdefs dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.tfig{margin:0;display:grid;gap:8px}
+.tcalc{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px}.tcalc h3{font-size:17px}
+.tc-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tc-ctrl .gl-chip{font-family:var(--mono);font-weight:400;font-size:12.5px}
+.tc-bars{display:grid;gap:10px}.tc-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px}
+.tc-row b{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.tc-bar{display:block;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}.tc-bar>span{display:block;height:100%;background:var(--muted)}.tc-bar>span.acc{background:var(--accent)}
+.cards.four{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.tst{display:grid;gap:10px;min-width:0}
+.tst-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tst-x{min-height:3.2em}
+.tst-out{font-size:16px}.tst-out .mono{font-size:15px;letter-spacing:.04em}
+.pg-ctrl .sld-q{flex:1 1 100%}.pg-ctrl .sld-q .row{flex-wrap:wrap}.pg-ctrl .sld-q input{flex:1 1 160px}
+.harr{display:flex;flex-wrap:wrap;gap:4px}
+.hc{display:grid;justify-items:center;min-width:38px;padding:4px 6px 2px;border:1.5px solid var(--rule);border-radius:8px;background:var(--surface)}
+.hc b{font-family:var(--mono);font-size:15px}.hc i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.hc.cur{background:var(--accent);border-color:var(--accent)}.hc.cur b,.hc.cur i{color:var(--accent-ink)}
+.hc.bad{background:var(--bad-soft);border-color:var(--bad)}.hc.new{background:var(--ok-soft);border-color:var(--ok)}.hc.path{background:var(--accent-soft);border-color:var(--accent)}
+.tcode{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}.tcode>div{display:grid;gap:8px;align-content:start;min-width:0}.tcode h3{font-size:17px}.tcode pre.code{font-size:13px}
+.tex-lvl{display:grid;gap:12px;margin-top:18px}
+.tex-lh{display:grid;gap:2px;border-left:4px solid var(--accent);padding-left:12px}.tex-ln{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.tex-src{font-family:var(--display);font-size:12.5px;color:var(--muted);border:1px dashed var(--rule);padding:1px 8px;border-radius:999px}
+.tex-seq{background:var(--code-bg);padding:2px 8px;border-radius:6px;font-size:15px;line-height:1.9}
+.tex-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:760px){.tex-2{grid-template-columns:minmax(0,1fr)}}
+.tex-2 pre.code{font-size:13px}
+.tex-stack{display:grid;gap:12px}.tex-stack pre.code{font-size:13px}
+.tex .lxf input.tex-short{max-width:180px}
+.tex-fs{border:0;padding:0;margin:0;min-width:0}.tex-fs legend{padding:0;margin-bottom:6px;font-size:15px}
+.tex-mc{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.tex-sol{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:12px}.tex-sol>.lab{font-family:var(--display);font-weight:600}
+.tex .rep-link{margin-left:auto}
 </style>
 </head>
 <body data-lang="de">
@@ -971,6 +1029,7 @@ footer a{color:var(--muted)}
       <a href="#java" data-view="java">Java</a>
       <a href="#haskell" data-view="haskell">Haskell</a>
       <a href="#prolog" data-view="prolog">Prolog</a>
+      <a href="#trees" data-view="trees"><span class="de">Bäume</span><span class="en">Trees</span></a>
       <a href="#hoare" data-view="hoare"><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
       <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
       <a href="#exam" data-view="exam"><span class="de">Klausur</span><span class="en">Exam</span></a>
@@ -999,7 +1058,7 @@ footer a{color:var(--muted)}
       <div class="mod live">
         <div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
         <p><span class="de">Drei Paradigmen und die Einführung in die Programmverifikation. Für jede Sprache gibt es eine eigene Seite, für den Hoare-Kalkül Lektion, Übungen und Klausur-Simulation.</span><span class="en">Three paradigms plus an introduction to program verification. Each language has its own page; Hoare logic has a lesson, exercises and an exam simulation.</span></p>
-        <div class="chips"><a class="chip" href="#java">Java</a><a class="chip" href="#haskell">Haskell</a><a class="chip" href="#prolog">Prolog</a><a class="chip" href="#hoare">Hoare-Kalkül</a><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></div>
+        <div class="chips"><a class="chip" href="#java">Java</a><a class="chip" href="#haskell">Haskell</a><a class="chip" href="#prolog">Prolog</a><a class="chip" href="#trees"><span class="de">Bäume</span><span class="en">Trees</span></a><a class="chip" href="#hoare">Hoare-Kalkül</a><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></div>
         <div class="mod-cards">
           <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-XXZ5FLM" target="_blank" rel="noopener">
             <span class="mono-avatar" aria-hidden="true">JG</span>
@@ -1069,6 +1128,7 @@ footer a{color:var(--muted)}
       <h2><span><span class="de">2. Semester</span><span class="en">Semester 2</span></span><span>SS</span></h2>
       <div class="mod"><div class="mod-t"><h3>Datenstrukturen und Algorithmen</h3><span class="pill"><span class="de">geplant</span><span class="en">planned</span></span></div>
         <p><span class="de">Sortieren, Suchen, Bäume, Hashing, Graphalgorithmen. Invarianten begründen hier die Korrektheit.</span><span class="en">Sorting, searching, trees, hashing, graph algorithms. Invariants justify correctness here too.</span></p>
+        <p class="small"><a href="#trees"><span class="de">Bäume schon jetzt lernen: Suchbäume, AVL, Heaps →</span><span class="en">Learn trees now: search trees, AVL, heaps →</span></a></p>
         <a class="person-card sm tbd" href="https://online.rwth-aachen.de/" target="_blank" rel="noopener">
           <span class="mono-avatar" aria-hidden="true">?</span>
           <span class="pc-body">
@@ -1211,6 +1271,7 @@ footer a{color:var(--muted)}
       <a class="part-card accent" href="#hoare"><span class="pn">II.1.4</span><span class="pt">Hoare-Kalkül</span><span class="pd"><span class="de">Verifikation: Zusicherungen, Schleifeninvarianten, Terminierung. Teil des Java-Kapitels.</span><span class="en">Verification: assertions, loop invariants, termination. Part of the Java chapter.</span></span><span class="go"><span class="de">Lektion, Übungen, Klausur →</span><span class="en">Lesson, exercises, exam →</span></span></a>
       <a class="part-card" href="#haskell"><span class="pn">III</span><span class="pt">Haskell</span><span class="pd"><span class="de">Funktionale Programmierung: Deklarationen, Muster, Typen, Funktionen höherer Ordnung.</span><span class="en">Functional programming: declarations, patterns, types, higher-order functions.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
       <a class="part-card" href="#prolog"><span class="pn">IV</span><span class="pt">Prolog</span><span class="pd"><span class="de">Logische Programmierung: Fakten, Regeln, Anfragen, Unifikation und Resolution.</span><span class="en">Logic programming: facts, rules, queries, unification and resolution.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+      <a class="part-card" href="#trees"><span class="pn">II.3 · III · IV</span><span class="pt"><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Querschnittsthema: rekursive Datenstrukturen in allen drei Sprachen, dazu Suchbäume und Heaps für DSAL.</span><span class="en">Cross-cutting topic: recursive data structures in all three languages, plus search trees and heaps for DSAL.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
     </div>
     <p class="small muted"><span class="de">Teil I der Vorlesung führt in die Grundlagen von Programmiersprachen ein. Die Kapitelnummern folgen den öffentlich zugänglichen Vorlesungsfolien des Lehrstuhls; die aktuelle Fassung steht im Moodle-Kurs.</span><span class="en">Part I of the lecture introduces the foundations of programming languages. Chapter numbers follow the chair’s publicly available lecture slides; the current version is in the Moodle course.</span></p>
   </section>
@@ -1509,6 +1570,179 @@ Oma = renate.</pre>
     <p class="prose"><span class="de">Prolog sucht Antworten in einem Baum: Das erste Ziel wird mit einer passenden Klausel unifiziert, dann geht es in die Tiefe; scheitert ein Zweig, geht Prolog zurück und probiert die nächste Klausel. Genau diesen SLD-Baum zeichnest du in der Klausur. Hier wächst er Knoten für Knoten.</span><span class="en">Prolog searches for answers in a tree: the first goal is unified with a matching clause, then the search goes deeper; when a branch fails, Prolog goes back and tries the next clause. This is exactly the SLD tree you draw in the exam. Here it grows node by node.</span></p>
     <div id="sld" class="sld"></div>
     <div class="pager"><a class="btn" href="#haskell">← Haskell</a><a class="btn" href="#exam-prolog"><span class="de">Klausur-Training Prolog</span><span class="en">Prolog exam training</span></a><a class="btn primary" href="#hoare"><span class="de">Weiter: Hoare-Kalkül →</span><span class="en">Next: Hoare logic →</span></a></div>
+  </section>
+</section>
+
+
+<!-- ================= TREES ================= -->
+<section class="view lang-page" id="view-trees" aria-labelledby="trees-title">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#plan"><span class="de">Erstes Jahr</span><span class="en">First year</span></a><span>›</span><a href="#prog">Programmierung</a><span>›</span><span><span class="de">Bäume</span><span class="en">Trees</span></span></nav>
+  <div class="page-h">
+    <div class="kicker"><span class="de">Querschnittsthema · Programmierung und DSAL</span><span class="en">Cross-cutting topic · Programmierung and DSAL</span></div>
+    <h1 id="trees-title"><span class="de">Bäume</span><span class="en">Trees</span></h1>
+    <p class="lede"><span class="de">Ein Baum ordnet Dinge von oben nach unten: ein Anfang, dann Verzweigungen. Diese eine Idee steckt in Ordnern, Webseiten, Compilern und Datenbanken. Hier lernst du sie von Grund auf – ohne Vorwissen.</span><span class="en">A tree arranges things from top to bottom: one starting point, then branches. This single idea is inside folders, web pages, compilers and databases. Here you learn it from scratch – no prior knowledge needed.</span></p>
+    <div class="facts">
+      <span class="fact"><b>Java</b><span><span class="de">Kap. II.3: dynamische Datenstrukturen</span><span class="en">ch. II.3: dynamic data structures</span></span></span>
+      <span class="fact"><b>Haskell</b><span><span class="de">Kap. III: eigene Datentypen</span><span class="en">ch. III: user-defined data types</span></span></span>
+      <span class="fact"><b>Prolog</b><span><span class="de">Kap. IV: Terme, Suchbaum</span><span class="en">ch. IV: terms, search tree</span></span></span>
+      <span class="fact"><b>DSAL</b><span><span class="de">2. Semester: Suchbäume, Heaps</span><span class="en">semester 2: search trees, heaps</span></span></span>
+    </div>
+  </div>
+
+  <nav class="secbar" aria-label="Abschnitte · Sections">
+    <div class="secbar-in"><span class="secbar-l"><span class="de">Auf dieser Seite</span><span class="en">On this page</span></span><div class="secbar-chips"><button type="button" data-jump="trees-why"><span class="n">01</span><span class="de">Warum</span><span class="en">Why</span></button><button type="button" data-jump="trees-words"><span class="n">02</span><span class="de">Begriffe</span><span class="en">Terms</span></button><button type="button" data-jump="trees-walk"><span class="n">03</span><span class="de">Durchlaufen</span><span class="en">Traversal</span></button><button type="button" data-jump="trees-bst"><span class="n">04</span><span class="de">Suchbaum</span><span class="en">Search tree</span></button><button type="button" data-jump="trees-avl"><span class="n">05</span>AVL</button><button type="button" data-jump="trees-heap"><span class="n">06</span>Heap</button><button type="button" data-jump="trees-code"><span class="n">07</span><span class="de">Im Code</span><span class="en">In code</span></button><button type="button" data-jump="trees-ex"><span class="n">08</span><span class="de">Übungen</span><span class="en">Exercises</span></button></div><a class="secbar-exam" href="#trees-ex"><span class="de">Zu den Übungen</span><span class="en">To the exercises</span> →</a></div>
+    <div class="secbar-prog" aria-hidden="true"><span></span></div>
+  </nav>
+
+  <section class="sec" id="trees-why">
+    <div class="sec-h"><span class="num">01</span><h2><span class="de">Warum Bäume so wichtig sind</span><span class="en">Why trees matter so much</span></h2></div>
+    <div class="prose">
+      <p class="de">Du kennst Bäume längst, nur nicht unter diesem Namen: der <strong>Stammbaum</strong> einer Familie, der <strong>Spielplan</strong> eines Turniers, die <strong>Ordner</strong> auf deinem Laptop. Immer gibt es einen Anfang ganz oben, und jedes Element hängt an genau einem Element darüber.</p>
+      <p class="en">You have known trees for a long time, just not by that name: a family <strong>tree</strong>, the <strong>bracket</strong> of a tournament, the <strong>folders</strong> on your laptop. There is always one starting point at the top, and every element hangs from exactly one element above it.</p>
+      <p class="de">Informatiker zeichnen Bäume kopfüber: Die <strong>Wurzel</strong> steht oben, die <strong>Blätter</strong> unten. Bäume lösen zwei Probleme, die überall vorkommen: Sie bilden <strong>Hierarchien</strong> ab, und sie machen <strong>Suchen schnell</strong>.</p>
+      <p class="en">Computer scientists draw trees upside down: the <strong>root</strong> is at the top, the <strong>leaves</strong> at the bottom. Trees solve two problems that turn up everywhere: they represent <strong>hierarchies</strong>, and they make <strong>searching fast</strong>.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag"><span class="de">Hierarchie</span><span class="en">hierarchy</span></span><h3><span class="de">Ordner und Dateien</span><span class="en">Folders and files</span></h3><p><span class="de">Ein Ordner enthält Dateien und weitere Ordner. Der Pfad <code>/home/anna/uni/info.pdf</code> ist der Weg von der Wurzel zu einem Blatt.</span><span class="en">A folder contains files and more folders. The path <code>/home/anna/uni/info.pdf</code> is the route from the root to a leaf.</span></p></div>
+      <div class="card"><span class="tag">web</span><h3><span class="de">Jede Webseite</span><span class="en">Every web page</span></h3><p><span class="de">Der Browser liest HTML als Baum (das DOM): <code>&lt;html&gt;</code> enthält <code>&lt;body&gt;</code>, darin Absätze, darin Links. Auch JSON-Daten sind Bäume.</span><span class="en">The browser reads HTML as a tree (the DOM): <code>&lt;html&gt;</code> contains <code>&lt;body&gt;</code>, which contains paragraphs, which contain links. JSON data are trees too.</span></p></div>
+      <div class="card"><span class="tag">compiler</span><h3><span class="de">Rechnen und Übersetzen</span><span class="en">Computing and compiling</span></h3><p><span class="de">Ein Compiler liest <code>(3 + 4) × 2</code> als Baum. Ausrechnen heißt: zuerst die Kinder, dann den Knoten. Der Baum zeigt auch, warum die Klammern nötig sind.</span><span class="en">A compiler reads <code>(3 + 4) × 2</code> as a tree. Evaluating means: first the children, then the node. The tree also shows why the brackets are needed.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Suchen</span><span class="en">search</span></span><h3><span class="de">Schnell finden</span><span class="en">Finding things fast</span></h3><p><span class="de">In einem Suchbaum halbiert jeder Vergleich den Rest. Unter einer Million Namen findest du einen in etwa 20 Schritten statt einer Million.</span><span class="en">In a search tree every comparison halves what is left. Among a million names you find one in about 20 steps instead of a million.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Datenbanken</span><span class="en">databases</span></span><h3><span class="de">Index und Dateisystem</span><span class="en">Indexes and file systems</span></h3><p><span class="de">Datenbanken und Dateisysteme speichern ihre Indizes als B-Bäume: breite Bäume, die mit wenigen Festplattenzugriffen auskommen.</span><span class="en">Databases and file systems store their indexes as B-trees: wide trees that need only a few disk accesses.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">KI und Spiele</span><span class="en">AI and games</span></span><h3><span class="de">Entscheidungen</span><span class="en">Decisions</span></h3><p><span class="de">Entscheidungsbäume im maschinellen Lernen, Spielbäume beim Schach, und der Suchbaum, mit dem Prolog Antworten findet.</span><span class="en">Decision trees in machine learning, game trees in chess, and the search tree Prolog uses to find answers.</span></p></div>
+    </div>
+    <div class="tw-grid">
+      <figure class="tfig"><div id="tr-expr"></div><figcaption class="small muted"><span class="de">(3 + 4) × 2 als Baum. Die Rechenzeichen sind innere Knoten, die Zahlen Blätter. Von unten nach oben ausgerechnet: 3 + 4 = 7, dann 7 × 2 = 14.</span><span class="en">(3 + 4) × 2 as a tree. The operators are inner nodes, the numbers are leaves. Computed from the bottom up: 3 + 4 = 7, then 7 × 2 = 14.</span></figcaption></figure>
+      <div class="tcalc"><h3><span class="de">Wie viele Vergleiche braucht die Suche?</span><span class="en">How many comparisons does a search need?</span></h3><div id="tr-calc"></div></div>
+    </div>
+    <div class="fb info"><span class="lab"><span class="de">Wo dir Bäume im Studium begegnen</span><span class="en">Where you will meet trees in your studies</span></span><span><span class="de">In <a href="#java">Programmierung</a> als Java-Klassen mit Referenzen (Kap. II.3), als Haskell-Datentyp (Kap. III) und als Prolog-Term (Kap. IV); dazu der <a href="#prolog-tree">SLD-Suchbaum</a>. Im 2. Semester in Datenstrukturen und Algorithmen: Suchbäume, AVL- und Rot-Schwarz-Bäume, Heaps.</span><span class="en">In <a href="#java">Programmierung</a> as Java classes with references (ch. II.3), as a Haskell data type (ch. III) and as a Prolog term (ch. IV); plus the <a href="#prolog-tree">SLD search tree</a>. In semester 2 in Datenstrukturen und Algorithmen: search trees, AVL and red-black trees, heaps.</span></span></div>
+  </section>
+
+  <section class="sec" id="trees-words">
+    <div class="sec-h"><span class="num">02</span><h2><span class="de">Die wichtigsten Wörter</span><span class="en">The key words</span></h2></div>
+    <p class="prose"><span class="de">Tippe einen Knoten an. Rechts siehst du, wie man ihn beschreibt; sein Teilbaum wird hervorgehoben.</span><span class="en">Tap a node. On the right you see how it is described; its subtree is highlighted.</span></p>
+    <div id="tr-words"></div>
+    <dl class="tdefs">
+      <div><dt><span class="de">Knoten und Kante</span><span class="en">Node and edge</span></dt><dd><span class="de">Die Kreise sind Knoten, die Linien dazwischen Kanten.</span><span class="en">The circles are nodes, the lines between them are edges.</span></dd></div>
+      <div><dt><span class="de">Wurzel</span><span class="en">Root</span></dt><dd><span class="de">Der einzige Knoten ohne Elternknoten, ganz oben.</span><span class="en">The only node without a parent, at the very top.</span></dd></div>
+      <div><dt><span class="de">Eltern und Kinder</span><span class="en">Parent and children</span></dt><dd><span class="de">Die Knoten direkt unter einem Knoten sind seine Kinder; er ist ihr Elternknoten. Jeder Knoten außer der Wurzel hat genau einen.</span><span class="en">The nodes directly below a node are its children; it is their parent. Every node except the root has exactly one.</span></dd></div>
+      <div><dt><span class="de">Blatt und innerer Knoten</span><span class="en">Leaf and inner node</span></dt><dd><span class="de">Ein Blatt hat keine Kinder. Alle anderen Knoten sind innere Knoten.</span><span class="en">A leaf has no children. All other nodes are inner nodes.</span></dd></div>
+      <div><dt><span class="de">Teilbaum</span><span class="en">Subtree</span></dt><dd><span class="de">Ein Knoten mit allem, was darunter hängt. Jeder Teilbaum ist selbst wieder ein Baum – deshalb passt Rekursion so gut zu Bäumen.</span><span class="en">A node with everything hanging below it. Every subtree is itself a tree again – that is why recursion fits trees so well.</span></dd></div>
+      <div><dt><span class="de">Tiefe und Höhe</span><span class="en">Depth and height</span></dt><dd><span class="de">Tiefe: Kanten von der Wurzel bis zum Knoten (Wurzel: 0). Höhe: Kanten auf dem längsten Weg nach unten (Blatt: 0, leerer Baum: −1).</span><span class="en">Depth: edges from the root to the node (root: 0). Height: edges on the longest path downwards (leaf: 0, empty tree: −1).</span></dd></div>
+      <div><dt><span class="de">Binärbaum</span><span class="en">Binary tree</span></dt><dd><span class="de">Jeder Knoten hat höchstens zwei Kinder, und man unterscheidet links und rechts. Fehlt ein Kind, steht dort <code>null</code> (Java), <code>Leaf</code> (Haskell) oder <code>nil</code> (Prolog).</span><span class="en">Every node has at most two children, and left and right are distinguished. Where a child is missing there is <code>null</code> (Java), <code>Leaf</code> (Haskell) or <code>nil</code> (Prolog).</span></dd></div>
+    </dl>
+    <p class="small muted"><span class="de">Achtung: Manche Bücher zählen bei der Höhe Knoten statt Kanten. Hier zählen wir Kanten, wie im Standardlehrbuch von Cormen u. a. Steht in einer Aufgabe eine andere Definition, gilt immer die der Aufgabe.</span><span class="en">Careful: some books count nodes instead of edges for the height. Here we count edges, as in the standard textbook by Cormen et al. If a task gives another definition, the task’s definition always applies.</span></p>
+  </section>
+
+  <section class="sec" id="trees-walk">
+    <div class="sec-h"><span class="num">03</span><h2><span class="de">Einen Baum durchlaufen</span><span class="en">Walking through a tree</span></h2></div>
+    <div class="prose">
+      <p class="de">Eine Liste geht man von vorn nach hinten durch. Bei einem Baum muss man sich entscheiden, wann man einen Knoten „besucht“: bevor, zwischen oder nachdem man seine Kinder besucht. Daraus entstehen drei Reihenfolgen, dazu kommt eine vierte Ebene für Ebene.</p>
+      <p class="en">You walk through a list from front to back. With a tree you have to decide when to “visit” a node: before, between or after visiting its children. This gives three orders, plus a fourth one that goes level by level.</p>
+    </div>
+    <div class="cards four">
+      <div class="card"><span class="tag">pre</span><h3>Preorder</h3><p><span class="de">Knoten, links, rechts. Wie ein Inhaltsverzeichnis: erst das Kapitel, dann seine Abschnitte.</span><span class="en">Node, left, right. Like a table of contents: first the chapter, then its sections.</span></p></div>
+      <div class="card"><span class="tag">in</span><h3>Inorder</h3><p><span class="de">Links, Knoten, rechts. Bei einem Suchbaum kommen die Schlüssel so sortiert heraus.</span><span class="en">Left, node, right. In a search tree the keys come out sorted this way.</span></p></div>
+      <div class="card"><span class="tag">post</span><h3>Postorder</h3><p><span class="de">Links, rechts, Knoten. Erst die Kinder fertig machen – so rechnet man einen Ausdrucksbaum aus.</span><span class="en">Left, right, node. Finish the children first – that is how an expression tree is computed.</span></p></div>
+      <div class="card"><span class="tag">level</span><h3>Level-Order</h3><p><span class="de">Ebene für Ebene, jeweils von links nach rechts. Auch Breitensuche genannt.</span><span class="en">Level by level, each from left to right. Also called breadth-first search.</span></p></div>
+    </div>
+    <p class="prose"><span class="de"><strong>Trick für Papier:</strong> Fahre mit dem Finger außen um den Baum, links an der Wurzel beginnend. Preorder: Knoten aufschreiben, wenn du links an ihm vorbeikommst; Inorder: wenn du unter ihm bist; Postorder: wenn du rechts an ihm vorbeikommst.</span><span class="en"><strong>Trick for paper:</strong> run your finger around the outside of the tree, starting on the left of the root. Pre-order: write a node down when you pass it on its left; in-order: when you are below it; post-order: when you pass it on its right.</span></p>
+    <div id="tr-walk" class="sld"></div>
+  </section>
+
+  <section class="sec" id="trees-bst">
+    <div class="sec-h"><span class="num">04</span><h2><span class="de">Binäre Suchbäume</span><span class="en">Binary search trees</span></h2></div>
+    <div class="prose">
+      <p class="de">Ein <strong>binärer Suchbaum</strong> hat eine einzige Regel: Für jeden Knoten sind <strong>alle</strong> Schlüssel im linken Teilbaum kleiner, <strong>alle</strong> im rechten Teilbaum größer. Suchen funktioniert dann wie Zahlenraten: Ist die gesuchte Zahl kleiner, geht es links weiter, sonst rechts – die andere Hälfte musst du nie anschauen.</p>
+      <p class="en">A <strong>binary search tree</strong> has a single rule: for every node, <strong>all</strong> keys in the left subtree are smaller and <strong>all</strong> keys in the right subtree are larger. Searching then works like a guessing game: if the number you are looking for is smaller, continue on the left, otherwise on the right – you never need to look at the other half.</p>
+      <p class="de"><strong>Einfügen</strong> ist Suchen, bis kein Platz mehr da ist: Der neue Schlüssel wird dort als Blatt angehängt. <strong>Löschen</strong> hat drei Fälle; der schwierige ist ein Knoten mit zwei Kindern. Er wird durch seinen <strong>Inorder-Nachfolger</strong> ersetzt, den kleinsten Schlüssel rechts von ihm.</p>
+      <p class="en"><strong>Inserting</strong> is searching until there is no room left: the new key is attached there as a leaf. <strong>Deleting</strong> has three cases; the hard one is a node with two children. It is replaced by its <strong>in-order successor</strong>, the smallest key to its right.</p>
+      <p class="de">Probiere es aus. Mit „1 bis 7 der Reihe nach“ siehst du das große Problem: Sortiert eingefügt wird der Baum zu einer langen Kette, und Suchen ist wieder so langsam wie in einer Liste.</p>
+      <p class="en">Try it out. With “1 to 7 in order” you see the big problem: inserted in sorted order, the tree becomes a long chain, and searching is as slow as in a list again.</p>
+    </div>
+    <div id="tr-bst" class="sld"></div>
+  </section>
+
+  <section class="sec" id="trees-avl">
+    <div class="sec-h"><span class="num">05</span><h2><span class="de">Im Gleichgewicht: AVL-Bäume</span><span class="en">Keeping balance: AVL trees</span></h2></div>
+    <div class="prose">
+      <p class="de">1962 schlugen Georgi Adelson-Velski und Jewgeni Landis vor, den Suchbaum nach jedem Einfügen und Löschen wieder <strong>auszubalancieren</strong>. Jeder Knoten bekommt eine <strong>Balance</strong> = Höhe(rechts) − Höhe(links). In einem AVL-Baum ist sie überall −1, 0 oder +1. Dann ist die Höhe höchstens etwa 1,44 · log₂ n, und Suchen bleibt immer schnell.</p>
+      <p class="en">In 1962 Georgy Adelson-Velsky and Evgenii Landis proposed <strong>rebalancing</strong> the search tree after every insertion and deletion. Every node gets a <strong>balance</strong> = height(right) − height(left). In an AVL tree it is −1, 0 or +1 everywhere. Then the height is at most about 1.44 · log₂ n, and searching always stays fast.</p>
+      <p class="de">Entsteht irgendwo −2 oder +2, wird <strong>rotiert</strong>: Ein Kind steigt nach oben, der Knoten rutscht zur Seite. Die Inorder-Reihenfolge bleibt dabei gleich. Liegen schwerer Knoten und schweres Kind auf derselben Seite, reicht eine einfache Rotation; bilden sie einen Knick, braucht es eine Doppelrotation.</p>
+      <p class="en">If a −2 or +2 appears anywhere, the tree is <strong>rotated</strong>: a child moves up and the node slides to the side. The in-order sequence stays the same. If the heavy node and the heavy child are on the same side, one single rotation is enough; if they form a kink, a double rotation is needed.</p>
+    </div>
+    <div id="tr-avl" class="sld"></div>
+    <p class="small muted"><span class="de">Rot-Schwarz-Bäume verfolgen dasselbe Ziel mit Farben statt Balancen und sind in vielen Bibliotheken eingebaut, etwa in Javas <code>TreeMap</code>. In den DSAL-Übungsblättern der RWTH kamen in den letzten Jahren beide vor; eine Prüfaufgabe findest du in den Übungen. Manche Skripte definieren die Balance andersherum (links − rechts); die Rotationen bleiben dieselben.</span><span class="en">Red-black trees pursue the same goal with colours instead of balances and are built into many libraries, such as Java’s <code>TreeMap</code>. Both have appeared on RWTH DSAL exercise sheets in recent years; you will find a checking task in the exercises. Some lecture notes define the balance the other way round (left − right); the rotations stay the same.</span></p>
+  </section>
+
+  <section class="sec" id="trees-heap">
+    <div class="sec-h"><span class="num">06</span><h2><span class="de">Heaps: immer das Größte zuerst</span><span class="en">Heaps: always the largest first</span></h2></div>
+    <div class="prose">
+      <p class="de">Ein <strong>Max-Heap</strong> ist ein Binärbaum mit einer anderen Regel: Jeder Knoten ist größer als seine Kinder. Das Maximum steht also immer oben. Links und rechts sind nicht geordnet – ein Heap ist kein Suchbaum.</p>
+      <p class="en">A <strong>max-heap</strong> is a binary tree with a different rule: every node is larger than its children. So the maximum is always at the top. Left and right are not ordered – a heap is not a search tree.</p>
+      <p class="de">Der Trick: Der Baum wird Ebene für Ebene von links aufgefüllt und deshalb einfach in einem <strong>Array</strong> gespeichert, ganz ohne Referenzen. Bei Index ab 0 hat Knoten i die Kinder 2i + 1 und 2i + 2 und den Elternknoten ⌊(i − 1) / 2⌋. Einfügen: hinten anhängen und nach oben steigen lassen. Maximum entfernen: das letzte Element an die Wurzel, dann nach unten sinken lassen. Beides braucht nur log₂ n Schritte. So arbeiten Prioritätswarteschlangen und Heapsort.</p>
+      <p class="en">The trick: the tree is filled level by level from the left, and therefore stored simply in an <strong>array</strong>, without any references. With indices from 0, node i has the children 2i + 1 and 2i + 2 and the parent ⌊(i − 1) / 2⌋. Inserting: append at the end and let it rise. Removing the maximum: move the last element to the root, then let it sink. Both need only log₂ n steps. This is how priority queues and heapsort work.</p>
+    </div>
+    <div id="tr-heap" class="sld"></div>
+    <p class="small muted"><span class="de">In manchen Skripten beginnt der Index bei 1; dann sind die Kinder 2i und 2i + 1 und der Elternknoten ⌊i / 2⌋.</span><span class="en">In some lecture notes the index starts at 1; then the children are 2i and 2i + 1 and the parent is ⌊i / 2⌋.</span></p>
+  </section>
+
+  <section class="sec" id="trees-code">
+    <div class="sec-h"><span class="num">07</span><h2><span class="de">Derselbe Baum in Java, Haskell und Prolog</span><span class="en">The same tree in Java, Haskell and Prolog</span></h2></div>
+    <p class="prose"><span class="de">Drei Sprachen, eine Idee: Ein Baum ist entweder leer oder ein Knoten mit Wert und zwei Teilbäumen. Jede Funktion auf Bäumen hat deshalb zwei Fälle – genau wie bei Listen. Hier jeweils die Summe aller Werte und das Einfügen in einen Suchbaum.</span><span class="en">Three languages, one idea: a tree is either empty or a node with a value and two subtrees. Every function on trees therefore has two cases – just like with lists. Here, in each language, the sum of all values and inserting into a search tree.</span></p>
+    <div class="tcode">
+      <div><h3>Java</h3>
+<pre class="code">class Node {
+  int key;
+  Node left, right;     <span class="de">// null = kein Kind</span><span class="en">// null = no child</span>
+  Node(int key) { this.key = key; }
+}
+
+static int sum(Node n) {
+  if (n == null) return 0;          <span class="de">// leerer Baum</span><span class="en">// empty tree</span>
+  return n.key + sum(n.left) + sum(n.right);
+}
+
+static Node insert(Node n, int k) {
+  if (n == null) return new Node(k);
+  if (k &lt; n.key) n.left = insert(n.left, k);
+  else if (k &gt; n.key) n.right = insert(n.right, k);
+  return n;
+}</pre></div>
+      <div><h3>Haskell</h3>
+<pre class="code">data Tree a = Leaf | Node (Tree a) a (Tree a)
+
+sumTree :: Num a =&gt; Tree a -&gt; a
+sumTree Leaf         = 0
+sumTree (Node l x r) = sumTree l + x + sumTree r
+
+insert :: Ord a =&gt; a -&gt; Tree a -&gt; Tree a
+insert k Leaf = Node Leaf k Leaf
+insert k t@(Node l x r)
+  | k &lt; x     = Node (insert k l) x r
+  | k &gt; x     = Node l x (insert k r)
+  | otherwise = t</pre></div>
+      <div><h3>Prolog</h3>
+<pre class="code"><span class="de">% nil = leerer Baum, node(L, X, R) = Knoten</span><span class="en">% nil = empty tree, node(L, X, R) = node</span>
+summe(nil, 0).
+summe(node(L, X, R), S) :-
+    summe(L, SL), summe(R, SR),
+    S is SL + X + SR.
+
+einf(K, nil, node(nil, K, nil)).
+einf(K, node(L, X, R), node(L1, X, R)) :-
+    K &lt; X, einf(K, L, L1).
+einf(K, node(L, X, R), node(L, X, R1)) :-
+    K &gt; X, einf(K, R, R1).
+einf(K, node(L, K, R), node(L, K, R)).</pre></div>
+    </div>
+    <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
+  </section>
+
+  <section class="sec" id="trees-ex">
+    <div class="sec-h"><span class="num">08</span><h2><span class="de">Übungen: von leicht bis Klausurniveau</span><span class="en">Exercises: from easy to exam level</span></h2></div>
+    <p class="prose"><span class="de">Vier Stufen in der Reihenfolge, in der Bäume im Studium auftauchen. Jede Aufgabe wird sofort geprüft, erklärt typische Fehler und zeigt auf Wunsch die Lösung Schritt für Schritt. Mit „Neue Aufgabe“ bekommst du beliebig viele weitere.</span><span class="en">Four levels in the order in which trees come up in your studies. Each task is checked immediately, explains typical mistakes and, if you like, shows the solution step by step. “New task” gives you as many more as you want.</span></p>
+    <div id="tr-ex"></div>
+    <div class="pager"><a class="btn" href="#prolog">← Prolog</a><a class="btn" href="#progress"><span class="de">Meine Schwächen</span><span class="en">My weak spots</span></a><a class="btn primary" href="#hoare"><span class="de">Weiter: Hoare-Kalkül →</span><span class="en">Next: Hoare logic →</span></a></div>
   </section>
 </section>
 
