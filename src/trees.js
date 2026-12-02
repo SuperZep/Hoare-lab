@@ -101,7 +101,7 @@ function stepView(scope, steps, opt = {}) {
 }
 function stepInner(S) {
   const st = S.steps[S.i] || {}, n = S.steps.length, o = S.opt || {};
-  const bar = n > 1 ? `<div class="tst-bar"><button type="button" class="btn ghost" data-sa="first" ${S.i === 0 ? 'disabled' : ''}>⏮ ${esc(trt('first'))}</button><button type="button" class="btn" data-sa="prev" ${S.i === 0 ? 'disabled' : ''}>← ${esc(trt('prev'))}</button><button type="button" class="btn primary" data-sa="next" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('next'))} →</button><button type="button" class="btn ghost" data-sa="last" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('all'))} ⏭</button><span class="small muted">${esc(trt('step', { i: S.i + 1, n }))}</span></div>` : '';
+  const bar = n > 1 ? `<div class="tst-bar"><button type="button" class="btn primary" data-sa="play" aria-pressed="${!!S.timer}">${S.timer ? '⏸ ' + (lang === 'de' ? 'Pause' : 'Pause') : S.i >= n - 1 ? '↻ ' + (lang === 'de' ? 'Nochmal' : 'Again') : '▶ ' + (lang === 'de' ? 'Abspielen' : 'Play')}</button><button type="button" class="btn ghost" data-sa="first" ${S.i === 0 ? 'disabled' : ''}>⏮ ${esc(trt('first'))}</button><button type="button" class="btn" data-sa="prev" ${S.i === 0 ? 'disabled' : ''}>← ${esc(trt('prev'))}</button><button type="button" class="btn" data-sa="next" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('next'))} →</button><button type="button" class="btn ghost" data-sa="last" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('all'))} ⏭</button><span class="small muted">${esc(trt('step', { i: S.i + 1, n }))}</span></div>` : '';
   const labF = st.lab ? (n2 => st.lab[tId(n2)]) : null;
   return `${bar}${st.msg ? `<div class="fb info tst-x" aria-live="polite">${st.html ? tx(st.msg) : esc(tx(st.msg))}</div>` : ''}${st.out ? `<p class="tst-out"><b>${esc(tx(st.outLab) || trt('out'))}:</b> <span class="mono">${esc(st.out)}</span></p>` : ''}${st.arr ? arrHTML(st.arr, st.ahl) : ''}${st.t !== undefined ? tSVG(st.t, { cls: st.rb ? (n2 => hlFn(st.hl)(n2) + (n2.c === 'r' ? ' rb-r' : ' rb-b')) : hlFn(st.hl), lab: labF, labPos: st.labPos || o.labPos, nil: st.nil, dx: st.dx || o.dx }) : ''}${st.note ? `<p class="small muted">${esc(tx(st.note))}</p>` : ''}`;
 }
@@ -109,6 +109,13 @@ function stepClick(e) {
   const b = e.target.closest('[data-sa]'); if (!b) return false;
   const box = b.closest('.tst'), S = TSTEP[box.dataset.scope]; if (!S) return true;
   const a = b.dataset.sa, n = S.steps.length;
+  if (a === 'play') {
+    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+    else { if (S.i >= n - 1) S.i = 0; const scope = box.dataset.scope;
+      S.timer = setInterval(() => { const bx = document.querySelector(`.tst[data-scope="${CSS.escape(scope)}"]`); if (!bx || !bx.offsetParent || S.i >= S.steps.length - 1 || TSTEP[scope] !== S) { clearInterval(S.timer); S.timer = null; if (bx) bx.innerHTML = stepInner(S); return; } S.i++; bx.innerHTML = stepInner(S); }, (TP_SPEED[TP_PREF] || 850) * 1.4); }
+    box.innerHTML = stepInner(S); box.querySelector('[data-sa="play"]')?.focus({ preventScroll: true }); return true;
+  }
+  if (S.timer) { clearInterval(S.timer); S.timer = null; }
   S.i = a === 'next' ? Math.min(n - 1, S.i + 1) : a === 'prev' ? Math.max(0, S.i - 1) : a === 'first' ? 0 : n - 1;
   box.innerHTML = stepInner(S);
   const f = box.querySelector(`[data-sa="${a}"]`); (f && !f.disabled ? f : box.querySelector('[data-sa="next"]:not([disabled]), [data-sa="prev"]:not([disabled])'))?.focus({ preventScroll: true });

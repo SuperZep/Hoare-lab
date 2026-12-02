@@ -1129,6 +1129,48 @@ pre.cmc .cl-c{display:none}
 .hw-drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .hw-pdf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hw-pdf-frame{width:100%;height:78vh;min-height:420px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+
+/* ===== animated trace player ===== */
+.tp{display:grid;gap:10px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;min-width:0;margin-top:6px}
+.fb .tp{grid-column:1/-1;background:var(--paper)}
+.tp-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tp-bar .btn.ghost{min-width:40px;justify-content:center}
+.tp-speed{display:inline-flex;align-items:center;gap:6px}.tp-speed select{font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.tp-count{margin-left:auto}
+.tp-prog{height:4px;border-radius:999px;background:var(--code-bg);overflow:hidden}.tp-prog>span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tp-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+.tp-main.nocode{grid-template-columns:minmax(0,1fr)}
+@media (max-width:760px){.tp-main{grid-template-columns:minmax(0,1fr)}}
+.tp-code{margin:0;font-size:13.5px;overflow-x:auto}
+.tp-ln{display:block;padding:1px 6px 1px 0;border-radius:4px;transition:background .25s}
+.tp-ln i{display:inline-block;width:1.4em;font-style:normal;color:var(--accent)}
+.tp-ln.cur{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.tp-side{display:grid;gap:10px;align-content:start}
+.tp-box{display:grid;gap:6px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
+.tp-box>b{font-family:var(--display);font-size:12.5px;color:var(--muted);font-weight:600}
+.tp-vars{margin:0;display:grid;gap:3px}.tp-vars>div{display:flex;gap:10px;justify-content:space-between;padding:2px 6px;border-radius:6px;transition:background .3s}
+.tp-vars dt{color:var(--muted);font-size:13.5px}.tp-vars dd{margin:0;font-size:14.5px;font-weight:600;word-break:break-all;text-align:right}
+.tp-vars>div.ch{background:var(--ok-soft)}.tp-vars>div.ch dd{color:var(--ok)}
+.tp-stack{margin:0;padding:0;list-style:none;display:grid;gap:3px}.tp-stack li{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--code-bg);border-left:3px solid var(--rule)}
+.tp-stack li.top{background:var(--accent-soft);border-left-color:var(--accent);font-weight:600}
+.tp-viz{min-width:0;overflow-x:auto}
+.tp-note{min-height:2.6em}
+.tp-arr{display:flex;flex-wrap:wrap;gap:4px}
+.tp-arr>span{display:grid;justify-items:center;min-width:40px;padding:4px 6px 2px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);transition:background .25s,border-color .25s}
+.tp-arr b{font-family:var(--mono);font-size:15px}.tp-arr i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}.tp-arr em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700}
+.tp-arr .cur{background:var(--accent-soft);border-color:var(--accent)}.tp-arr .ok{background:var(--ok-soft);border-color:var(--ok)}.tp-arr .bad{background:var(--bad-soft);border-color:var(--bad)}.tp-arr .vis{background:var(--code-bg)}
+.tp-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tp-list>span{min-width:40px;text-align:center;padding:6px 8px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);font-family:var(--mono);transition:background .25s}
+.tp-list>i{font-style:normal;color:var(--muted)}.tp-list .nil{color:var(--muted);font-size:13px}
+.tp-list .cur{background:var(--accent-soft);border-color:var(--accent)}.tp-list .ok{background:var(--ok-soft);border-color:var(--ok)}.tp-list .vis{background:var(--code-bg)}
+.tp-line{width:100%;height:auto;display:block}.tp-line.narrow{display:none}
+@media (max-width:600px){.tp-line.wide{display:none}.tp-line.narrow{display:block}}
+.tp-line .tl-ax{stroke:var(--rule);stroke-width:1}.tp-line .tl-all{fill:var(--code-bg)}.tp-line .tl-cur{fill:var(--accent);opacity:.75}
+.tp-line .tl-m{stroke:var(--c-java);stroke-width:2.5}.tp-line .tl-t{stroke:var(--ok);stroke-width:2;stroke-dasharray:4 3}
+.tp-line .tl-zoom{stroke:var(--accent);stroke-width:1;opacity:.35;stroke-dasharray:2 3}
+.tp-line .tl-tx{font-family:var(--mono);font-size:11px;fill:var(--muted)}.tp-line .tl-tx.m{fill:var(--c-java);font-weight:700}
+.hw-ah{font-size:16px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.tp-prog>span,.tp-ln,.tp-vars>div,.tp-arr>span,.tp-list>span{transition:none}}
 </style>
 </head>
 <body data-lang="de">
@@ -7247,16 +7289,24 @@ const pickNames = (s, ns) => { const o = {}; ns.forEach(n => { if (s && n in s) 
 const jdiv = (a, b) => Math.trunc(a / b), jmod = (a, b) => a - b * Math.trunc(a / b);
 function genJava(seed) {
   const r = dRng(seed), kind = dInt(r, 0, 6);
-  let code, v, ans, ex, alts = [];
+  let code, v, ans, ex, alts = [], anim = null;
   if (kind === 0) {
     const a = dInt(r, 0, 2), b = dInt(r, 4, 7), k = dInt(r, 2, 3); let s = 0; const ts = []; for (let i = a; i < b; i++) { s += k * i; ts.push(s); }
     code = `int s = 0;\nfor (int i = ${a}; i < ${b}; i++) {\n    s = s + ${k} * i;\n}`; v = 's'; ans = s;
     alts = [[s + k * b, 'j_incl', { b, b1: b - 1 }], [s - k * a, 'j_from', { a }]];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let S = 0; F.push({ l: 0, v: { s: 0 }, n: N('s beginnt bei 0.', 's starts at 0.') });
+      let i = a; F.push({ l: 1, v: { s: S, i }, n: N(`Start der Schleife: i = ${a}. Prüfen: ${i} < ${b} ist ${i < b}.`, `Loop start: i = ${a}. Check: ${i} < ${b} is ${i < b}.`) });
+      while (i < b) { const o = S; S += k * i; F.push({ l: 2, v: { s: S, i }, n: N(`s = ${o} + ${k} · ${i} = ${S}`, `s = ${o} + ${k} · ${i} = ${S}`) }); i++; F.push({ l: 1, v: { s: S, i }, n: N(`i++ → i = ${i}. Prüfen: ${i} < ${b} ist ${i < b}.`, `i++ → i = ${i}. Check: ${i} < ${b} is ${i < b}.`) }); }
+      F.push({ l: 3, v: { s: S }, n: N(`Die Bedingung ist falsch, die Schleife endet. s = ${S}.`, `The condition is false, the loop ends. s = ${S}.`) }); return F; })() };
     ex = { de: `i läuft von ${a} bis ${b - 1} (nicht bis ${b}). Zwischenwerte von s: ${ts.join(', ')}.`, en: `i runs from ${a} to ${b - 1} (not to ${b}). Intermediate values of s: ${ts.join(', ')}.` };
   } else if (kind === 1) {
     const X = dInt(r, 7, 16), c = dInt(r, 2, 4); let x = X, y = 0; const xs = [x]; while (x > 0) { x -= c; y++; xs.push(x); }
     code = `int x = ${X};\nint y = 0;\nwhile (x > 0) {\n    x = x - ${c};\n    y = y + 1;\n}`; v = 'y'; ans = y;
     alts = [[Math.floor(X / c), 'j_floor'], [y - 1, 'j_off'], [y + 1, 'j_off']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let x = X, y = 0; F.push({ l: 0, v: { x }, n: N(`x = ${X}`, `x = ${X}`) }); F.push({ l: 1, v: { x, y }, n: N('y = 0', 'y = 0') });
+      for (;;) { F.push({ l: 2, v: { x, y }, n: N(`Prüfen: ${x} > 0 ist ${x > 0}${x > 0 ? ', also noch einmal' : ', die Schleife endet'}.`, `Check: ${x} > 0 is ${x > 0}${x > 0 ? ', so once more' : ', the loop ends'}.`) }); if (!(x > 0)) break;
+        const ox = x; x -= c; F.push({ l: 3, v: { x, y }, n: N(`x = ${ox} − ${c} = ${x}`, `x = ${ox} − ${c} = ${x}`) }); y++; F.push({ l: 4, v: { x, y }, n: N(`y = ${y - 1} + 1 = ${y}: die Schleife ist ${y}-mal gelaufen.`, `y = ${y - 1} + 1 = ${y}: the loop has run ${y} time${y > 1 ? 's' : ''}.`) }); }
+      F.push({ l: 5, v: { x, y }, n: N(`Fertig: y = ${y}.`, `Done: y = ${y}.`) }); return F; })() };
     ex = { de: `x nimmt die Werte ${xs.join(', ')} an. Die Schleife läuft ${y}-mal; danach ist x ≤ 0.`, en: `x takes the values ${xs.join(', ')}. The loop runs ${y} times; afterwards x ≤ 0.` };
   } else if (kind === 2) {
     const p = (r() < 0.6 ? -1 : 1) * dInt(r, 7, 19), q = dInt(r, 2, 5), d = jdiv(p, q), m = jmod(p, q);
@@ -7272,23 +7322,38 @@ function genJava(seed) {
     const arr = [...Array(dInt(r, 5, 6))].map(() => dInt(r, -3, 9)); let s = 0; const used = []; for (let i = 0; i < arr.length; i += 2) { s += arr[i]; used.push(arr[i]); }
     code = `int[] a = {${arr.join(', ')}};\nint s = 0;\nfor (int i = 0; i < a.length; i += 2) {\n    s += a[i];\n}`; v = 's'; ans = s;
     alts = [[arr.filter(x => x % 2 === 0).reduce((p, x) => p + x, 0), 'j_values'], [arr.reduce((p, x) => p + x, 0), 'j_all'], [arr.filter((_, i) => i % 2 === 1).reduce((p, x) => p + x, 0), 'j_odd']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }), used = []; let S = 0; F.push({ l: 0, v: { a: arr }, viz: tpArr(arr), n: N(`Ein Array mit ${arr.length} Elementen, Indizes 0 bis ${arr.length - 1}.`, `An array with ${arr.length} elements, indices 0 to ${arr.length - 1}.`) }); F.push({ l: 1, v: { s: 0 }, viz: tpArr(arr), n: N('s = 0', 's = 0') });
+      for (let i = 0; ; i += 2) { const hl = Object.fromEntries(used.map(k => [k, 'vis'])); if (i < arr.length) hl[i] = 'cur';
+        F.push({ l: 2, v: { s: S, i }, viz: tpArr(arr, hl, i < arr.length ? { [i]: 'i' } : {}), n: N(`i = ${i}: ${i} < ${arr.length} ist ${i < arr.length}.`, `i = ${i}: ${i} < ${arr.length} is ${i < arr.length}.`) }); if (i >= arr.length) break;
+        const o = S; S += arr[i]; used.push(i); F.push({ l: 3, v: { s: S, i }, viz: tpArr(arr, Object.assign(Object.fromEntries(used.map(k => [k, 'vis'])), { [i]: 'cur' }), { [i]: 'i' }), n: N(`s += a[${i}] → s = ${o} + ${arr[i] < 0 ? '(' + arr[i] + ')' : arr[i]} = ${S}. Danach i += 2: Index ${i + 1} wird übersprungen.`, `s += a[${i}] → s = ${o} + ${arr[i] < 0 ? '(' + arr[i] + ')' : arr[i]} = ${S}. Then i += 2: index ${i + 1} is skipped.`) }); }
+      F.push({ l: 4, v: { s: S }, viz: tpArr(arr, Object.fromEntries(used.map(k => [k, 'ok']))), n: N(`Fertig: s = ${S} (Indizes ${used.join(', ')}).`, `Done: s = ${S} (indices ${used.join(', ')}).`) }); return F; })() };
     ex = { de: `Summiert werden die Elemente an den Indizes 0, 2, 4, …, nicht die geraden Werte: ${used.join(' + ')} = ${s}.`, en: `The loop adds the elements at indices 0, 2, 4, …, not the even values: ${used.join(' + ')} = ${s}.` };
   } else if (kind === 5) {
     const n = dInt(r, 4, 8); let f = 1; const fs = []; for (let k = n; k > 1; k -= 2) { f *= k; fs.push(k); }
     code = `static int f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 2);\n}\n\nint v = f(${n});`; v = 'v'; ans = f;
     { let fa = 1; for (let k = 2; k <= n; k++) fa *= k; alts = [[fa, 'j_fact'], [0, 'j_base']]; }
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }), st = ['main'], chain = []; for (let k = n; ; k -= 2) { chain.push(k); if (k <= 1) break; }
+      F.push({ l: 5, v: {}, st: ['main'], n: N(`main ruft f(${n}) auf.`, `main calls f(${n}).`) });
+      chain.forEach((k, d) => { st.push(`f(${k})`); F.push({ l: 1, v: { n: k }, st: st.slice(), n: k <= 1 ? N(`f(${k}): ${k} <= 1 ist true → Basisfall, Ergebnis 1.`, `f(${k}): ${k} <= 1 is true → base case, result 1.`) : N(`f(${k}): ${k} <= 1 ist false.`, `f(${k}): ${k} <= 1 is false.`) });
+        if (k > 1) F.push({ l: 2, v: { n: k }, st: st.slice(), n: N(`f(${k}) muss f(${k - 2}) abwarten: ${k} · f(${k - 2}). Ein neuer Aufruf kommt oben auf den Stapel.`, `f(${k}) has to wait for f(${k - 2}): ${k} · f(${k - 2}). A new call goes on top of the stack.`) }); });
+      let val = 1; for (let d = chain.length - 2; d >= 0; d--) { const k = chain[d], o = val; val = k * o; st.pop(); st[st.length - 1] = `f(${k})`; F.push({ l: 2, v: { n: k }, st: st.slice(), n: N(`f(${chain[d + 1]}) hat ${o} geliefert und ist vom Stapel. Jetzt rechnet f(${k}) weiter: ${k} · ${o} = ${val}.`, `f(${chain[d + 1]}) returned ${o} and left the stack. Now f(${k}) continues: ${k} · ${o} = ${val}.`) }); }
+      st.pop(); F.push({ l: 5, v: { v: val }, st: st.slice(), n: N(`Alle Aufrufe sind fertig: v = ${val}.`, `All calls are done: v = ${val}.`) }); return F; })() };
     ex = { de: `f(${n}) = ${fs.join(' · ')} · f(${n % 2 ? 1 : 0}) = ${fs.join(' · ')} · 1 = ${f}.`, en: `f(${n}) = ${fs.join(' · ')} · f(${n % 2 ? 1 : 0}) = ${fs.join(' · ')} · 1 = ${f}.` };
   } else {
     const n = dInt(r, 3, 6); let c = 0; for (let i = 0; i < n; i++) for (let j = i; j < n; j++) c++;
     code = `int c = 0;\nfor (int i = 0; i < ${n}; i++) {\n    for (int j = i; j < ${n}; j++) {\n        c++;\n    }\n}`; v = 'c'; ans = c;
     alts = [[n * n, 'j_square'], [n * (n - 1) / 2, 'j_strict']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let C = 0; F.push({ l: 0, v: { c: 0 }, n: N('c = 0', 'c = 0') });
+      for (let i = 0; i < n; i++) { F.push({ l: 1, v: { c: C, i }, n: N(`Äußere Schleife: i = ${i}. Die innere Schleife läuft jetzt von j = ${i} bis ${n - 1}, also ${n - i}-mal.`, `Outer loop: i = ${i}. The inner loop now runs from j = ${i} to ${n - 1}, i.e. ${n - i} time${n - i > 1 ? 's' : ''}.`) });
+        for (let j = i; j < n; j++) { C++; F.push({ l: [2, 3], v: { c: C, i, j }, n: N(`j = ${j}: c++ → c = ${C}`, `j = ${j}: c++ → c = ${C}`) }); } }
+      F.push({ l: 5, v: { c: C }, n: N(`Fertig: c = ${C} = ${[...Array(n)].map((_, k) => n - k).join(' + ')}.`, `Done: c = ${C} = ${[...Array(n)].map((_, k) => n - k).join(' + ')}.`) }); return F; })() };
     ex = { de: `Für i = 0 läuft die innere Schleife ${n}-mal, für i = 1 ${n - 1}-mal, … für i = ${n - 1} einmal: ${[...Array(n)].map((_, k) => n - k).join(' + ')} = ${c}.`, en: `For i = 0 the inner loop runs ${n} times, for i = 1 ${n - 1} times, … for i = ${n - 1} once: ${[...Array(n)].map((_, k) => n - k).join(' + ')} = ${c}.` };
   }
   return {
     topic: 'java', link: '#java', kind: 'num', answer: ans, alts,
     body() { return `<p>${esc(dt('java_q', { v }))}</p><pre class="code">${esc(code)}</pre>`; },
     check(vv) { const g = (vv.a || '').trim().replace(/[−–]/g, '-'); if (!/^-?\d+$/.test(g)) return { err: '' }; if (+g === ans) return { ok: true }; const al = alts.find(x => x[0] === +g && x[0] !== ans); return { ok: false, tip: al ? { k: al[1], rep: al[2] } : null }; },
-    solution() { return `<p><b class="mono">${esc(v)} = ${ans}</b>. ${esc(dL(ex))}</p>`; }
+    solution() { return `<p><b class="mono">${esc(v)} = ${ans}</b>. ${esc(dL(ex))}</p>${anim ? tpHTML('dj-' + seed, anim) : ''}`; }
   };
 }
 
@@ -8888,6 +8953,165 @@ function initHS() {
   const upd = e => { const i = e.target.closest('[data-hs]'); if (!i) return; HS[i.dataset.hs] = i.value; if (i.dataset.hs === 'ex' || e.type === 'change') { HS.i = 1; renderHS(); const again = root.querySelector(`[data-hs="${i.dataset.hs}"]`); if (again && again.tagName === 'INPUT') { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } } };
   root.addEventListener('change', upd);
 }
+/* ================= Animated trace player for loops and recursion =================
+   tpHTML(id, spec) → HTML. spec = { code: 'source' | [lines], frames: [...], title?: {de,en} }
+   frame = { l: line index (0-based) or null, v: { name: value }, st: ['f(5)', …] call stack (bottom first),
+             n: {de,en} note, viz: html (optional, language-neutral) }
+   The player diffs v between frames and highlights changed variables. */
+const TPS = {};
+const TPT = {
+  de: { play: 'Abspielen', pause: 'Pause', again: 'Nochmal', back: 'Schritt zurück', fwd: 'Schritt vor', first: 'Zum Anfang', step: 'Schritt {i} von {n}', speed: 'Tempo', slow: 'langsam', mid: 'mittel', fast: 'schnell',
+        vars: 'Variablen', stack: 'Aufrufe (oben = aktiv)', none: '—', title: 'Ablauf animiert' },
+  en: { play: 'Play', pause: 'Pause', again: 'Again', back: 'Step back', fwd: 'Step forward', first: 'To the start', step: 'Step {i} of {n}', speed: 'Speed', slow: 'slow', mid: 'medium', fast: 'fast',
+        vars: 'Variables', stack: 'Calls (top = active)', none: '—', title: 'Animated run' }
+};
+const tpt = (k, rep) => { let s = TPT[lang][k] ?? TPT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
+const TP_SPEED = { slow: 1500, mid: 850, fast: 320 };
+let TP_PREF = 'mid';
+try { TP_PREF = localStorage.getItem('hoarelab-tpspeed') || 'mid'; } catch (e) {}
+const tpTx = m => m == null ? '' : typeof m === 'string' ? m : (m[lang] ?? m.de);
+
+function tpHTML(id, spec) {
+  let S = TPS[id];
+  if (!S) S = TPS[id] = { spec, i: 0, playing: false, timer: null };
+  else if (S.spec !== spec) { if (S.spec.frames.length !== spec.frames.length) { tpStop(S); S.i = 0; } S.spec = spec; }
+  S.lines = Array.isArray(spec.code) ? spec.code : String(spec.code || '').split('\n');
+  if (S.i >= spec.frames.length) S.i = spec.frames.length - 1;
+  return `<div class="tp" data-tp="${esc(id)}">${tpInner(S)}</div>`;
+}
+function tpInner(S) {
+  const F = S.spec.frames, f = F[S.i] || {}, prev = F[S.i - 1] || null, n = F.length;
+  const cur = f.l == null ? [] : [].concat(f.l);
+  const code = S.lines.length && S.lines.join('').trim() ? `<pre class="code tp-code">${S.lines.map((ln, k) => `<span class="tp-ln${cur.includes(k) ? ' cur' : ''}"><i aria-hidden="true">${cur.includes(k) ? '▶' : ''}</i>${esc(ln) || ' '}</span>`).join('')}</pre>` : '';
+  const vs = f.v || {}, names = Object.keys(vs);
+  const changed = k => !prev || !prev.v || JSON.stringify(prev.v[k]) !== JSON.stringify(vs[k]);
+  const fmt = x => Array.isArray(x) ? `{${x.join(', ')}}` : x === null ? 'null' : typeof x === 'boolean' ? String(x) : String(x);
+  const vars = names.length ? `<div class="tp-box"><b>${esc(tpt('vars'))}</b><dl class="tp-vars">${names.map(k => `<div class="${changed(k) && S.i > 0 ? 'ch' : ''}"><dt class="mono">${esc(k)}</dt><dd class="mono">${esc(fmt(vs[k]))}</dd></div>`).join('')}</dl></div>` : '';
+  const st = f.st && f.st.length ? `<div class="tp-box"><b>${esc(tpt('stack'))}</b><ol class="tp-stack" reversed>${f.st.slice().reverse().map((x, k) => `<li class="${k === 0 ? 'top' : ''} mono">${esc(x)}</li>`).join('')}</ol></div>` : '';
+  const side = vars || st ? `<div class="tp-side">${vars}${st}</div>` : '';
+  const playLab = S.playing ? '⏸ ' + tpt('pause') : S.i >= n - 1 ? '↻ ' + tpt('again') : '▶ ' + tpt('play');
+  return `<div class="tp-bar"><button type="button" class="btn primary tp-play" data-tpa="play" aria-pressed="${S.playing}">${esc(playLab)}</button>
+      <button type="button" class="btn ghost" data-tpa="first" ${S.i === 0 ? 'disabled' : ''} aria-label="${esc(tpt('first'))}" title="${esc(tpt('first'))}">⏮</button>
+      <button type="button" class="btn ghost" data-tpa="prev" ${S.i === 0 ? 'disabled' : ''} aria-label="${esc(tpt('back'))}" title="${esc(tpt('back'))}">‹</button>
+      <button type="button" class="btn ghost" data-tpa="next" ${S.i >= n - 1 ? 'disabled' : ''} aria-label="${esc(tpt('fwd'))}" title="${esc(tpt('fwd'))}">›</button>
+      <label class="tp-speed"><span class="small muted">${esc(tpt('speed'))}</span><select data-tpspeed>${['slow', 'mid', 'fast'].map(k => `<option value="${k}" ${TP_PREF === k ? 'selected' : ''}>${esc(tpt(k))}</option>`).join('')}</select></label>
+      <span class="small muted tp-count">${esc(tpt('step', { i: S.i + 1, n }))}</span></div>
+    <div class="tp-prog" aria-hidden="true"><span style="width:${n > 1 ? (100 * S.i / (n - 1)).toFixed(1) : 100}%"></span></div>
+    <div class="tp-main ${code ? '' : 'nocode'}">${code}${side}</div>
+    ${f.viz ? `<div class="tp-viz">${typeof f.viz === 'function' ? f.viz() : f.viz}</div>` : ''}
+    <div class="fb info tp-note" aria-live="polite">${esc(tpTx(f.n)) || '&nbsp;'}</div>`;
+}
+function tpRender(S, focusSel) {
+  const box = document.querySelector(`.tp[data-tp="${CSS.escape(Object.keys(TPS).find(k => TPS[k] === S))}"]`);
+  if (!box) { tpStop(S); return; }
+  box.innerHTML = tpInner(S);
+  if (focusSel) box.querySelector(focusSel)?.focus({ preventScroll: true });
+}
+function tpStop(S) { if (S.timer) clearInterval(S.timer); S.timer = null; S.playing = false; }
+function tpPlay(S) {
+  tpStop(S);
+  if (S.i >= S.spec.frames.length - 1) S.i = 0;
+  S.playing = true;
+  S.timer = setInterval(() => {
+    const id = Object.keys(TPS).find(k => TPS[k] === S), box = id && document.querySelector(`.tp[data-tp="${CSS.escape(id)}"]`);
+    if (!box || !box.offsetParent) { tpStop(S); if (box) tpRender(S); return; }
+    if (S.i >= S.spec.frames.length - 1) { tpStop(S); tpRender(S, '[data-tpa="play"]'); return; }
+    S.i++; tpRender(S);
+  }, TP_SPEED[TP_PREF] || 850);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tpa]'); if (!b) return;
+  const box = b.closest('.tp'), S = box && TPS[box.dataset.tp]; if (!S) return;
+  const a = b.dataset.tpa, n = S.spec.frames.length;
+  if (a === 'play') { if (S.playing) tpStop(S); else tpPlay(S); tpRender(S, '[data-tpa="play"]'); return; }
+  tpStop(S);
+  S.i = a === 'next' ? Math.min(n - 1, S.i + 1) : a === 'prev' ? Math.max(0, S.i - 1) : 0;
+  tpRender(S, `[data-tpa="${a}"]:not([disabled])`);
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-tpspeed]'); if (!s) return;
+  TP_PREF = s.value; try { localStorage.setItem('hoarelab-tpspeed', TP_PREF); } catch (er) {}
+  document.querySelectorAll('[data-tpspeed]').forEach(x => { x.value = TP_PREF; });
+  const box = s.closest('.tp'), S = box && TPS[box.dataset.tp]; if (S && S.playing) tpPlay(S);
+});
+/* small visual helpers for frames */
+function tpArr(a, hl, labels) { // hl: {index: 'cur'|'ok'|'bad'|'vis'}, labels: {index: 'i'}
+  return `<div class="tp-arr">${a.map((x, k) => `<span class="${(hl && hl[k]) || ''}"><b>${esc(x)}</b><i>${k}</i>${labels && labels[k] ? `<em>${esc(labels[k])}</em>` : ''}</span>`).join('')}</div>`;
+}
+function tpLine(lo, hi, u, o, m, opts = {}) { // two sizes: wide for desktop, narrow for phones (readable labels)
+  return tpLine1(lo, hi, u, o, m, opts, 560, 'wide') + tpLine1(lo, hi, u, o, m, opts, 330, 'narrow');
+}
+function tpLine1(lo, hi, u, o, m, opts, W, cls) { // number line: whole [lo, hi], current [u, o], middle m
+  const P = 16, X = x => P + (x - lo) / (hi - lo) * (W - 2 * P);
+  const lab = x => { const s = String(+(+x).toPrecision(6)); return lang === 'de' ? s.replace('.', ',') : s; };
+  const seg = (y, a, b, cls) => `<rect class="${cls}" x="${Math.min(X(a), X(b)).toFixed(2)}" y="${y}" width="${Math.max(1.5, Math.abs(X(b) - X(a))).toFixed(2)}" height="10" rx="3"/>`;
+  // zoomed view: current interval stretched to the full width
+  const Z = x => P + (x - u) / ((o - u) || 1) * (W - 2 * P);
+  const mk = opts.target != null && opts.target >= lo && opts.target <= hi ? `<line class="tl-t" x1="${X(opts.target)}" x2="${X(opts.target)}" y1="14" y2="40"/>` : '';
+  const zt = opts.target != null && opts.target >= u && opts.target <= o ? `<line class="tl-t" x1="${Z(opts.target)}" x2="${Z(opts.target)}" y1="72" y2="98"/>` : '';
+  return `<svg class="tp-line ${cls}" viewBox="0 0 ${W} 118" role="img" aria-label="[${lab(u)}, ${lab(o)}]">
+    <line class="tl-ax" x1="${P}" x2="${W - P}" y1="27" y2="27"/>${seg(22, lo, hi, 'tl-all')}${seg(22, u, o, 'tl-cur')}${m != null ? `<line class="tl-m" x1="${X(m)}" x2="${X(m)}" y1="16" y2="38"/>` : ''}${mk}
+    <text class="tl-tx" x="${P}" y="12">${lab(lo)}</text><text class="tl-tx" x="${W - P}" y="12" text-anchor="end">${lab(hi)}</text>
+    <line class="tl-zoom" x1="${X(u)}" y1="34" x2="${P}" y2="78"/><line class="tl-zoom" x1="${X(o)}" y1="34" x2="${W - P}" y2="78"/>
+    ${seg(80, u, o, 'tl-cur').replace(/x="[^"]*"/, `x="${P}"`).replace(/width="[^"]*"/, `width="${W - 2 * P}"`)}${m != null ? `<line class="tl-m" x1="${Z(m)}" x2="${Z(m)}" y1="72" y2="98"/><text class="tl-tx m" x="${Z(m)}" y="112" text-anchor="middle">m = ${lab(m)}</text>` : ''}${zt}
+    <text class="tl-tx" x="${P}" y="70">${lab(u)}</text><text class="tl-tx" x="${W - P}" y="70" text-anchor="end">${lab(o)}</text>
+  </svg>`;
+}
+
+/* ---------- frames for Klausur-Training tasks ---------- */
+const TPN = (de, en) => ({ de, en });
+function tpFib(n0 = 5) { // j5: call tree of f(n) = f(n-1) + f(n-2)
+  const code = ['static int f(int n) {', '    if (n <= 1) return n;', '    return f(n - 1) + f(n - 2);', '}'];
+  let id = 0, calls = 0; const F = [], root = { k: `f(${n0})`, id: id++, n: n0 }, st = [];
+  const lab = {}, state = {}; // id -> 'cur' | 'path' | 'new'
+  const snapT = () => { const cp = x => x ? { k: x.k, id: x.id, l: cp(x.l), r: cp(x.r) } : null; return cp(root); };
+  const frame = (node, l, note) => { const t = snapT(), hl = { ...state }, lb = { ...lab }; F.push({ l, v: { n: node.n, [lang === 'de' ? 'Aufrufe' : 'calls']: calls }, st: st.map(x => `f(${x.n})`), n: note, viz: () => tSVG(t, { cls: x => hl[x.id] || '', lab: x => lb[x.id], dx: 50 }) }); };
+  const go = node => {
+    calls++; st.push(node); state[node.id] = 'cur';
+    if (node.n <= 1) { frame(node, 1, TPN(`f(${node.n}): Basisfall, Ergebnis ${node.n}. Das war Aufruf Nr. ${calls}.`, `f(${node.n}): base case, result ${node.n}. That was call no. ${calls}.`)); lab[node.id] = String(node.n); state[node.id] = 'new'; st.pop(); return node.n; }
+    frame(node, 2, TPN(`f(${node.n}) braucht f(${node.n - 1}) und f(${node.n - 2}). Erst links: f(${node.n - 1}).`, `f(${node.n}) needs f(${node.n - 1}) and f(${node.n - 2}). Left first: f(${node.n - 1}).`));
+    state[node.id] = 'path';
+    node.l = { k: `f(${node.n - 1})`, id: id++, n: node.n - 1 }; const a = go(node.l);
+    state[node.id] = 'cur'; frame(node, 2, TPN(`Zurück in f(${node.n}): f(${node.n - 1}) = ${a}. Jetzt rechts: f(${node.n - 2}).`, `Back in f(${node.n}): f(${node.n - 1}) = ${a}. Now right: f(${node.n - 2}).`)); state[node.id] = 'path';
+    node.r = { k: `f(${node.n - 2})`, id: id++, n: node.n - 2 }; const b = go(node.r);
+    lab[node.id] = String(a + b); state[node.id] = 'cur'; frame(node, 2, TPN(`f(${node.n}) = ${a} + ${b} = ${a + b}.`, `f(${node.n}) = ${a} + ${b} = ${a + b}.`)); state[node.id] = 'new'; st.pop(); return a + b;
+  };
+  const res = go(root);
+  F.push({ l: null, v: { [lang === 'de' ? 'Aufrufe' : 'calls']: calls }, st: [], n: TPN(`Fertig: f(${n0}) = ${res}, insgesamt ${calls} Aufrufe. Viele Teilergebnisse werden mehrfach berechnet (z. B. f(2)) – deshalb wächst die Zahl der Aufrufe so schnell.`, `Done: f(${n0}) = ${res}, ${calls} calls in total. Many partial results are computed several times (e.g. f(2)) – that is why the number of calls grows so fast.`), viz: (() => { const t = snapT(), lb = { ...lab }; return () => tSVG(t, { cls: () => 'new', lab: x => lb[x.id], dx: 50 }); })() });
+  return { code, frames: F };
+}
+function tpListRec() { // j6: g over 3 → 4 → 7 → 10
+  const code = ['static int g(Element e) {', '    if (e == null) return 0;', '    if (e.wert % 2 == 0) return e.wert + g(e.next);', '    return g(e.next);', '}'];
+  const L = [3, 4, 7, 10], F = [], st = [];
+  const viz = (cur, done) => `<div class="tp-list">${L.map((x, k) => `<span class="${k === cur ? 'cur' : done && done.includes(k) ? 'ok' : k < cur ? 'vis' : ''}"><b>${x}</b></span><i aria-hidden="true">→</i>`).join('')}<span class="nil ${cur === L.length ? 'cur' : ''}">null</span></div>`;
+  for (let k = 0; k <= L.length; k++) {
+    st.push(k < L.length ? `g(${L[k]})` : 'g(null)');
+    if (k === L.length) { F.push({ l: 1, v: { e: 'null' }, st: st.slice(), viz: viz(k), n: TPN('e == null: Ende der Liste, Ergebnis 0. Jetzt laufen die Ergebnisse zurück.', 'e == null: end of the list, result 0. Now the results travel back.') }); break; }
+    const even = L[k] % 2 === 0;
+    F.push({ l: even ? 2 : 3, v: { 'e.wert': L[k] }, st: st.slice(), viz: viz(k), n: even ? TPN(`${L[k]} ist gerade: ${L[k]} + g(nächstes). Der Aufruf wartet auf das Ergebnis.`, `${L[k]} is even: ${L[k]} + g(next). The call waits for the result.`) : TPN(`${L[k]} ist ungerade: nur g(nächstes), ${L[k]} zählt nicht.`, `${L[k]} is odd: just g(next), ${L[k]} does not count.`) });
+  }
+  let val = 0; const done = [];
+  for (let k = L.length - 1; k >= 0; k--) { st.pop(); const even = L[k] % 2 === 0, o = val; if (even) { val += L[k]; done.push(k); }
+    st[st.length - 1] = `g(${L[k]})`; F.push({ l: even ? 2 : 3, v: { 'e.wert': L[k], [lang === 'de' ? 'Ergebnis' : 'result']: val }, st: st.slice(), viz: viz(k, done), n: even ? TPN(`Zurück bei ${L[k]}: ${L[k]} + ${o} = ${val}.`, `Back at ${L[k]}: ${L[k]} + ${o} = ${val}.`) : TPN(`Zurück bei ${L[k]}: das Ergebnis ${val} wird nur weitergereicht.`, `Back at ${L[k]}: the result ${val} is just passed on.`) }); }
+  st.pop(); F.push({ l: null, v: { [lang === 'de' ? 'Ausgabe' : 'output']: val }, st: [], viz: viz(-1, done), n: TPN(`println gibt ${val} aus.`, `println prints ${val}.`) });
+  return { code, frames: F };
+}
+function tpPal() { // j8: istPalindrom on a palindrome and a non-palindrome
+  const code = ['static boolean istPalindrom(int[] a) {', '    for (int i = 0; i < a.length / 2; i++) {', '        if (a[i] != a[a.length - 1 - i]) {', '            return false;', '        }', '    }', '    return true;', '}'];
+  const F = [];
+  for (const a of [[3, 1, 4, 1, 3], [2, 5, 8, 6, 2]]) {
+    const h = Math.floor(a.length / 2);
+    F.push({ l: 0, v: { a, 'a.length / 2': h }, st: [`istPalindrom({${a.join(', ')}})`], viz: tpArr(a), n: TPN(`Neuer Aufruf mit {${a.join(', ')}}. Die Schleife läuft nur bis zur Mitte: i < ${h}.`, `New call with {${a.join(', ')}}. The loop only runs to the middle: i < ${h}.`) });
+    let res = true;
+    for (let i = 0; i < h; i++) {
+      const j = a.length - 1 - i, eq = a[i] === a[j];
+      F.push({ l: [1, 2], v: { i, 'a.length - 1 - i': j }, st: [`istPalindrom(…)`], viz: tpArr(a, { [i]: eq ? 'ok' : 'bad', [j]: eq ? 'ok' : 'bad' }, { [i]: 'i', [j]: 'n−1−i' }), n: eq ? TPN(`a[${i}] = ${a[i]} und a[${j}] = ${a[j]} sind gleich: weiter.`, `a[${i}] = ${a[i]} and a[${j}] = ${a[j]} are equal: continue.`) : TPN(`a[${i}] = ${a[i]} ≠ a[${j}] = ${a[j]}: sofort return false, der Rest wird nicht mehr angesehen.`, `a[${i}] = ${a[i]} ≠ a[${j}] = ${a[j]}: return false at once, the rest is not looked at.`) });
+      if (!eq) { res = false; F.push({ l: 3, v: { i, [lang === 'de' ? 'Ergebnis' : 'result']: false }, st: [], viz: tpArr(a, { [i]: 'bad', [j]: 'bad' }), n: TPN('Ergebnis: false.', 'Result: false.') }); break; }
+    }
+    if (res) F.push({ l: 6, v: { i: h, [lang === 'de' ? 'Ergebnis' : 'result']: true }, st: [], viz: tpArr(a, Object.fromEntries(a.map((_, k) => [k, 'ok']))), n: TPN(`i = ${h} ist nicht mehr < ${h}: alle Paare passten, return true. Das mittlere Element muss nie verglichen werden.`, `i = ${h} is no longer < ${h}: all pairs matched, return true. The middle element never has to be compared.`) });
+  }
+  return { code, frames: F };
+}
 /* ================= Bäume / Trees: data structures, drawings, playgrounds ================= */
 const TRT = {
   de: { empty: 'leerer Baum', prev: 'Zurück', next: 'Weiter', all: 'Ende', first: 'Anfang', step: 'Schritt {i} von {n}',
@@ -8991,7 +9215,7 @@ function stepView(scope, steps, opt = {}) {
 }
 function stepInner(S) {
   const st = S.steps[S.i] || {}, n = S.steps.length, o = S.opt || {};
-  const bar = n > 1 ? `<div class="tst-bar"><button type="button" class="btn ghost" data-sa="first" ${S.i === 0 ? 'disabled' : ''}>⏮ ${esc(trt('first'))}</button><button type="button" class="btn" data-sa="prev" ${S.i === 0 ? 'disabled' : ''}>← ${esc(trt('prev'))}</button><button type="button" class="btn primary" data-sa="next" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('next'))} →</button><button type="button" class="btn ghost" data-sa="last" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('all'))} ⏭</button><span class="small muted">${esc(trt('step', { i: S.i + 1, n }))}</span></div>` : '';
+  const bar = n > 1 ? `<div class="tst-bar"><button type="button" class="btn primary" data-sa="play" aria-pressed="${!!S.timer}">${S.timer ? '⏸ ' + (lang === 'de' ? 'Pause' : 'Pause') : S.i >= n - 1 ? '↻ ' + (lang === 'de' ? 'Nochmal' : 'Again') : '▶ ' + (lang === 'de' ? 'Abspielen' : 'Play')}</button><button type="button" class="btn ghost" data-sa="first" ${S.i === 0 ? 'disabled' : ''}>⏮ ${esc(trt('first'))}</button><button type="button" class="btn" data-sa="prev" ${S.i === 0 ? 'disabled' : ''}>← ${esc(trt('prev'))}</button><button type="button" class="btn" data-sa="next" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('next'))} →</button><button type="button" class="btn ghost" data-sa="last" ${S.i >= n - 1 ? 'disabled' : ''}>${esc(trt('all'))} ⏭</button><span class="small muted">${esc(trt('step', { i: S.i + 1, n }))}</span></div>` : '';
   const labF = st.lab ? (n2 => st.lab[tId(n2)]) : null;
   return `${bar}${st.msg ? `<div class="fb info tst-x" aria-live="polite">${st.html ? tx(st.msg) : esc(tx(st.msg))}</div>` : ''}${st.out ? `<p class="tst-out"><b>${esc(tx(st.outLab) || trt('out'))}:</b> <span class="mono">${esc(st.out)}</span></p>` : ''}${st.arr ? arrHTML(st.arr, st.ahl) : ''}${st.t !== undefined ? tSVG(st.t, { cls: st.rb ? (n2 => hlFn(st.hl)(n2) + (n2.c === 'r' ? ' rb-r' : ' rb-b')) : hlFn(st.hl), lab: labF, labPos: st.labPos || o.labPos, nil: st.nil, dx: st.dx || o.dx }) : ''}${st.note ? `<p class="small muted">${esc(tx(st.note))}</p>` : ''}`;
 }
@@ -8999,6 +9223,13 @@ function stepClick(e) {
   const b = e.target.closest('[data-sa]'); if (!b) return false;
   const box = b.closest('.tst'), S = TSTEP[box.dataset.scope]; if (!S) return true;
   const a = b.dataset.sa, n = S.steps.length;
+  if (a === 'play') {
+    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+    else { if (S.i >= n - 1) S.i = 0; const scope = box.dataset.scope;
+      S.timer = setInterval(() => { const bx = document.querySelector(`.tst[data-scope="${CSS.escape(scope)}"]`); if (!bx || !bx.offsetParent || S.i >= S.steps.length - 1 || TSTEP[scope] !== S) { clearInterval(S.timer); S.timer = null; if (bx) bx.innerHTML = stepInner(S); return; } S.i++; bx.innerHTML = stepInner(S); }, (TP_SPEED[TP_PREF] || 850) * 1.4); }
+    box.innerHTML = stepInner(S); box.querySelector('[data-sa="play"]')?.focus({ preventScroll: true }); return true;
+  }
+  if (S.timer) { clearInterval(S.timer); S.timer = null; }
   S.i = a === 'next' ? Math.min(n - 1, S.i + 1) : a === 'prev' ? Math.max(0, S.i - 1) : a === 'first' ? 0 : n - 1;
   box.innerHTML = stepInner(S);
   const f = box.querySelector(`[data-sa="${a}"]`); (f && !f.disabled ? f : box.querySelector('[data-sa="next"]:not([disabled]), [data-sa="prev"]:not([disabled])'))?.focus({ preventScroll: true });
@@ -10087,7 +10318,7 @@ const HWSTEPS = {
   a: [
     { t: M('Den ersten Aufruf rechnen', 'Compute the first call'), p: M('sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. Das Intervall ist 4 breit, also nicht fertig. m·m = 4 ist nicht größer als x = 4, also geht es mit sqrt(m, oG, x) = sqrt(2, 4, 4) rechts weiter.', 'sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. The interval is 4 wide, so not done. m·m = 4 is not larger than x = 4, so it continues on the right with sqrt(m, oG, x) = sqrt(2, 4, 4).') },
     { t: M('Die nächsten drei Aufrufe', 'The next three calls'), p: M('sqrt(2, 4, 4): m = 3, 9 > 4 → links: sqrt(2, 3, 4). Dann m = 2,5, 6,25 > 4 → sqrt(2, 2.5, 4). Dann m = 2,25. Die Tabelle: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2,5; 2; 3), (2,25; 2; 2,5).', 'sqrt(2, 4, 4): m = 3, 9 > 4 → left: sqrt(2, 3, 4). Then m = 2.5, 6.25 > 4 → sqrt(2, 2.5, 4). Then m = 2.25. The table: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2.5, 2, 3), (2.25, 2, 2.5).'), table: 1 },
-    { t: M('Was passiert hier?', 'What is happening here?'), p: M('Schon im ersten Aufruf ist m = 2 die exakte Wurzel. Die Methode bemerkt das aber nicht: Sie prüft nur m·m > x, und bei Gleichheit geht sie nach rechts. Danach ist uG immer 2, und das Intervall nähert sich der 2 nur noch von rechts. Erst nach 13 Aufrufen ist es höchstens 1e-3 breit; zurück kommt 2,0004883 statt 2.', 'Already in the first call, m = 2 is the exact root. But the method does not notice: it only checks m·m > x, and on equality it goes right. After that uG is always 2 and the interval only approaches 2 from the right. Only after 13 calls is it at most 1e-3 wide; the result is 2.0004883 instead of 2.') },
+    { t: M('Was passiert hier?', 'What is happening here?'), anim: 'sqrt', p: M('Schon im ersten Aufruf ist m = 2 die exakte Wurzel. Die Methode bemerkt das aber nicht: Sie prüft nur m·m > x, und bei Gleichheit geht sie nach rechts. Danach ist uG immer 2, und das Intervall nähert sich der 2 nur noch von rechts. Erst nach 13 Aufrufen ist es höchstens 1e-3 breit; zurück kommt 2,0004883 statt 2.', 'Already in the first call, m = 2 is the exact root. But the method does not notice: it only checks m·m > x, and on equality it goes right. After that uG is always 2 and the interval only approaches 2 from the right. Only after 13 calls is it at most 1e-3 wide; the result is 2.0004883 instead of 2.') },
     { t: M('Das Problem beheben', 'Fixing the problem'), p: M('Eine kleine Änderung genügt: Bei einem Treffer sofort aufhören. Dann liefert sqrt(0, 4, 4) nach einem Aufruf genau 2. Mit float ist == hier unproblematisch, weil 2 · 2 = 4 exakt darstellbar ist. Allgemein trifft man den Wert selten genau; dann bleibt es bei der Näherung auf ε.', 'A small change is enough: stop at once on a hit. Then sqrt(0, 4, 4) returns exactly 2 after one call. With float, == is fine here because 2 · 2 = 4 is exactly representable. In general you rarely hit the value exactly; then the approximation to ε remains.'), code: 'sqrtFix' }
   ],
   b: [
@@ -10134,7 +10365,7 @@ const HWS = {};
 function hwSol(id) {
   const steps = HWSTEPS[id], k = HWS[id] || 0, n = steps.length;
   if (!k) return `<div class="hws" data-hws="${id}"><button type="button" class="btn" data-hwa="next">${esc(hwt('show'))}</button></div>`;
-  const items = steps.slice(0, k).map((s, i) => `<li class="hws-i"><b>${esc(tx(s.t))}</b><p>${esc(tx(s.p))}</p>${s.table ? hwTableSol() : ''}${s.code ? hcode(id + '-' + i, s.code) : ''}</li>`).join('');
+  const items = steps.slice(0, k).map((s, i) => `<li class="hws-i"><b>${esc(tx(s.t))}</b><p>${esc(tx(s.p))}</p>${s.table ? hwTableSol() : ''}${s.code ? hcode(id + '-' + i, s.code) : ''}${s.anim ? tpHTML('hw-' + s.anim + '-' + lang, (HWANIM[s.anim + lang] ||= hwAnimSqrt())) : ''}</li>`).join('');
   return `<div class="hws" data-hws="${id}"><ol class="hws-l">${items}</ol><div class="row">${k < n ? `<button type="button" class="btn primary" data-hwa="next">${esc(hwt('next'))} (${k + 1}/${n})</button><button type="button" class="btn ghost" data-hwa="all">${esc(hwt('all'))}</button>` : ''}<button type="button" class="btn ghost" data-hwa="hide">${esc(hwt('hide'))}</button><span class="small muted">${esc(hwt('step', { i: k, n }))}</span></div></div>`;
 }
 
@@ -10237,7 +10468,8 @@ function hwCalc() {
       <button type="button" class="btn primary" data-hwa="run">${esc(hwt('run'))}</button></div>
     ${R.err ? `<div class="fb bad">${esc(R.err)}</div>` : `
     <div class="hw-res">${hwPlot(R)}<div class="fb ${R.overflow ? 'bad' : R.okPre ? 'ok' : 'info'}"><span class="lab">${esc(hwt('res'))}</span><span>${R.overflow ? esc(hwt('so', { n: R.calls.length })) : `<span class="mono">${R.result.map(x => String(x)).join(' · ')}</span> · ${R.calls.length} ${esc(hwt('calls'))}${R.okPre ? '' : ' · ' + esc(hwt('noroots'))}`}</span></div></div>
-    ${table}`}`;
+    ${table}
+    ${(() => { const A = R.anim === undefined ? (R.anim = hwAnimCalc(R)) : R.anim; return A ? `<h4 class="hw-ah">${esc(lang === 'de' ? 'Als Animation: das Intervall schrumpft' : 'As an animation: the interval shrinks')}</h4><p class="small muted">${esc(lang === 'de' ? 'Oben das ganze Intervall [l, r] mit dem aktuellen Stück, unten das aktuelle Stück vergrößert. Die gestrichelte Linie ist das Ziel der laufenden Suche.' : 'Top: the whole interval [l, r] with the current piece; bottom: the current piece enlarged. The dashed line is the target of the running search.')}</p>${tpHTML('hw-calc-' + lang, A)}` : ''; })()}`}`;
 }
 
 /* ---------- HA 5: figure 2 and a playable game ---------- */
@@ -10263,7 +10495,7 @@ function hwFig() {
   const el = document.getElementById('hw-fig'); if (!el) return;
   const de = lang === 'de', i = HWF.i, sc = (k, v) => i >= v ? `<span class="tt-sc">${k}</span>` : '';
   const node = (b, who, show, score, cls) => show ? `<div class="tt-n ${cls || ''}">${ttBoard(b)}<span class="tt-who">${who}</span>${score || ''}</div>` : '<div class="tt-n ghost"></div>';
-  el.innerHTML = `<div class="tst-bar"><button type="button" class="btn ghost" data-hwf="first" ${i === 0 ? 'disabled' : ''}>⏮</button><button type="button" class="btn" data-hwf="prev" ${i === 0 ? 'disabled' : ''}>← ${esc(lang === 'de' ? 'Zurück' : 'Back')}</button><button type="button" class="btn primary" data-hwf="next" ${i >= HWF2S.length - 1 ? 'disabled' : ''}>${esc(lang === 'de' ? 'Weiter' : 'Next')} →</button><span class="small muted">${esc(hwt('step', { i: i + 1, n: HWF2S.length }))}</span></div>
+  el.innerHTML = `<div class="tst-bar"><button type="button" class="btn primary" data-hwf="play" aria-pressed="${!!HWFA.timer}">${HWFA.timer ? '⏸ ' + (de ? 'Pause' : 'Pause') : i >= HWF2S.length - 1 ? '↻ ' + (de ? 'Nochmal' : 'Again') : '▶ ' + (de ? 'Abspielen' : 'Play')}</button><button type="button" class="btn ghost" data-hwf="first" ${i === 0 ? 'disabled' : ''}>⏮</button><button type="button" class="btn" data-hwf="prev" ${i === 0 ? 'disabled' : ''}>← ${esc(lang === 'de' ? 'Zurück' : 'Back')}</button><button type="button" class="btn" data-hwf="next" ${i >= HWF2S.length - 1 ? 'disabled' : ''}>${esc(lang === 'de' ? 'Weiter' : 'Next')} →</button><span class="small muted">${esc(hwt('step', { i: i + 1, n: HWF2S.length }))}</span></div>
     <div class="fb info" aria-live="polite">${esc(tx(HWF2S[i]))}</div>
     <div class="tt-tree">
       <div class="tt-lv">${node(HWF2.root, de ? 'Tiefe 0 · Max (O) am Zug' : 'depth 0 · Max (O) to move', true, sc('+1', 5), i === 6 ? 'pick-root' : '')}</div>
@@ -10318,6 +10550,42 @@ function hwPdf() {
 async function hwPdfLoad() { if (HWPDF.loaded) return; HWPDF.loaded = true; const v = await hwDbGet(); if (v && v.blob) hwPdfSet(v.blob, v.name, false); }
 function hwPdfFile(f) { if (!f) return; if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return; hwPdfSet(f, f.name, true); }
 
+
+/* ---------- animations ---------- */
+const HWANIM = {};
+function hwAnimSqrt() {
+  const code = HWCODE.sqrt.map(l => l[0]), F = [], N = TPN, eps = f32(1e-3), x = 4; let uG = 0, oG = 4, d = 0; const st = [];
+  for (;;) {
+    d++; st.push(`sqrt(${hwNum(uG)}, ${hwNum(oG)}, 4)`);
+    const m = f32(f32(uG + oG) / 2), w = f32(oG - uG), mm = f32(m * m);
+    F.push({ l: [0, 2], v: { uG, oG, m }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: N(`Aufruf ${d}: m = (${hwNum(uG)} + ${hwNum(oG)}) / 2 = ${hwNum(m)}.`, `Call ${d}: m = (${hwNum(uG)} + ${hwNum(oG)}) / 2 = ${hwNum(m)}.`) });
+    if (w <= eps) { F.push({ l: 3, v: { uG, oG, m }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: N(`oG − uG = ${hwNum(w)} ≤ 0,001: fertig. Zurück kommt ${hwNum(m)} – nicht genau 2.`, `oG − uG = ${hwNum(w)} ≤ 0.001: done. The result is ${hwNum(m)} – not exactly 2.`) }); break; }
+    const left = mm > x;
+    F.push({ l: left ? 4 : 5, v: { uG, oG, m, 'm·m': mm }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: left ? N(`m·m = ${hwNum(mm)} > 4: links weiter, oG = ${hwNum(m)}.`, `m·m = ${hwNum(mm)} > 4: continue left, oG = ${hwNum(m)}.`) : N(`m·m = ${hwNum(mm)} ist nicht > 4${mm === x ? ' – obwohl m genau die Wurzel ist!' : ''} → rechts weiter, uG = ${hwNum(m)}.`, `m·m = ${hwNum(mm)} is not > 4${mm === x ? ' – although m is exactly the root!' : ''} → continue right, uG = ${hwNum(m)}.`) });
+    if (left) oG = m; else uG = m;
+  }
+  return { code, frames: F };
+}
+function hwAnimCalc(R) {
+  if (!R || R.err || !R.calls.length) return null;
+  const F = [], N = TPN, calls = R.overflow ? R.calls.slice(0, 80) : R.calls;
+  let seg = 0;
+  calls.forEach((c, k) => {
+    if (k === 0 || calls[k - 1].f !== c.f || (c.f.startsWith('findRoot') && calls[k - 1].d && ['small', 'exact', 'stuck'].includes(calls[k - 1].d))) seg++;
+    const endIdx = (() => { for (let j = k; j < calls.length; j++) if (['small', 'exact', 'stuck'].includes(calls[j].d)) return j; return calls.length - 1; })();
+    const tg = calls[endIdx].m;
+    const dec = c.d === 'left' ? N('links weiter', 'go left') : c.d === 'right' ? N('rechts weiter', 'go right') : c.d === 'exact' ? N('genau getroffen: fertig', 'exact hit: done') : c.d === 'stuck' ? N('m == l oder m == r: fertig', 'm == l or m == r: done') : N('Intervall ≤ ε: fertig', 'interval ≤ ε: done');
+    const w = c.o - c.u;
+    F.push({ l: null, v: { [c.f.startsWith('findRoot') ? 'u' : 'l']: c.u, [c.f.startsWith('findRoot') ? 'o' : 'r']: c.o, m: c.m, [c.vl]: c.v }, st: [B_TOP(R), `${c.f}(…)` + ` #${k + 1}`],
+      viz: () => tpLine(R.l, R.r, c.u, c.o, c.m, { target: tg }),
+      n: N(`Aufruf ${k + 1} (${c.f}): Breite ${w.toPrecision(3).replace('.', ',')} → ${dec.de}.`, `Call ${k + 1} (${c.f}): width ${w.toPrecision(3)} → ${dec.en}.`) });
+  });
+  if (R.overflow) F.push({ l: null, v: {}, st: [], n: N(`… und so weiter ohne Ende: Das Intervall bleibt bei ${(calls[calls.length - 1].o - calls[calls.length - 1].u).toPrecision(3)} stehen.`, `… and so on forever: the interval stays at ${(calls[calls.length - 1].o - calls[calls.length - 1].u).toPrecision(3)}.`) });
+  return { code: '', frames: F };
+}
+const B_TOP = R => HWB.mode === 'ext' ? 'findExtremum(l, r)' : (R.c.length === 3 ? 'getRoots(l, r)' : 'PolyFun.getRoots(l, r)');
+const HWFA = { timer: null };
+
 /* ---------- render + events ---------- */
 function renderHW() {
   document.querySelectorAll('[data-hwsol]').forEach(el => { el.innerHTML = hwSol(el.dataset.hwsol); });
@@ -10337,7 +10605,11 @@ function initHW() {
     }
     const p = e.target.closest('[data-hwpre]'); if (p) { const [, cf, l, r] = HWB_PRE[+p.dataset.hwpre]; Object.assign(HWB, { coef: cf, l: String(l), r: String(r), out: null }); if (cf.split(',').length !== 3) HWB.mode = 'roots'; hwCalc(); return; }
     const md = e.target.closest('[data-hwmode]'); if (md) { v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.mode = md.dataset.hwmode; HWB.out = null; hwCalc(); return; }
-    const f = e.target.closest('[data-hwf]'); if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
+    const f = e.target.closest('[data-hwf]'); if (f && f.dataset.hwf === 'play') {
+      if (HWFA.timer) { clearInterval(HWFA.timer); HWFA.timer = null; } else { if (HWF.i >= HWF2S.length - 1) HWF.i = 0; HWFA.timer = setInterval(() => { const el = document.getElementById('hw-fig'); if (!el || !el.offsetParent || HWF.i >= HWF2S.length - 1) { clearInterval(HWFA.timer); HWFA.timer = null; hwFig(); return; } HWF.i++; hwFig(); }, (TP_SPEED[TP_PREF] || 850) * 1.6); }
+      hwFig(); document.querySelector('#hw-fig [data-hwf="play"]')?.focus({ preventScroll: true }); return; }
+    if (f) { if (HWFA.timer) { clearInterval(HWFA.timer); HWFA.timer = null; } }
+    if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
     const tt = e.target.closest('[data-tt]'); if (tt) { const c = HWG.b.split(''); c[+tt.dataset.tt] = 'O'; HWG.b = c.join(''); HWG.turn = 'x'; hwGame(); setTimeout(() => { if (ttWin(HWG.b) === ' ' && HWG.b.includes(' ')) ttCpu(); else HWG.turn = 'o'; hwGame(); document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); }, 350); return; }
     const og = e.target.closest('[data-hwpage]'); if (og) { const box = document.getElementById('hw-pdf-box'); if (HWPDF.url) { HWPDF.page = +og.dataset.hwpage; hwPdf(); } box?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); if (!HWPDF.url) box?.querySelector('[data-hwfile]')?.focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-hwpdfrm]')) { hwPdfSet(null, '', true); return; }
@@ -10472,7 +10744,7 @@ System.out.println(y.f(y));
 System.out.println(y.f(x));`, answer: ['B/A', 'B/B', 'B/A'],
         expl: { de: 'Welche Signatur aufgerufen wird, entscheidet der Compiler anhand der statischen Typen. x hat den Typ A, und A kennt nur f(A): Gewählt wird f(A), zur Laufzeit läuft die überschreibende Version in B: B/A. y hat den Typ B, das Argument y ebenfalls: f(B) passt am genauesten: B/B. Im dritten Aufruf hat das Argument x den statischen Typ A: f(A), ausgeführt in B: B/A.',
                 en: 'Which signature is called is decided by the compiler from the static types. x has type A, and A only knows f(A): f(A) is chosen, and at run time the overriding version in B runs: B/A. y has type B and so does the argument y: f(B) is the most specific match: B/B. In the third call the argument x has static type A: f(A), executed in B: B/A.' } },
-      { id: 'j5', type: 'nums', title: { de: 'Rekursion nachrechnen', en: 'Tracing recursion' },
+      { id: 'j5', anim: () => tpFib(5), type: 'nums', title: { de: 'Rekursion nachrechnen', en: 'Tracing recursion' },
         q: { de: 'Gegeben ist die folgende Methode.', en: 'Consider the following method.' },
         code: `static int f(int n) {
     if (n <= 1) return n;
@@ -10480,7 +10752,7 @@ System.out.println(y.f(x));`, answer: ['B/A', 'B/B', 'B/A'],
 }`, fields: [{ label: { de: 'Wert von f(7)', en: 'value of f(7)' }, a: 13 }, { label: { de: 'Anzahl aller Aufrufe von f bei der Auswertung von f(5), einschließlich des ersten', en: 'number of calls of f when evaluating f(5), including the first' }, a: 15 }],
         expl: { de: 'f ist die Fibonacci-Folge: 0, 1, 1, 2, 3, 5, 8, 13. Für die Anzahl der Aufrufe A(n) gilt A(0) = A(1) = 1 und A(n) = 1 + A(n − 1) + A(n − 2). Also A(2) = 3, A(3) = 5, A(4) = 9, A(5) = 15.',
                 en: 'f is the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13. For the number of calls A(n): A(0) = A(1) = 1 and A(n) = 1 + A(n − 1) + A(n − 2). So A(2) = 3, A(3) = 5, A(4) = 9, A(5) = 15.' } },
-      { id: 'j6', type: 'nums', title: { de: 'Rekursive Datenstruktur', en: 'Recursive data structure' },
+      { id: 'j6', anim: () => tpListRec(), type: 'nums', title: { de: 'Rekursive Datenstruktur', en: 'Recursive data structure' },
         q: { de: 'Was gibt das Programm aus?', en: 'What does the program print?' },
         code: `class Element {
     int wert; Element next;
@@ -10513,7 +10785,7 @@ class Kreis extends Form implements Zeichenbar {
         options: ['Zeichenbar z = new Kreis();', 'Form g = new Form();', 'Kreis k = (Kreis) f;', 'double d = f.flaeche();'], ok: 1,
         expl: { de: 'Von einer abstrakten Klasse kann man keine Objekte erzeugen. Variablen vom Typ Form oder Zeichenbar dürfen auf ein Kreis-Objekt zeigen, der Cast ist erlaubt, weil Kreis eine Unterklasse von Form ist, und flaeche() ist in Form deklariert.',
                 en: 'You cannot create objects of an abstract class. Variables of type Form or Zeichenbar may point to a Kreis object, the cast is allowed because Kreis is a subclass of Form, and flaeche() is declared in Form.' } },
-      { id: 'j8', type: 'self', title: { de: 'Programmieren: Palindrom', en: 'Programming: palindrome' },
+      { id: 'j8', anim: () => tpPal(), type: 'self', title: { de: 'Programmieren: Palindrom', en: 'Programming: palindrome' },
         q: { de: 'Schreiben Sie eine Methode static boolean istPalindrom(int[] a), die genau dann true liefert, wenn a von vorne und von hinten gelesen gleich ist. Verwenden Sie kein Hilfsarray.', en: 'Write a method static boolean istPalindrom(int[] a) that returns true exactly when a reads the same forwards and backwards. Do not use a helper array.' },
         model: `static boolean istPalindrom(int[] a) {
     for (int i = 0; i < a.length / 2; i++) {
@@ -10733,6 +11005,7 @@ function taskHTML(l, t, idx) {
   }
   let sol = '';
   if (showSol && t.expl) sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
+  if (showSol && t.anim) sol += tpHTML('lx-' + t.id + '-' + lang, t._anim && t._anim.lang === lang ? t._anim.spec : (t._anim = { lang, spec: t.anim() }).spec);
   if (showSol && t.type === 'pprog') sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}</div>`;
   if (showSol && t.type === 'lines') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><pre class="code">${esc(t.answer.join('\n'))}</pre><span>${esc(L(t.expl))}</span></div>`;
   const VZ = { p2: ['#prolog-tree', 'viz_sld'], p3: ['#prolog-tree', 'viz_sld'], h4: ['#haskell-steps', 'viz_hs'], h3: ['#haskell-steps', 'viz_hs'] }[t.id];

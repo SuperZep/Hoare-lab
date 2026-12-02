@@ -115,7 +115,7 @@ System.out.println(y.f(y));
 System.out.println(y.f(x));`, answer: ['B/A', 'B/B', 'B/A'],
         expl: { de: 'Welche Signatur aufgerufen wird, entscheidet der Compiler anhand der statischen Typen. x hat den Typ A, und A kennt nur f(A): Gewählt wird f(A), zur Laufzeit läuft die überschreibende Version in B: B/A. y hat den Typ B, das Argument y ebenfalls: f(B) passt am genauesten: B/B. Im dritten Aufruf hat das Argument x den statischen Typ A: f(A), ausgeführt in B: B/A.',
                 en: 'Which signature is called is decided by the compiler from the static types. x has type A, and A only knows f(A): f(A) is chosen, and at run time the overriding version in B runs: B/A. y has type B and so does the argument y: f(B) is the most specific match: B/B. In the third call the argument x has static type A: f(A), executed in B: B/A.' } },
-      { id: 'j5', type: 'nums', title: { de: 'Rekursion nachrechnen', en: 'Tracing recursion' },
+      { id: 'j5', anim: () => tpFib(5), type: 'nums', title: { de: 'Rekursion nachrechnen', en: 'Tracing recursion' },
         q: { de: 'Gegeben ist die folgende Methode.', en: 'Consider the following method.' },
         code: `static int f(int n) {
     if (n <= 1) return n;
@@ -123,7 +123,7 @@ System.out.println(y.f(x));`, answer: ['B/A', 'B/B', 'B/A'],
 }`, fields: [{ label: { de: 'Wert von f(7)', en: 'value of f(7)' }, a: 13 }, { label: { de: 'Anzahl aller Aufrufe von f bei der Auswertung von f(5), einschließlich des ersten', en: 'number of calls of f when evaluating f(5), including the first' }, a: 15 }],
         expl: { de: 'f ist die Fibonacci-Folge: 0, 1, 1, 2, 3, 5, 8, 13. Für die Anzahl der Aufrufe A(n) gilt A(0) = A(1) = 1 und A(n) = 1 + A(n − 1) + A(n − 2). Also A(2) = 3, A(3) = 5, A(4) = 9, A(5) = 15.',
                 en: 'f is the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13. For the number of calls A(n): A(0) = A(1) = 1 and A(n) = 1 + A(n − 1) + A(n − 2). So A(2) = 3, A(3) = 5, A(4) = 9, A(5) = 15.' } },
-      { id: 'j6', type: 'nums', title: { de: 'Rekursive Datenstruktur', en: 'Recursive data structure' },
+      { id: 'j6', anim: () => tpListRec(), type: 'nums', title: { de: 'Rekursive Datenstruktur', en: 'Recursive data structure' },
         q: { de: 'Was gibt das Programm aus?', en: 'What does the program print?' },
         code: `class Element {
     int wert; Element next;
@@ -156,7 +156,7 @@ class Kreis extends Form implements Zeichenbar {
         options: ['Zeichenbar z = new Kreis();', 'Form g = new Form();', 'Kreis k = (Kreis) f;', 'double d = f.flaeche();'], ok: 1,
         expl: { de: 'Von einer abstrakten Klasse kann man keine Objekte erzeugen. Variablen vom Typ Form oder Zeichenbar dürfen auf ein Kreis-Objekt zeigen, der Cast ist erlaubt, weil Kreis eine Unterklasse von Form ist, und flaeche() ist in Form deklariert.',
                 en: 'You cannot create objects of an abstract class. Variables of type Form or Zeichenbar may point to a Kreis object, the cast is allowed because Kreis is a subclass of Form, and flaeche() is declared in Form.' } },
-      { id: 'j8', type: 'self', title: { de: 'Programmieren: Palindrom', en: 'Programming: palindrome' },
+      { id: 'j8', anim: () => tpPal(), type: 'self', title: { de: 'Programmieren: Palindrom', en: 'Programming: palindrome' },
         q: { de: 'Schreiben Sie eine Methode static boolean istPalindrom(int[] a), die genau dann true liefert, wenn a von vorne und von hinten gelesen gleich ist. Verwenden Sie kein Hilfsarray.', en: 'Write a method static boolean istPalindrom(int[] a) that returns true exactly when a reads the same forwards and backwards. Do not use a helper array.' },
         model: `static boolean istPalindrom(int[] a) {
     for (int i = 0; i < a.length / 2; i++) {
@@ -376,6 +376,7 @@ function taskHTML(l, t, idx) {
   }
   let sol = '';
   if (showSol && t.expl) sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
+  if (showSol && t.anim) sol += tpHTML('lx-' + t.id + '-' + lang, t._anim && t._anim.lang === lang ? t._anim.spec : (t._anim = { lang, spec: t.anim() }).spec);
   if (showSol && t.type === 'pprog') sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}</div>`;
   if (showSol && t.type === 'lines') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><pre class="code">${esc(t.answer.join('\n'))}</pre><span>${esc(L(t.expl))}</span></div>`;
   const VZ = { p2: ['#prolog-tree', 'viz_sld'], p3: ['#prolog-tree', 'viz_sld'], h4: ['#haskell-steps', 'viz_hs'], h3: ['#haskell-steps', 'viz_hs'] }[t.id];

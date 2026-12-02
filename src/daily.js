@@ -185,16 +185,24 @@ const pickNames = (s, ns) => { const o = {}; ns.forEach(n => { if (s && n in s) 
 const jdiv = (a, b) => Math.trunc(a / b), jmod = (a, b) => a - b * Math.trunc(a / b);
 function genJava(seed) {
   const r = dRng(seed), kind = dInt(r, 0, 6);
-  let code, v, ans, ex, alts = [];
+  let code, v, ans, ex, alts = [], anim = null;
   if (kind === 0) {
     const a = dInt(r, 0, 2), b = dInt(r, 4, 7), k = dInt(r, 2, 3); let s = 0; const ts = []; for (let i = a; i < b; i++) { s += k * i; ts.push(s); }
     code = `int s = 0;\nfor (int i = ${a}; i < ${b}; i++) {\n    s = s + ${k} * i;\n}`; v = 's'; ans = s;
     alts = [[s + k * b, 'j_incl', { b, b1: b - 1 }], [s - k * a, 'j_from', { a }]];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let S = 0; F.push({ l: 0, v: { s: 0 }, n: N('s beginnt bei 0.', 's starts at 0.') });
+      let i = a; F.push({ l: 1, v: { s: S, i }, n: N(`Start der Schleife: i = ${a}. Prüfen: ${i} < ${b} ist ${i < b}.`, `Loop start: i = ${a}. Check: ${i} < ${b} is ${i < b}.`) });
+      while (i < b) { const o = S; S += k * i; F.push({ l: 2, v: { s: S, i }, n: N(`s = ${o} + ${k} · ${i} = ${S}`, `s = ${o} + ${k} · ${i} = ${S}`) }); i++; F.push({ l: 1, v: { s: S, i }, n: N(`i++ → i = ${i}. Prüfen: ${i} < ${b} ist ${i < b}.`, `i++ → i = ${i}. Check: ${i} < ${b} is ${i < b}.`) }); }
+      F.push({ l: 3, v: { s: S }, n: N(`Die Bedingung ist falsch, die Schleife endet. s = ${S}.`, `The condition is false, the loop ends. s = ${S}.`) }); return F; })() };
     ex = { de: `i läuft von ${a} bis ${b - 1} (nicht bis ${b}). Zwischenwerte von s: ${ts.join(', ')}.`, en: `i runs from ${a} to ${b - 1} (not to ${b}). Intermediate values of s: ${ts.join(', ')}.` };
   } else if (kind === 1) {
     const X = dInt(r, 7, 16), c = dInt(r, 2, 4); let x = X, y = 0; const xs = [x]; while (x > 0) { x -= c; y++; xs.push(x); }
     code = `int x = ${X};\nint y = 0;\nwhile (x > 0) {\n    x = x - ${c};\n    y = y + 1;\n}`; v = 'y'; ans = y;
     alts = [[Math.floor(X / c), 'j_floor'], [y - 1, 'j_off'], [y + 1, 'j_off']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let x = X, y = 0; F.push({ l: 0, v: { x }, n: N(`x = ${X}`, `x = ${X}`) }); F.push({ l: 1, v: { x, y }, n: N('y = 0', 'y = 0') });
+      for (;;) { F.push({ l: 2, v: { x, y }, n: N(`Prüfen: ${x} > 0 ist ${x > 0}${x > 0 ? ', also noch einmal' : ', die Schleife endet'}.`, `Check: ${x} > 0 is ${x > 0}${x > 0 ? ', so once more' : ', the loop ends'}.`) }); if (!(x > 0)) break;
+        const ox = x; x -= c; F.push({ l: 3, v: { x, y }, n: N(`x = ${ox} − ${c} = ${x}`, `x = ${ox} − ${c} = ${x}`) }); y++; F.push({ l: 4, v: { x, y }, n: N(`y = ${y - 1} + 1 = ${y}: die Schleife ist ${y}-mal gelaufen.`, `y = ${y - 1} + 1 = ${y}: the loop has run ${y} time${y > 1 ? 's' : ''}.`) }); }
+      F.push({ l: 5, v: { x, y }, n: N(`Fertig: y = ${y}.`, `Done: y = ${y}.`) }); return F; })() };
     ex = { de: `x nimmt die Werte ${xs.join(', ')} an. Die Schleife läuft ${y}-mal; danach ist x ≤ 0.`, en: `x takes the values ${xs.join(', ')}. The loop runs ${y} times; afterwards x ≤ 0.` };
   } else if (kind === 2) {
     const p = (r() < 0.6 ? -1 : 1) * dInt(r, 7, 19), q = dInt(r, 2, 5), d = jdiv(p, q), m = jmod(p, q);
@@ -210,23 +218,38 @@ function genJava(seed) {
     const arr = [...Array(dInt(r, 5, 6))].map(() => dInt(r, -3, 9)); let s = 0; const used = []; for (let i = 0; i < arr.length; i += 2) { s += arr[i]; used.push(arr[i]); }
     code = `int[] a = {${arr.join(', ')}};\nint s = 0;\nfor (int i = 0; i < a.length; i += 2) {\n    s += a[i];\n}`; v = 's'; ans = s;
     alts = [[arr.filter(x => x % 2 === 0).reduce((p, x) => p + x, 0), 'j_values'], [arr.reduce((p, x) => p + x, 0), 'j_all'], [arr.filter((_, i) => i % 2 === 1).reduce((p, x) => p + x, 0), 'j_odd']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }), used = []; let S = 0; F.push({ l: 0, v: { a: arr }, viz: tpArr(arr), n: N(`Ein Array mit ${arr.length} Elementen, Indizes 0 bis ${arr.length - 1}.`, `An array with ${arr.length} elements, indices 0 to ${arr.length - 1}.`) }); F.push({ l: 1, v: { s: 0 }, viz: tpArr(arr), n: N('s = 0', 's = 0') });
+      for (let i = 0; ; i += 2) { const hl = Object.fromEntries(used.map(k => [k, 'vis'])); if (i < arr.length) hl[i] = 'cur';
+        F.push({ l: 2, v: { s: S, i }, viz: tpArr(arr, hl, i < arr.length ? { [i]: 'i' } : {}), n: N(`i = ${i}: ${i} < ${arr.length} ist ${i < arr.length}.`, `i = ${i}: ${i} < ${arr.length} is ${i < arr.length}.`) }); if (i >= arr.length) break;
+        const o = S; S += arr[i]; used.push(i); F.push({ l: 3, v: { s: S, i }, viz: tpArr(arr, Object.assign(Object.fromEntries(used.map(k => [k, 'vis'])), { [i]: 'cur' }), { [i]: 'i' }), n: N(`s += a[${i}] → s = ${o} + ${arr[i] < 0 ? '(' + arr[i] + ')' : arr[i]} = ${S}. Danach i += 2: Index ${i + 1} wird übersprungen.`, `s += a[${i}] → s = ${o} + ${arr[i] < 0 ? '(' + arr[i] + ')' : arr[i]} = ${S}. Then i += 2: index ${i + 1} is skipped.`) }); }
+      F.push({ l: 4, v: { s: S }, viz: tpArr(arr, Object.fromEntries(used.map(k => [k, 'ok']))), n: N(`Fertig: s = ${S} (Indizes ${used.join(', ')}).`, `Done: s = ${S} (indices ${used.join(', ')}).`) }); return F; })() };
     ex = { de: `Summiert werden die Elemente an den Indizes 0, 2, 4, …, nicht die geraden Werte: ${used.join(' + ')} = ${s}.`, en: `The loop adds the elements at indices 0, 2, 4, …, not the even values: ${used.join(' + ')} = ${s}.` };
   } else if (kind === 5) {
     const n = dInt(r, 4, 8); let f = 1; const fs = []; for (let k = n; k > 1; k -= 2) { f *= k; fs.push(k); }
     code = `static int f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 2);\n}\n\nint v = f(${n});`; v = 'v'; ans = f;
     { let fa = 1; for (let k = 2; k <= n; k++) fa *= k; alts = [[fa, 'j_fact'], [0, 'j_base']]; }
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }), st = ['main'], chain = []; for (let k = n; ; k -= 2) { chain.push(k); if (k <= 1) break; }
+      F.push({ l: 5, v: {}, st: ['main'], n: N(`main ruft f(${n}) auf.`, `main calls f(${n}).`) });
+      chain.forEach((k, d) => { st.push(`f(${k})`); F.push({ l: 1, v: { n: k }, st: st.slice(), n: k <= 1 ? N(`f(${k}): ${k} <= 1 ist true → Basisfall, Ergebnis 1.`, `f(${k}): ${k} <= 1 is true → base case, result 1.`) : N(`f(${k}): ${k} <= 1 ist false.`, `f(${k}): ${k} <= 1 is false.`) });
+        if (k > 1) F.push({ l: 2, v: { n: k }, st: st.slice(), n: N(`f(${k}) muss f(${k - 2}) abwarten: ${k} · f(${k - 2}). Ein neuer Aufruf kommt oben auf den Stapel.`, `f(${k}) has to wait for f(${k - 2}): ${k} · f(${k - 2}). A new call goes on top of the stack.`) }); });
+      let val = 1; for (let d = chain.length - 2; d >= 0; d--) { const k = chain[d], o = val; val = k * o; st.pop(); st[st.length - 1] = `f(${k})`; F.push({ l: 2, v: { n: k }, st: st.slice(), n: N(`f(${chain[d + 1]}) hat ${o} geliefert und ist vom Stapel. Jetzt rechnet f(${k}) weiter: ${k} · ${o} = ${val}.`, `f(${chain[d + 1]}) returned ${o} and left the stack. Now f(${k}) continues: ${k} · ${o} = ${val}.`) }); }
+      st.pop(); F.push({ l: 5, v: { v: val }, st: st.slice(), n: N(`Alle Aufrufe sind fertig: v = ${val}.`, `All calls are done: v = ${val}.`) }); return F; })() };
     ex = { de: `f(${n}) = ${fs.join(' · ')} · f(${n % 2 ? 1 : 0}) = ${fs.join(' · ')} · 1 = ${f}.`, en: `f(${n}) = ${fs.join(' · ')} · f(${n % 2 ? 1 : 0}) = ${fs.join(' · ')} · 1 = ${f}.` };
   } else {
     const n = dInt(r, 3, 6); let c = 0; for (let i = 0; i < n; i++) for (let j = i; j < n; j++) c++;
     code = `int c = 0;\nfor (int i = 0; i < ${n}; i++) {\n    for (int j = i; j < ${n}; j++) {\n        c++;\n    }\n}`; v = 'c'; ans = c;
     alts = [[n * n, 'j_square'], [n * (n - 1) / 2, 'j_strict']];
+    anim = { code, frames: (() => { const F = [], N = (de, en) => ({ de, en }); let C = 0; F.push({ l: 0, v: { c: 0 }, n: N('c = 0', 'c = 0') });
+      for (let i = 0; i < n; i++) { F.push({ l: 1, v: { c: C, i }, n: N(`Äußere Schleife: i = ${i}. Die innere Schleife läuft jetzt von j = ${i} bis ${n - 1}, also ${n - i}-mal.`, `Outer loop: i = ${i}. The inner loop now runs from j = ${i} to ${n - 1}, i.e. ${n - i} time${n - i > 1 ? 's' : ''}.`) });
+        for (let j = i; j < n; j++) { C++; F.push({ l: [2, 3], v: { c: C, i, j }, n: N(`j = ${j}: c++ → c = ${C}`, `j = ${j}: c++ → c = ${C}`) }); } }
+      F.push({ l: 5, v: { c: C }, n: N(`Fertig: c = ${C} = ${[...Array(n)].map((_, k) => n - k).join(' + ')}.`, `Done: c = ${C} = ${[...Array(n)].map((_, k) => n - k).join(' + ')}.`) }); return F; })() };
     ex = { de: `Für i = 0 läuft die innere Schleife ${n}-mal, für i = 1 ${n - 1}-mal, … für i = ${n - 1} einmal: ${[...Array(n)].map((_, k) => n - k).join(' + ')} = ${c}.`, en: `For i = 0 the inner loop runs ${n} times, for i = 1 ${n - 1} times, … for i = ${n - 1} once: ${[...Array(n)].map((_, k) => n - k).join(' + ')} = ${c}.` };
   }
   return {
     topic: 'java', link: '#java', kind: 'num', answer: ans, alts,
     body() { return `<p>${esc(dt('java_q', { v }))}</p><pre class="code">${esc(code)}</pre>`; },
     check(vv) { const g = (vv.a || '').trim().replace(/[−–]/g, '-'); if (!/^-?\d+$/.test(g)) return { err: '' }; if (+g === ans) return { ok: true }; const al = alts.find(x => x[0] === +g && x[0] !== ans); return { ok: false, tip: al ? { k: al[1], rep: al[2] } : null }; },
-    solution() { return `<p><b class="mono">${esc(v)} = ${ans}</b>. ${esc(dL(ex))}</p>`; }
+    solution() { return `<p><b class="mono">${esc(v)} = ${ans}</b>. ${esc(dL(ex))}</p>${anim ? tpHTML('dj-' + seed, anim) : ''}`; }
   };
 }
 

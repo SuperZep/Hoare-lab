@@ -186,7 +186,7 @@ const HWSTEPS = {
   a: [
     { t: M('Den ersten Aufruf rechnen', 'Compute the first call'), p: M('sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. Das Intervall ist 4 breit, also nicht fertig. m·m = 4 ist nicht größer als x = 4, also geht es mit sqrt(m, oG, x) = sqrt(2, 4, 4) rechts weiter.', 'sqrt(0, 4, 4): m = (0 + 4) / 2 = 2. The interval is 4 wide, so not done. m·m = 4 is not larger than x = 4, so it continues on the right with sqrt(m, oG, x) = sqrt(2, 4, 4).') },
     { t: M('Die nächsten drei Aufrufe', 'The next three calls'), p: M('sqrt(2, 4, 4): m = 3, 9 > 4 → links: sqrt(2, 3, 4). Dann m = 2,5, 6,25 > 4 → sqrt(2, 2.5, 4). Dann m = 2,25. Die Tabelle: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2,5; 2; 3), (2,25; 2; 2,5).', 'sqrt(2, 4, 4): m = 3, 9 > 4 → left: sqrt(2, 3, 4). Then m = 2.5, 6.25 > 4 → sqrt(2, 2.5, 4). Then m = 2.25. The table: (m, uG, oG) = (2, 0, 4), (3, 2, 4), (2.5, 2, 3), (2.25, 2, 2.5).'), table: 1 },
-    { t: M('Was passiert hier?', 'What is happening here?'), p: M('Schon im ersten Aufruf ist m = 2 die exakte Wurzel. Die Methode bemerkt das aber nicht: Sie prüft nur m·m > x, und bei Gleichheit geht sie nach rechts. Danach ist uG immer 2, und das Intervall nähert sich der 2 nur noch von rechts. Erst nach 13 Aufrufen ist es höchstens 1e-3 breit; zurück kommt 2,0004883 statt 2.', 'Already in the first call, m = 2 is the exact root. But the method does not notice: it only checks m·m > x, and on equality it goes right. After that uG is always 2 and the interval only approaches 2 from the right. Only after 13 calls is it at most 1e-3 wide; the result is 2.0004883 instead of 2.') },
+    { t: M('Was passiert hier?', 'What is happening here?'), anim: 'sqrt', p: M('Schon im ersten Aufruf ist m = 2 die exakte Wurzel. Die Methode bemerkt das aber nicht: Sie prüft nur m·m > x, und bei Gleichheit geht sie nach rechts. Danach ist uG immer 2, und das Intervall nähert sich der 2 nur noch von rechts. Erst nach 13 Aufrufen ist es höchstens 1e-3 breit; zurück kommt 2,0004883 statt 2.', 'Already in the first call, m = 2 is the exact root. But the method does not notice: it only checks m·m > x, and on equality it goes right. After that uG is always 2 and the interval only approaches 2 from the right. Only after 13 calls is it at most 1e-3 wide; the result is 2.0004883 instead of 2.') },
     { t: M('Das Problem beheben', 'Fixing the problem'), p: M('Eine kleine Änderung genügt: Bei einem Treffer sofort aufhören. Dann liefert sqrt(0, 4, 4) nach einem Aufruf genau 2. Mit float ist == hier unproblematisch, weil 2 · 2 = 4 exakt darstellbar ist. Allgemein trifft man den Wert selten genau; dann bleibt es bei der Näherung auf ε.', 'A small change is enough: stop at once on a hit. Then sqrt(0, 4, 4) returns exactly 2 after one call. With float, == is fine here because 2 · 2 = 4 is exactly representable. In general you rarely hit the value exactly; then the approximation to ε remains.'), code: 'sqrtFix' }
   ],
   b: [
@@ -233,7 +233,7 @@ const HWS = {};
 function hwSol(id) {
   const steps = HWSTEPS[id], k = HWS[id] || 0, n = steps.length;
   if (!k) return `<div class="hws" data-hws="${id}"><button type="button" class="btn" data-hwa="next">${esc(hwt('show'))}</button></div>`;
-  const items = steps.slice(0, k).map((s, i) => `<li class="hws-i"><b>${esc(tx(s.t))}</b><p>${esc(tx(s.p))}</p>${s.table ? hwTableSol() : ''}${s.code ? hcode(id + '-' + i, s.code) : ''}</li>`).join('');
+  const items = steps.slice(0, k).map((s, i) => `<li class="hws-i"><b>${esc(tx(s.t))}</b><p>${esc(tx(s.p))}</p>${s.table ? hwTableSol() : ''}${s.code ? hcode(id + '-' + i, s.code) : ''}${s.anim ? tpHTML('hw-' + s.anim + '-' + lang, (HWANIM[s.anim + lang] ||= hwAnimSqrt())) : ''}</li>`).join('');
   return `<div class="hws" data-hws="${id}"><ol class="hws-l">${items}</ol><div class="row">${k < n ? `<button type="button" class="btn primary" data-hwa="next">${esc(hwt('next'))} (${k + 1}/${n})</button><button type="button" class="btn ghost" data-hwa="all">${esc(hwt('all'))}</button>` : ''}<button type="button" class="btn ghost" data-hwa="hide">${esc(hwt('hide'))}</button><span class="small muted">${esc(hwt('step', { i: k, n }))}</span></div></div>`;
 }
 
@@ -336,7 +336,8 @@ function hwCalc() {
       <button type="button" class="btn primary" data-hwa="run">${esc(hwt('run'))}</button></div>
     ${R.err ? `<div class="fb bad">${esc(R.err)}</div>` : `
     <div class="hw-res">${hwPlot(R)}<div class="fb ${R.overflow ? 'bad' : R.okPre ? 'ok' : 'info'}"><span class="lab">${esc(hwt('res'))}</span><span>${R.overflow ? esc(hwt('so', { n: R.calls.length })) : `<span class="mono">${R.result.map(x => String(x)).join(' · ')}</span> · ${R.calls.length} ${esc(hwt('calls'))}${R.okPre ? '' : ' · ' + esc(hwt('noroots'))}`}</span></div></div>
-    ${table}`}`;
+    ${table}
+    ${(() => { const A = R.anim === undefined ? (R.anim = hwAnimCalc(R)) : R.anim; return A ? `<h4 class="hw-ah">${esc(lang === 'de' ? 'Als Animation: das Intervall schrumpft' : 'As an animation: the interval shrinks')}</h4><p class="small muted">${esc(lang === 'de' ? 'Oben das ganze Intervall [l, r] mit dem aktuellen Stück, unten das aktuelle Stück vergrößert. Die gestrichelte Linie ist das Ziel der laufenden Suche.' : 'Top: the whole interval [l, r] with the current piece; bottom: the current piece enlarged. The dashed line is the target of the running search.')}</p>${tpHTML('hw-calc-' + lang, A)}` : ''; })()}`}`;
 }
 
 /* ---------- HA 5: figure 2 and a playable game ---------- */
@@ -362,7 +363,7 @@ function hwFig() {
   const el = document.getElementById('hw-fig'); if (!el) return;
   const de = lang === 'de', i = HWF.i, sc = (k, v) => i >= v ? `<span class="tt-sc">${k}</span>` : '';
   const node = (b, who, show, score, cls) => show ? `<div class="tt-n ${cls || ''}">${ttBoard(b)}<span class="tt-who">${who}</span>${score || ''}</div>` : '<div class="tt-n ghost"></div>';
-  el.innerHTML = `<div class="tst-bar"><button type="button" class="btn ghost" data-hwf="first" ${i === 0 ? 'disabled' : ''}>⏮</button><button type="button" class="btn" data-hwf="prev" ${i === 0 ? 'disabled' : ''}>← ${esc(lang === 'de' ? 'Zurück' : 'Back')}</button><button type="button" class="btn primary" data-hwf="next" ${i >= HWF2S.length - 1 ? 'disabled' : ''}>${esc(lang === 'de' ? 'Weiter' : 'Next')} →</button><span class="small muted">${esc(hwt('step', { i: i + 1, n: HWF2S.length }))}</span></div>
+  el.innerHTML = `<div class="tst-bar"><button type="button" class="btn primary" data-hwf="play" aria-pressed="${!!HWFA.timer}">${HWFA.timer ? '⏸ ' + (de ? 'Pause' : 'Pause') : i >= HWF2S.length - 1 ? '↻ ' + (de ? 'Nochmal' : 'Again') : '▶ ' + (de ? 'Abspielen' : 'Play')}</button><button type="button" class="btn ghost" data-hwf="first" ${i === 0 ? 'disabled' : ''}>⏮</button><button type="button" class="btn" data-hwf="prev" ${i === 0 ? 'disabled' : ''}>← ${esc(lang === 'de' ? 'Zurück' : 'Back')}</button><button type="button" class="btn" data-hwf="next" ${i >= HWF2S.length - 1 ? 'disabled' : ''}>${esc(lang === 'de' ? 'Weiter' : 'Next')} →</button><span class="small muted">${esc(hwt('step', { i: i + 1, n: HWF2S.length }))}</span></div>
     <div class="fb info" aria-live="polite">${esc(tx(HWF2S[i]))}</div>
     <div class="tt-tree">
       <div class="tt-lv">${node(HWF2.root, de ? 'Tiefe 0 · Max (O) am Zug' : 'depth 0 · Max (O) to move', true, sc('+1', 5), i === 6 ? 'pick-root' : '')}</div>
@@ -417,6 +418,42 @@ function hwPdf() {
 async function hwPdfLoad() { if (HWPDF.loaded) return; HWPDF.loaded = true; const v = await hwDbGet(); if (v && v.blob) hwPdfSet(v.blob, v.name, false); }
 function hwPdfFile(f) { if (!f) return; if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return; hwPdfSet(f, f.name, true); }
 
+
+/* ---------- animations ---------- */
+const HWANIM = {};
+function hwAnimSqrt() {
+  const code = HWCODE.sqrt.map(l => l[0]), F = [], N = TPN, eps = f32(1e-3), x = 4; let uG = 0, oG = 4, d = 0; const st = [];
+  for (;;) {
+    d++; st.push(`sqrt(${hwNum(uG)}, ${hwNum(oG)}, 4)`);
+    const m = f32(f32(uG + oG) / 2), w = f32(oG - uG), mm = f32(m * m);
+    F.push({ l: [0, 2], v: { uG, oG, m }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: N(`Aufruf ${d}: m = (${hwNum(uG)} + ${hwNum(oG)}) / 2 = ${hwNum(m)}.`, `Call ${d}: m = (${hwNum(uG)} + ${hwNum(oG)}) / 2 = ${hwNum(m)}.`) });
+    if (w <= eps) { F.push({ l: 3, v: { uG, oG, m }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: N(`oG − uG = ${hwNum(w)} ≤ 0,001: fertig. Zurück kommt ${hwNum(m)} – nicht genau 2.`, `oG − uG = ${hwNum(w)} ≤ 0.001: done. The result is ${hwNum(m)} – not exactly 2.`) }); break; }
+    const left = mm > x;
+    F.push({ l: left ? 4 : 5, v: { uG, oG, m, 'm·m': mm }, st: st.slice(), viz: tpLine(0, 4, uG, oG, m, { target: 2 }), n: left ? N(`m·m = ${hwNum(mm)} > 4: links weiter, oG = ${hwNum(m)}.`, `m·m = ${hwNum(mm)} > 4: continue left, oG = ${hwNum(m)}.`) : N(`m·m = ${hwNum(mm)} ist nicht > 4${mm === x ? ' – obwohl m genau die Wurzel ist!' : ''} → rechts weiter, uG = ${hwNum(m)}.`, `m·m = ${hwNum(mm)} is not > 4${mm === x ? ' – although m is exactly the root!' : ''} → continue right, uG = ${hwNum(m)}.`) });
+    if (left) oG = m; else uG = m;
+  }
+  return { code, frames: F };
+}
+function hwAnimCalc(R) {
+  if (!R || R.err || !R.calls.length) return null;
+  const F = [], N = TPN, calls = R.overflow ? R.calls.slice(0, 80) : R.calls;
+  let seg = 0;
+  calls.forEach((c, k) => {
+    if (k === 0 || calls[k - 1].f !== c.f || (c.f.startsWith('findRoot') && calls[k - 1].d && ['small', 'exact', 'stuck'].includes(calls[k - 1].d))) seg++;
+    const endIdx = (() => { for (let j = k; j < calls.length; j++) if (['small', 'exact', 'stuck'].includes(calls[j].d)) return j; return calls.length - 1; })();
+    const tg = calls[endIdx].m;
+    const dec = c.d === 'left' ? N('links weiter', 'go left') : c.d === 'right' ? N('rechts weiter', 'go right') : c.d === 'exact' ? N('genau getroffen: fertig', 'exact hit: done') : c.d === 'stuck' ? N('m == l oder m == r: fertig', 'm == l or m == r: done') : N('Intervall ≤ ε: fertig', 'interval ≤ ε: done');
+    const w = c.o - c.u;
+    F.push({ l: null, v: { [c.f.startsWith('findRoot') ? 'u' : 'l']: c.u, [c.f.startsWith('findRoot') ? 'o' : 'r']: c.o, m: c.m, [c.vl]: c.v }, st: [B_TOP(R), `${c.f}(…)` + ` #${k + 1}`],
+      viz: () => tpLine(R.l, R.r, c.u, c.o, c.m, { target: tg }),
+      n: N(`Aufruf ${k + 1} (${c.f}): Breite ${w.toPrecision(3).replace('.', ',')} → ${dec.de}.`, `Call ${k + 1} (${c.f}): width ${w.toPrecision(3)} → ${dec.en}.`) });
+  });
+  if (R.overflow) F.push({ l: null, v: {}, st: [], n: N(`… und so weiter ohne Ende: Das Intervall bleibt bei ${(calls[calls.length - 1].o - calls[calls.length - 1].u).toPrecision(3)} stehen.`, `… and so on forever: the interval stays at ${(calls[calls.length - 1].o - calls[calls.length - 1].u).toPrecision(3)}.`) });
+  return { code: '', frames: F };
+}
+const B_TOP = R => HWB.mode === 'ext' ? 'findExtremum(l, r)' : (R.c.length === 3 ? 'getRoots(l, r)' : 'PolyFun.getRoots(l, r)');
+const HWFA = { timer: null };
+
 /* ---------- render + events ---------- */
 function renderHW() {
   document.querySelectorAll('[data-hwsol]').forEach(el => { el.innerHTML = hwSol(el.dataset.hwsol); });
@@ -436,7 +473,11 @@ function initHW() {
     }
     const p = e.target.closest('[data-hwpre]'); if (p) { const [, cf, l, r] = HWB_PRE[+p.dataset.hwpre]; Object.assign(HWB, { coef: cf, l: String(l), r: String(r), out: null }); if (cf.split(',').length !== 3) HWB.mode = 'roots'; hwCalc(); return; }
     const md = e.target.closest('[data-hwmode]'); if (md) { v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.mode = md.dataset.hwmode; HWB.out = null; hwCalc(); return; }
-    const f = e.target.closest('[data-hwf]'); if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
+    const f = e.target.closest('[data-hwf]'); if (f && f.dataset.hwf === 'play') {
+      if (HWFA.timer) { clearInterval(HWFA.timer); HWFA.timer = null; } else { if (HWF.i >= HWF2S.length - 1) HWF.i = 0; HWFA.timer = setInterval(() => { const el = document.getElementById('hw-fig'); if (!el || !el.offsetParent || HWF.i >= HWF2S.length - 1) { clearInterval(HWFA.timer); HWFA.timer = null; hwFig(); return; } HWF.i++; hwFig(); }, (TP_SPEED[TP_PREF] || 850) * 1.6); }
+      hwFig(); document.querySelector('#hw-fig [data-hwf="play"]')?.focus({ preventScroll: true }); return; }
+    if (f) { if (HWFA.timer) { clearInterval(HWFA.timer); HWFA.timer = null; } }
+    if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
     const tt = e.target.closest('[data-tt]'); if (tt) { const c = HWG.b.split(''); c[+tt.dataset.tt] = 'O'; HWG.b = c.join(''); HWG.turn = 'x'; hwGame(); setTimeout(() => { if (ttWin(HWG.b) === ' ' && HWG.b.includes(' ')) ttCpu(); else HWG.turn = 'o'; hwGame(); document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); }, 350); return; }
     const og = e.target.closest('[data-hwpage]'); if (og) { const box = document.getElementById('hw-pdf-box'); if (HWPDF.url) { HWPDF.page = +og.dataset.hwpage; hwPdf(); } box?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); if (!HWPDF.url) box?.querySelector('[data-hwfile]')?.focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-hwpdfrm]')) { hwPdfSet(null, '', true); return; }
