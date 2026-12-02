@@ -618,10 +618,12 @@ function dTopicsHTML() {
   const wn = cur >= 0 && WEEKS[cur] ? (WEEKS[cur].n || null) : null;
   const sum = own ? dt('top_sum_own') : wn ? dt('top_sum_plan', { n: wn }) : al.length === DTOPICS.length ? dt('top_sum_all') : dt('top_sum_plan', { n: '–' });
   const names = al.map(g => dt('t_' + g).split(' · ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-  const chips = DTOPICS.map(g => {
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog' };
+  const chip = g => {
     const on = al.includes(g), intro = dIntro(g), locked = !own && !on;
-    return `<button type="button" class="dl-top ${on ? 'on' : ''}" data-dtop="${g}" aria-pressed="${on}" ${own ? '' : 'disabled'}><span>${esc(dt('t_' + g))}</span>${locked ? `<em>${esc(dt('top_from', { n: intro.n }))}</em>` : ''}</button>`;
-  }).join('');
+    return `<button type="button" class="dl-top s-${DSUBJ[g]} ${on ? 'on' : ''}" data-dtop="${g}" aria-pressed="${on}" ${own ? '' : 'disabled'}><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${locked ? `<em>${esc(dt('top_from', { n: intro.n }))}</em>` : ''}</button>`;
+  };
+  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
   return `<details class="dl-topics" ${DTOPEN ? 'open' : ''}><summary><b>${esc(dt('top_l'))}:</b> ${esc(names)} <span class="muted">· ${esc(sum)}</span></summary>
     <div class="dl-top-body">
       <div class="dl-seg" role="radiogroup" aria-label="${esc(dt('top_l'))}">

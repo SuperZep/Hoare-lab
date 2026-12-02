@@ -75,7 +75,7 @@ const RES = {
         what: { de: 'Über hundert Prolog-Übungen mit automatischen Tests.', en: 'Over a hundred Prolog exercises with automatic tests.' },
         how: { de: 'Ab der zweiten Prolog-Woche, wenn Rekursion und Listen sitzen.', en: 'From the second Prolog week, once recursion and lists are in place.' }, fits: 'IV' }
 };
-const RES_GROUPS = [['java', 'Java'], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['haskell', 'Haskell'], ['prolog', 'Prolog']];
+const RES_GROUPS = [['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog'], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }]];
 
 /* weeks: d = Monday (ISO), lab = [href, label], ext = [resKey, detail?, url?] */
 const WEEKS = [
@@ -226,7 +226,7 @@ function calHTML(cur, mini) {
   };
   const all = calRows(), cut = all.findIndex(r => r.m >= dNum('2026-12-01'));
   let html = `<div class="cal-split">${table(all.slice(0, cut))}${table(all.slice(cut))}</div>`;
-  const leg = ['java', 'hoare', 'haskell', 'prolog', 'pause', 'rev', 'exam'].map(k => `<span class="cal-leg k-${k}"><i></i>${esc(wt('leg_' + k))}</span>`).join('');
+  const leg = ['java', 'haskell', 'prolog', '|', 'hoare', '|', 'pause', 'rev', 'exam'].map(k => k === '|' ? '<span class="cal-sep" aria-hidden="true"></span>' : `<span class="cal-leg k-${k}"><i></i>${esc(wt('leg_' + k))}</span>`).join('');
   if (mini) return `<div class="cal-wrap mini">
     <div class="cal-top"><h2 id="cal-dlg-h">${esc(wt('cal_h'))}</h2>
       <div class="cal-top-a"><a class="btn" href="#weeks" data-dlg-go="1">${esc(wt('open_plan'))}</a><button type="button" class="btn ghost cal-x" data-dlg-close="1" aria-label="${esc(wt('close'))}">✕</button></div></div>
@@ -308,7 +308,7 @@ function renderThisWeek() {
 function renderResources() {
   const root = document.getElementById('resources'); if (!root) return;
   const usedIn = key => WEEKS.filter(w => w.ext.some(e => e[0] === key)).map(w => w.n ? String(w.n) : wSym(w));
-  root.innerHTML = RES_GROUPS.map(([g, label]) => `<section class="res-g"><h2>${esc(wL(label))}</h2><div class="res-grid">${Object.entries(RES).filter(([, r]) => r.lang === g).map(([key, r]) => {
+  root.innerHTML = RES_GROUPS.map(([g, label], gi) => `${gi === 0 ? grpHead('l', 'p') : g === 'hoare' ? grpHead('t', 'p') : ''}<section class="res-g s-${g}"><h2>${skHTML(g)}${esc(wL(label))}</h2><div class="res-grid">${Object.entries(RES).filter(([, r]) => r.lang === g).map(([key, r]) => {
       const u = usedIn(key);
       return `<article class="res"><div class="res-h"><h3>${esc(r.name)}</h3><span class="res-by">${esc(r.by)}</span></div>
         <p>${esc(wL(r.what))}</p>

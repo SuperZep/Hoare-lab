@@ -15,6 +15,8 @@
   --accent:#2C40CF; --accent-soft:rgba(44,64,207,.08); --accent-ink:#FFFFFF;
   --code-bg:#E9EBF0;
   --brick:#B4442C; --ok:#1B7445; --ok-soft:rgba(27,116,69,.10); --bad:#B3341B; --bad-soft:rgba(179,52,27,.09); --warn:#8E610B;
+  /* subjects: languages (round mark) and topics (diamond mark); tools stay neutral */
+  --c-java:#B4442C; --c-haskell:#7A4BC2; --c-prolog:#1B7445; --c-hoare:#2C40CF; --c-trees:#1F7A8C; --c-rev:#5B6B80;
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
@@ -26,6 +28,7 @@
     --accent:#8E9CFF; --accent-soft:rgba(142,156,255,.12); --accent-ink:#0E1016;
     --code-bg:#1A1E29;
     --brick:#E8826A; --ok:#5DC88D; --ok-soft:rgba(93,200,141,.12); --bad:#FF8B6F; --bad-soft:rgba(255,139,111,.12); --warn:#E1B04B;
+    --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-rev:#9AAAC0;
     color-scheme:dark;
   }
 }
@@ -34,6 +37,7 @@
   --accent:#8E9CFF; --accent-soft:rgba(142,156,255,.12); --accent-ink:#0E1016;
   --code-bg:#1A1E29;
   --brick:#E8826A; --ok:#5DC88D; --ok-soft:rgba(93,200,141,.12); --bad:#FF8B6F; --bad-soft:rgba(255,139,111,.12); --warn:#E1B04B;
+  --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-rev:#9AAAC0;
   color-scheme:dark;
 }
 
@@ -418,9 +422,7 @@ body.touring{overflow:hidden}
 .cal-leg{display:inline-flex;gap:6px;align-items:center;font-family:var(--display);font-size:13px;color:var(--muted)}
 .cal-leg i{width:12px;height:12px;border-radius:3px;background:var(--tc);display:block}
 .cal-leg.k-pause i{background:transparent;border:1.5px dashed var(--muted)}
-.k-java{--tc:var(--brick)}.k-hoare{--tc:var(--accent)}.k-haskell{--tc:#7A4BC2}.k-prolog{--tc:var(--ok)}.k-pause{--tc:var(--muted)}.k-exam{--tc:var(--warn)}.k-rev{--tc:#1F7A8C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-haskell{--tc:#B99BF0}}
-:root[data-theme="dark"] .k-haskell{--tc:#B99BF0}
+.k-java{--tc:var(--c-java)}.k-hoare{--tc:var(--c-hoare)}.k-haskell{--tc:var(--c-haskell)}.k-prolog{--tc:var(--c-prolog)}.k-tree{--tc:var(--c-trees)}.k-pause{--tc:var(--muted)}.k-exam{--tc:var(--warn)}.k-rev{--tc:var(--c-rev)}
 .cal{display:grid;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
 .cal-row{display:grid;grid-template-columns:46px repeat(5,minmax(0,1fr));grid-template-rows:17px 21px;column-gap:0;row-gap:1px;padding:3px 0 4px;border-top:1px solid var(--rule);position:relative}
 .cal-row.cur{background:var(--accent-soft)}
@@ -548,7 +550,7 @@ body.touring{overflow:hidden}
 .gl-m{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--display);font-size:13px}
 .gl-m a{color:var(--accent);text-decoration:none;font-weight:600}
 .gl-tag{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;color:var(--tc,var(--muted));background:color-mix(in srgb,var(--tc,var(--muted)) 12%,transparent)}
-.gl-tag.k-gen{--tc:var(--muted)}.gl-tag.k-tree{--tc:#1F7A8C}
+.gl-tag.k-gen{--tc:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* exam hub print card */
 .print-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px dashed var(--rule);border-radius:14px;padding:12px 16px;margin:14px 0 6px;max-width:980px}
@@ -674,11 +676,10 @@ body.touring{overflow:hidden}
 .dl-card{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:22px 24px 24px;display:grid;gap:16px;box-shadow:0 14px 30px -24px rgba(20,23,31,.45)}
 .dl-card-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dl-topic{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.02em;padding:4px 10px;border-radius:999px;--tc:var(--accent);color:var(--tc);background:color-mix(in srgb,var(--tc) 11%,transparent)}
-.dl-topic.t-java{--tc:var(--brick)}
-.dl-topic.t-htype{--tc:#7A4BC2}
-.dl-topic.t-unify{--tc:var(--ok)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dl-topic.t-htype{--tc:#B99BF0}}
-:root[data-theme="dark"] .dl-topic.t-htype{--tc:#B99BF0}
+.dl-topic.t-java{--tc:var(--c-java)}
+.dl-topic.t-htype{--tc:var(--c-haskell)}
+.dl-topic.t-unify{--tc:var(--c-prolog)}
+.dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}
 .dl-rev{font-family:var(--display);font-size:13px;font-weight:600;color:var(--warn)}
 .dl-count{margin-left:auto;font-size:12px;color:var(--muted)}
 .dl-q{display:grid;gap:12px;font-size:17px}
@@ -1022,6 +1023,51 @@ pre.cmc .cl-c{display:none}
 .tcode>div:has(.cm-on),.tex-2:has(.cm-on)>.cmb{grid-column:1/-1}
 @media (max-width:760px){.cmb.cm-on pre.cmc .cl{display:block}.cmb.cm-on pre.cmc .cm{padding:0 0 4px calc(var(--in,0ch) + 2ch)}}
 @media (prefers-reduced-motion:reduce){.cmsw .sw,.cmsw .sw::after{transition:none}}
+
+/* ===== subjects: grouped and colour-keyed (languages ● · topics ◆ · tools neutral) ===== */
+.s-java{--sc:var(--c-java)}.s-haskell{--sc:var(--c-haskell)}.s-prolog{--sc:var(--c-prolog)}.s-hoare{--sc:var(--c-hoare)}.s-trees{--sc:var(--c-trees)}
+.sk{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc,var(--muted));vertical-align:.08em}
+.sk.t{width:7px;height:7px;border-radius:1.5px;transform:rotate(45deg)}
+.grp{display:grid;gap:10px}
+.grp+.grp{margin-top:18px}
+.grp-h{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted)}
+.grp-h::after{content:"";flex:1;height:1px;background:var(--rule)}
+.grp-keys{display:inline-flex;gap:4px;align-items:center}
+/* sub-navigation: two soft trays for subjects, tools without tray */
+.subnav{align-items:center;gap:8px}
+.sn-g{display:flex;gap:2px;flex:none}
+.sn-g.sub{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:10px;padding:2px}
+.subnav a.s{display:inline-flex;align-items:center;gap:7px}
+.subnav a.s:hover{color:var(--ink);background:color-mix(in srgb,var(--sc) 8%,transparent)}
+.subnav a.s[aria-current="page"]{color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--paper))}
+/* chips on the start page */
+.chips{gap:6px 6px;align-items:center}
+.chip-g{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips{column-gap:14px}.dl-tops{column-gap:14px}
+.chip.s{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.chip.s:hover{background:color-mix(in srgb,var(--sc) 12%,var(--code-bg))}
+/* cards */
+.part-card.s{background:color-mix(in srgb,var(--sc) 3.5%,var(--surface))}
+.part-card.s .pn{color:var(--sc)}
+.part-card.s .go{color:var(--sc)}
+.part-card.s:hover{border-color:var(--sc)}
+.part-card.s.accent{border-color:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 10%,transparent)}
+.part-card .pt .sk{margin-right:10px;vertical-align:.22em}
+/* glossary chips */
+.gl-chip-g{display:inline-flex;flex-wrap:wrap;gap:6px}
+.gl-chips{align-items:center;gap:6px 10px}
+.gl-chip.s{display:inline-flex;align-items:center;gap:7px}
+.gl-chip.s.on{background:color-mix(in srgb,var(--sc) 14%,var(--surface));color:var(--ink);border-color:var(--sc)}
+/* Täglich topic chips */
+.dl-top .sk{margin-right:7px}
+.dl-top[class*=" s-"].on{border-color:color-mix(in srgb,var(--sc) 55%,var(--rule));background:var(--surface)}
+.dl-top[class*=" s-"].on span::before{color:var(--sc)}
+.dl-tops{align-items:center}
+/* progress rows, resources, exam parts */
+.st-name b .sk{margin-right:8px}
+.res-g h2 .sk{width:11px;height:11px;margin-right:10px;vertical-align:.12em}.res-g h2 .sk.t{width:9px;height:9px}
+.mk-jump a .sk{margin-right:6px}.mk-part h2 .sk{margin-right:8px;vertical-align:.18em}
+.cal-legend .cal-sep{width:1px;align-self:stretch;background:var(--rule)}
 </style>
 </head>
 <body data-lang="de">
@@ -1045,17 +1091,23 @@ pre.cmc .cl-c{display:none}
   <div class="subnav-row">
     <nav class="subnav" aria-label="Programmierung">
       <a href="#prog" data-view="prog"><span class="de">Überblick</span><span class="en">Overview</span></a>
-      <a href="#java" data-view="java">Java</a>
-      <a href="#haskell" data-view="haskell">Haskell</a>
-      <a href="#prolog" data-view="prolog">Prolog</a>
-      <a href="#trees" data-view="trees"><span class="de">Bäume</span><span class="en">Trees</span></a>
-      <a href="#hoare" data-view="hoare"><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
-      <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
-      <a href="#exam" data-view="exam"><span class="de">Klausur</span><span class="en">Exam</span></a>
-      <a href="#weeks" data-view="weeks"><span class="de">Wochenplan</span><span class="en">Week by week</span></a>
-      <a href="#resources" data-view="resources"><span class="de">Weiterlernen</span><span class="en">Learn more</span></a>
-      <a href="#glossary" data-view="glossary"><span class="de">Glossar</span><span class="en">Glossary</span></a>
-      <a href="#progress" data-view="progress"><span class="de">Fortschritt</span><span class="en">Progress</span></a>
+      <span class="sn-g sub" role="group" aria-label="Programmiersprachen · Programming languages">
+        <a class="s s-java" href="#java" data-view="java"><i class="sk" aria-hidden="true"></i>Java</a>
+        <a class="s s-haskell" href="#haskell" data-view="haskell"><i class="sk" aria-hidden="true"></i>Haskell</a>
+        <a class="s s-prolog" href="#prolog" data-view="prolog"><i class="sk" aria-hidden="true"></i>Prolog</a>
+      </span>
+      <span class="sn-g sub" role="group" aria-label="Themen · Topics">
+        <a class="s s-hoare" href="#hoare" data-view="hoare"><i class="sk t" aria-hidden="true"></i><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
+        <a class="s s-trees" href="#trees" data-view="trees"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a>
+      </span>
+      <span class="sn-g" role="group" aria-label="Üben und Werkzeuge · Practice and tools">
+        <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
+        <a href="#exam" data-view="exam"><span class="de">Klausur</span><span class="en">Exam</span></a>
+        <a href="#weeks" data-view="weeks"><span class="de">Wochenplan</span><span class="en">Week by week</span></a>
+        <a href="#resources" data-view="resources"><span class="de">Weiterlernen</span><span class="en">Learn more</span></a>
+        <a href="#glossary" data-view="glossary"><span class="de">Glossar</span><span class="en">Glossary</span></a>
+        <a href="#progress" data-view="progress"><span class="de">Fortschritt</span><span class="en">Progress</span></a>
+      </span>
     </nav>
   </div>
 </header>
@@ -1077,7 +1129,7 @@ pre.cmc .cl-c{display:none}
       <div class="mod live">
         <div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
         <p><span class="de">Drei Paradigmen und die Einführung in die Programmverifikation. Für jede Sprache gibt es eine eigene Seite, für den Hoare-Kalkül Lektion, Übungen und Klausur-Simulation.</span><span class="en">Three paradigms plus an introduction to program verification. Each language has its own page; Hoare logic has a lesson, exercises and an exam simulation.</span></p>
-        <div class="chips"><a class="chip" href="#java">Java</a><a class="chip" href="#haskell">Haskell</a><a class="chip" href="#prolog">Prolog</a><a class="chip" href="#trees"><span class="de">Bäume</span><span class="en">Trees</span></a><a class="chip" href="#hoare">Hoare-Kalkül</a><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></div>
+        <div class="chips"><span class="chip-g"><a class="chip s s-java" href="#java"><i class="sk" aria-hidden="true"></i>Java</a><a class="chip s s-haskell" href="#haskell"><i class="sk" aria-hidden="true"></i>Haskell</a><a class="chip s s-prolog" href="#prolog"><i class="sk" aria-hidden="true"></i>Prolog</a></span><span class="chip-g"><a class="chip s s-hoare" href="#hoare"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</a><a class="chip s s-trees" href="#trees"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a></span><span class="chip-g"><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></span></div>
         <div class="mod-cards">
           <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-XXZ5FLM" target="_blank" rel="noopener">
             <span class="mono-avatar" aria-hidden="true">JG</span>
@@ -1285,13 +1337,17 @@ pre.cmc .cl-c{display:none}
   <div id="prog-thisweek"></div>
   <section class="sec">
     <div class="sec-h"><span class="num">01</span><h2><span class="de">Aufbau der Vorlesung</span><span class="en">How the lecture is organised</span></h2></div>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
-      <a class="part-card" href="#java"><span class="pn">II</span><span class="pt">Java</span><span class="pd"><span class="de">Imperative und objektorientierte Programmierung, Rekursion, dynamische Datenstrukturen, Vererbung.</span><span class="en">Imperative and object-oriented programming, recursion, dynamic data structures, inheritance.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
-      <a class="part-card accent" href="#hoare"><span class="pn">II.1.4</span><span class="pt">Hoare-Kalkül</span><span class="pd"><span class="de">Verifikation: Zusicherungen, Schleifeninvarianten, Terminierung. Teil des Java-Kapitels.</span><span class="en">Verification: assertions, loop invariants, termination. Part of the Java chapter.</span></span><span class="go"><span class="de">Lektion, Übungen, Klausur →</span><span class="en">Lesson, exercises, exam →</span></span></a>
-      <a class="part-card" href="#haskell"><span class="pn">III</span><span class="pt">Haskell</span><span class="pd"><span class="de">Funktionale Programmierung: Deklarationen, Muster, Typen, Funktionen höherer Ordnung.</span><span class="en">Functional programming: declarations, patterns, types, higher-order functions.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
-      <a class="part-card" href="#prolog"><span class="pn">IV</span><span class="pt">Prolog</span><span class="pd"><span class="de">Logische Programmierung: Fakten, Regeln, Anfragen, Unifikation und Resolution.</span><span class="en">Logic programming: facts, rules, queries, unification and resolution.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
-      <a class="part-card" href="#trees"><span class="pn">II.3 · III · IV</span><span class="pt"><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Querschnittsthema: rekursive Datenstrukturen in allen drei Sprachen, dazu Suchbäume und Heaps für DSAL.</span><span class="en">Cross-cutting topic: recursive data structures in all three languages, plus search trees and heaps for DSAL.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
-    </div>
+      <a class="part-card s s-java" href="#java"><span class="pn">II</span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">Imperative und objektorientierte Programmierung, Rekursion, dynamische Datenstrukturen, Vererbung.</span><span class="en">Imperative and object-oriented programming, recursion, dynamic data structures, inheritance.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+      <a class="part-card s s-haskell" href="#haskell"><span class="pn">III</span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">Funktionale Programmierung: Deklarationen, Muster, Typen, Funktionen höherer Ordnung.</span><span class="en">Functional programming: declarations, patterns, types, higher-order functions.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+      <a class="part-card s s-prolog" href="#prolog"><span class="pn">IV</span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">Logische Programmierung: Fakten, Regeln, Anfragen, Unifikation und Resolution.</span><span class="en">Logic programming: facts, rules, queries, unification and resolution.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+    </div></div>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
+    <div class="parts">
+      <a class="part-card s s-hoare accent" href="#hoare"><span class="pn">II.1.4</span><span class="pt"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</span><span class="pd"><span class="de">Verifikation: Zusicherungen, Schleifeninvarianten, Terminierung. Teil des Java-Kapitels.</span><span class="en">Verification: assertions, loop invariants, termination. Part of the Java chapter.</span></span><span class="go"><span class="de">Lektion, Übungen, Klausur →</span><span class="en">Lesson, exercises, exam →</span></span></a>
+      <a class="part-card s s-trees" href="#trees"><span class="pn">II.3 · III · IV</span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Querschnittsthema: rekursive Datenstrukturen in allen drei Sprachen, dazu Suchbäume und Heaps für DSAL.</span><span class="en">Cross-cutting topic: recursive data structures in all three languages, plus search trees and heaps for DSAL.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+    </div></div>
     <p class="small muted"><span class="de">Teil I der Vorlesung führt in die Grundlagen von Programmiersprachen ein. Die Kapitelnummern folgen den öffentlich zugänglichen Vorlesungsfolien des Lehrstuhls; die aktuelle Fassung steht im Moodle-Kurs.</span><span class="en">Part I of the lecture introduces the foundations of programming languages. Chapter numbers follow the chair’s publicly available lecture slides; the current version is in the Moodle course.</span></p>
   </section>
 
@@ -1299,7 +1355,7 @@ pre.cmc .cl-c{display:none}
     <div class="sec-h"><span class="num">02</span><h2><span class="de">Ein Problem, drei Sprachen</span><span class="en">One problem, three languages</span></h2></div>
     <p class="prose"><span class="de">Die Vorlesung vergleicht die Paradigmen an einer einfachen Aufgabe: Wie lang ist eine Liste? Derselbe Gedanke sieht in jeder Sprache anders aus.</span><span class="en">The lecture compares the paradigms on a simple task: how long is a list? The same idea looks different in each language.</span></p>
     <div class="trio">
-      <div class="lang-box"><div class="lb-h"><b>Java</b><span><span class="de">imperativ</span><span class="en">imperative</span></span></div>
+      <div class="lang-box s-java"><div class="lb-h"><b><i class="sk" aria-hidden="true"></i> Java</b><span><span class="de">imperativ</span><span class="en">imperative</span></span></div>
 <pre class="code">static int len(Liste x) {
   int n = 0;
   Element e = x.kopf;
@@ -1310,12 +1366,12 @@ pre.cmc .cl-c{display:none}
   return n;
 }</pre>
         <p><span class="de">Anweisungen ändern Schritt für Schritt Variablen.</span><span class="en">Statements change variables step by step.</span></p></div>
-      <div class="lang-box"><div class="lb-h"><b>Haskell</b><span><span class="de">funktional</span><span class="en">functional</span></span></div>
+      <div class="lang-box s-haskell"><div class="lb-h"><b><i class="sk" aria-hidden="true"></i> Haskell</b><span><span class="de">funktional</span><span class="en">functional</span></span></div>
 <pre class="code">len :: [a] -> Int
 len []       = 0
 len (x:rest) = 1 + len rest</pre>
         <p><span class="de">Rekursion statt Schleife, keine Seiteneffekte.</span><span class="en">Recursion instead of loops, no side effects.</span></p></div>
-      <div class="lang-box"><div class="lb-h"><b>Prolog</b><span><span class="de">logisch</span><span class="en">logic</span></span></div>
+      <div class="lang-box s-prolog"><div class="lb-h"><b><i class="sk" aria-hidden="true"></i> Prolog</b><span><span class="de">logisch</span><span class="en">logic</span></span></div>
 <pre class="code">len([], 0).
 len([_|Rest], N) :-
     len(Rest, M),
@@ -1601,9 +1657,9 @@ Oma = renate.</pre>
     <h1 id="trees-title"><span class="de">Bäume</span><span class="en">Trees</span></h1>
     <p class="lede"><span class="de">Ein Baum ordnet Dinge von oben nach unten: ein Anfang, dann Verzweigungen. Diese eine Idee steckt in Ordnern, Webseiten, Compilern und Datenbanken. Hier lernst du sie von Grund auf – ohne Vorwissen.</span><span class="en">A tree arranges things from top to bottom: one starting point, then branches. This single idea is inside folders, web pages, compilers and databases. Here you learn it from scratch – no prior knowledge needed.</span></p>
     <div class="facts">
-      <span class="fact"><b>Java</b><span><span class="de">Kap. II.3: dynamische Datenstrukturen</span><span class="en">ch. II.3: dynamic data structures</span></span></span>
-      <span class="fact"><b>Haskell</b><span><span class="de">Kap. III: eigene Datentypen</span><span class="en">ch. III: user-defined data types</span></span></span>
-      <span class="fact"><b>Prolog</b><span><span class="de">Kap. IV: Terme, Suchbaum</span><span class="en">ch. IV: terms, search tree</span></span></span>
+      <span class="fact s-java"><b><i class="sk" aria-hidden="true"></i> Java</b><span><span class="de">Kap. II.3: dynamische Datenstrukturen</span><span class="en">ch. II.3: dynamic data structures</span></span></span>
+      <span class="fact s-haskell"><b><i class="sk" aria-hidden="true"></i> Haskell</b><span><span class="de">Kap. III: eigene Datentypen</span><span class="en">ch. III: user-defined data types</span></span></span>
+      <span class="fact s-prolog"><b><i class="sk" aria-hidden="true"></i> Prolog</b><span><span class="de">Kap. IV: Terme, Suchbaum</span><span class="en">ch. IV: terms, search tree</span></span></span>
       <span class="fact"><b>DSAL</b><span><span class="de">2. Semester: Suchbäume, Heaps</span><span class="en">semester 2: search trees, heaps</span></span></span>
     </div>
   </div>
@@ -1709,9 +1765,9 @@ Oma = renate.</pre>
     <div class="sec-h"><span class="num">07</span><h2><span class="de">Derselbe Baum in Java, Haskell und Prolog</span><span class="en">The same tree in Java, Haskell and Prolog</span></h2></div>
     <p class="prose"><span class="de">Drei Sprachen, eine Idee: Ein Baum ist entweder leer oder ein Knoten mit Wert und zwei Teilbäumen. Jede Funktion auf Bäumen hat deshalb zwei Fälle – genau wie bei Listen. Hier jeweils die Summe aller Werte und das Einfügen in einen Suchbaum. Mit dem Schalter „Kommentare“ blendest du zu jeder Zeile eine Erklärung ein.</span><span class="en">Three languages, one idea: a tree is either empty or a node with a value and two subtrees. Every function on trees therefore has two cases – just like with lists. Here, in each language, the sum of all values and inserting into a search tree. The “Comments” switch shows an explanation for every line.</span></p>
     <div class="tcode">
-      <div><h3>Java</h3><div id="tr-code-java"></div></div>
-      <div><h3>Haskell</h3><div id="tr-code-hs"></div></div>
-      <div><h3>Prolog</h3><div id="tr-code-pl"></div></div>
+      <div><h3><i class="sk s-java" aria-hidden="true"></i> Java</h3><div id="tr-code-java"></div></div>
+      <div><h3><i class="sk s-haskell" aria-hidden="true"></i> Haskell</h3><div id="tr-code-hs"></div></div>
+      <div><h3><i class="sk s-prolog" aria-hidden="true"></i> Prolog</h3><div id="tr-code-pl"></div></div>
     </div>
     <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
   </section>
@@ -1967,12 +2023,17 @@ Oma = renate.</pre>
   </div>
   <section class="sec">
     <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">Neu · alle Teile · mit Zeitlimit</span><span class="en">New · all parts · timed</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Hoare-Kalkül, Java, Haskell und Prolog in einem Durchgang, jedes Mal neu zusammengestellt. Am Ende Punkte pro Teil, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Hoare logic, Java, Haskell and Prolog in one go, put together anew every time. At the end: points per part, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
-      <a class="part-card" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt">Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
-      <a class="part-card accent" href="#exam-hoare"><span class="pn">II.1.4 · <span class="de">mit Zeitlimit</span><span class="en">timed</span></span><span class="pt">Hoare-Kalkül</span><span class="pd"><span class="de">Klausur-Simulation: alle Zusicherungen, Invariante und Variante selbst eintragen, 13 Programme.</span><span class="en">Exam simulation: fill in every assertion, the invariant and the variant yourself, 13 programs.</span></span><span class="go"><span class="de">Simulation starten →</span><span class="en">Start simulation →</span></span></a>
-      <a class="part-card" href="#exam-haskell"><span class="pn">III · 18 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt">Haskell</span><span class="pd"><span class="de">6 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Funktionen auf Bäumen.</span><span class="en">6 tasks: determining types, evaluation, pattern matching, lazy evaluation, functions on trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
-      <a class="part-card" href="#exam-prolog"><span class="pn">IV · 23 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt">Prolog</span><span class="pd"><span class="de">6 Aufgaben: Unifikation, Anfragen mit Backtracking, drei Prädikate programmieren, dazu eine Prolog-Spielwiese.</span><span class="en">6 tasks: unification, queries with backtracking, programming three predicates, plus a Prolog playground.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
-    </div>
+      <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 18 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">6 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Funktionen auf Bäumen.</span><span class="en">6 tasks: determining types, evaluation, pattern matching, lazy evaluation, functions on trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-prolog" href="#exam-prolog"><span class="pn">IV · 23 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">6 Aufgaben: Unifikation, Anfragen mit Backtracking, drei Prädikate programmieren, dazu eine Prolog-Spielwiese.</span><span class="en">6 tasks: unification, queries with backtracking, programming three predicates, plus a Prolog playground.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+    </div></div>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
+    <div class="parts">
+      <a class="part-card s s-hoare accent" href="#exam-hoare"><span class="pn">II.1.4 · <span class="de">mit Zeitlimit</span><span class="en">timed</span></span><span class="pt"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</span><span class="pd"><span class="de">Klausur-Simulation: alle Zusicherungen, Invariante und Variante selbst eintragen, 13 Programme.</span><span class="en">Exam simulation: fill in every assertion, the invariant and the variant yourself, 13 programs.</span></span><span class="go"><span class="de">Simulation starten →</span><span class="en">Start simulation →</span></span></a>
+      <a class="part-card s s-trees" href="#trees-ex"><span class="pn">14 <span class="de">Aufgaben · 4 Stufen</span><span class="en">tasks · 4 levels</span></span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Durchläufe, Suchbäume, AVL, Heaps und Rekursion auf Bäumen in Java, Haskell und Prolog. Sofort geprüft, mit Lösung Schritt für Schritt.</span><span class="en">Traversals, search trees, AVL, heaps and recursion on trees in Java, Haskell and Prolog. Checked at once, with a step-by-step solution.</span></span><span class="go"><span class="de">Zu den Übungen →</span><span class="en">To the exercises →</span></span></a>
+    </div></div>
     <a class="print-card" href="#print"><span class="pc-i" aria-hidden="true">🖶</span><span><b><span class="de">Probeklausur auf Papier</span><span class="en">Practice exam on paper</span></b><span class="muted"><span class="de">Alle Teile als Druckversion oder PDF, Lösungen auf eigenen Seiten.</span><span class="en">All parts as a printable version or PDF, solutions on separate pages.</span></span></span><span class="pc-go"><span class="de">Zur Druckversion →</span><span class="en">To the print version →</span></span></a>
     <a class="print-card" href="#progress"><span class="pc-i" aria-hidden="true">◔</span><span><b><span class="de">Meine Schwächen</span><span class="en">My weak spots</span></b><span class="muted"><span class="de">Sicherheit pro Thema und deine häufigsten Fehler, mit gezieltem Training.</span><span class="en">Confidence per topic and your most frequent mistakes, with targeted practice.</span></span></span><span class="pc-go"><span class="de">Ansehen →</span><span class="en">View →</span></span></a>
     <p class="small muted"><span class="de">Die Aufgaben sind eigene Übungsaufgaben im Stil der Klausur, keine Originalaufgaben der RWTH.</span><span class="en">The tasks are original practice tasks in exam style, not actual RWTH exam questions.</span></p>

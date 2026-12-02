@@ -144,6 +144,15 @@ const T = {
   }
 };
 let lang = 'de';
+/* subjects: colour key and group — languages (round mark) and topics (diamond mark) */
+const SUBJ = { java: 'l', haskell: 'l', prolog: 'l', hoare: 't', trees: 't' };
+const SUBJ_ORDER = ['java', 'haskell', 'prolog', 'hoare', 'trees'];
+const skHTML = k => SUBJ[k] ? `<i class="sk${SUBJ[k] === 't' ? ' t' : ''} s-${k}" aria-hidden="true"></i>` : '';
+function grpHead(g, tag = 'h3') {
+  const keys = g === 'l' ? ['java', 'haskell', 'prolog'] : ['hoare', 'trees'];
+  const t = g === 'l' ? (lang === 'de' ? 'Programmiersprachen' : 'Programming languages') : (lang === 'de' ? 'Themen quer durch die Sprachen' : 'Topics across the languages');
+  return `<${tag} class="grp-h"><span class="grp-keys" aria-hidden="true">${keys.map(skHTML).join('')}</span>${t}</${tag}>`;
+}
 try { const s = localStorage.getItem('hoarelab-lang'); if (s === 'de' || s === 'en') lang = s; else if ((navigator.language || '').toLowerCase().startsWith('en')) lang = 'en'; } catch (e) {}
 const t = (k, rep) => { let s = (T[lang][k] ?? T.de[k] ?? k); if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const L = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
@@ -641,6 +650,7 @@ function showView(v, scroll) {
   document.querySelectorAll('nav.views a').forEach(a => { if (a.dataset.view === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const sub = SUB_OF[v] || v;
   document.querySelectorAll('nav.subnav a').forEach(a => { if (a.dataset.view === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  { const nav = document.querySelector('nav.subnav'), cur = nav && nav.querySelector('a[aria-current="page"]'); if (nav && cur && nav.scrollWidth > nav.clientWidth) { const r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.left < n.left + 8 || r.right > n.right - 8) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2; } }
   try { document.title = TITLES[v] || 'Hoare Lab'; } catch (e) {}
   if (v === 'daily') renderDaily();
   if (v === 'weeks') renderWeeks();

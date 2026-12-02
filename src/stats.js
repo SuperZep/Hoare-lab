@@ -68,23 +68,26 @@ function renderProgress() {
   const L2 = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
   const all = Object.values(STS.t).reduce((a, T) => ({ n: a.n + T.n, ok: a.ok + T.ok }), { n: 0, ok: 0 });
   if (!all.n) { root.innerHTML = `<div class="fb info">${esc(stt('empty'))}</div><div class="row"><a class="btn primary" href="#daily">Täglich →</a><a class="btn" href="#mock">${esc(stt('mock'))}</a></div>`; return; }
-  const rows = ST_TOPICS.map(([k, name, act, href]) => {
+  const subjOf = k => ({ hoare: 'hoare', java: 'java', hs: 'haskell', pl: 'prolog', tree: 'trees' })[k.split('-')[0]];
+  const row = ([k, name, act, href]) => {
     const T = STS.t[k], acc = stAcc(k), rec = stRecent(k);
     const lvl = rec === null ? '' : rec >= 0.85 ? 'strong' : rec >= 0.6 ? 'mid' : 'weak';
     const btn = act.gen ? `<button type="button" class="btn ${lvl === 'weak' ? 'primary' : ''}" data-focus="${act.gen}">${esc(stt('practise'))}</button>` : `<a class="btn ${lvl === 'weak' ? 'primary' : ''}" href="${act.href}">${esc(stt('practise'))}</a>`;
-    return `<div class="st-row ${lvl}"><div class="st-name"><b>${esc(L2(name))}</b><span>${T ? esc(stt('n', { n: T.n })) + ' · ' + esc(stt('acc', { p: Math.round(acc * 100) })) : esc(stt('nodata'))}</span></div>
+    return `<div class="st-row ${lvl} s-${subjOf(k)}"><div class="st-name"><b>${skHTML(subjOf(k))}${esc(L2(name))}</b><span>${T ? esc(stt('n', { n: T.n })) + ' · ' + esc(stt('acc', { p: Math.round(acc * 100) })) : esc(stt('nodata'))}</span></div>
       <div class="st-bar" aria-hidden="true"><span style="width:${rec === null ? 0 : Math.round(rec * 100)}%"></span></div>
       <div class="st-lvl">${lvl ? `<span class="st-chip ${lvl}">${esc(stt(lvl))}</span><span class="small muted">${esc(stt('recent', { p: Math.round(rec * 100) }))}</span>` : ''}</div>
       <div class="st-act">${T ? btn : `<a class="btn ghost" href="${href}">${esc(stt('explain'))}</a>`}</div></div>`;
-  }).join('');
+  };
+  const byG = g => SUBJ_ORDER.filter(x => SUBJ[x] === g).flatMap(x => ST_TOPICS.filter(t => subjOf(t[0]) === x));
+  const rows = ['l', 't'].map(g => `<div class="grp">${grpHead(g)}<div class="st-list">${byG(g).map(row).join('')}</div></div>`).join('');
   const errs = Object.entries(STS.e).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
   const errHTML = errs.length ? errs.map(([key, E]) => {
     const name = L2((ST_TOPICS.find(t => t[0] === E.topic) || [, ''])[1]);
     const txt = E.m ? L2(E.m) : dgt(E.k, E.rep || undefined);
-    return `<div class="st-err"><span class="st-cnt">${esc(stt('times', { n: E.n }))}</span><div><span class="st-topic">${esc(name)}</span><p>${esc(txt)}</p><span class="small muted">${esc(stt('last', { d: new Date(dNum(E.d) * 864e5).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) }))}</span></div></div>`;
+    return `<div class="st-err"><span class="st-cnt">${esc(stt('times', { n: E.n }))}</span><div><span class="st-topic">${E.topic ? skHTML(subjOf(E.topic)) + ' ' : ''}${esc(name)}</span><p>${esc(txt)}</p><span class="small muted">${esc(stt('last', { d: new Date(dNum(E.d) * 864e5).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) }))}</span></div></div>`;
   }).join('') : `<p class="muted">${esc(stt('errs_none'))}</p>`;
   root.innerHTML = `<div class="st-sum"><b>${esc(stt('sum', { n: all.n, p: Math.round(all.ok / all.n * 100) }))}</b><a class="btn" href="#mock">${esc(stt('mock'))}</a></div>
-    <section class="st-sec"><h2>${esc(stt('topics'))}</h2><div class="st-list">${rows}</div></section>
+    <section class="st-sec"><h2>${esc(stt('topics'))}</h2>${rows}</section>
     <section class="st-sec"><h2>${esc(stt('errs'))}</h2><div class="st-errs">${errHTML}</div></section>
     <p class="small muted">${esc(stt('note'))} · <button type="button" class="linkbtn" data-streset="1">${esc(stt('reset'))}</button></p>`;
 }

@@ -87,7 +87,10 @@ function renderGlossary() {
     .sort((a, b) => (lang === 'de' ? a[0] : a[1]).localeCompare(lang === 'de' ? b[0] : b[1], lang));
   const topicName = k => L2((GLOSS_TOPICS.find(t => t[0] === k) || [])[1]);
   const list = rows.map(g => `<div class="gl-row" role="listitem"><div class="gl-t"><b>${esc(lang === 'de' ? g[0] : g[1])}</b><span class="gl-o">${esc(lang === 'de' ? g[1] : g[0])}</span></div><p>${esc(lang === 'de' ? g[3] : g[4])}</p><div class="gl-m"><span class="gl-tag k-${g[2]}">${esc(topicName(g[2]))}</span><a href="${g[5]}">${lang === 'de' ? 'Zum Thema →' : 'Go to topic →'}</a></div></div>`).join('');
-  const chips = GLOSS_TOPICS.map(([k, n]) => `<button type="button" class="gl-chip ${GL.topic === k ? 'on' : ''}" data-gt="${k}" aria-pressed="${GL.topic === k}">${esc(L2(n))}</button>`).join('');
+  const gk = k => k === 'tree' ? 'trees' : k;
+  const chip = ([k, n]) => `<button type="button" class="gl-chip ${SUBJ[gk(k)] ? 's s-' + gk(k) : ''} ${GL.topic === k ? 'on' : ''}" data-gt="${k}" aria-pressed="${GL.topic === k}">${skHTML(gk(k))}${esc(L2(n))}</button>`;
+  const T = k => GLOSS_TOPICS.find(t => t[0] === k);
+  const chips = [['all', 'gen'], ['java', 'haskell', 'prolog'], ['hoare', 'tree']].map(g => `<span class="gl-chip-g">${g.map(k => chip(T(k))).join('')}</span>`).join('');
   const cur = root.querySelector('#gl-q');
   if (!cur) {
     root.innerHTML = `<div class="gl-bar"><label class="gl-search"><span class="sr-only">${lang === 'de' ? 'Suchen' : 'Search'}</span><input id="gl-q" type="search" autocomplete="off" spellcheck="false"></label><div class="gl-chips" role="group"></div></div><p class="gl-count small muted" aria-live="polite"></p><div class="gl-list" role="list"></div>`;

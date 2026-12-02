@@ -121,7 +121,7 @@ function renderMock() {
     LX.mock.tasks.forEach((t, k) => { if (mkPartOf(t.id) !== p) return; no++;
       body += taskHTML('mock', t, no - 1).replace(/(id|for|name)="(xt|lx)-/g, '$1="mk$2-'); });
     const pp = done ? `${R.pts[p]} / ${max[p]}` : mkt('pts', { n: max[p] });
-    html += `<section class="mk-part" id="mk-part-${p}"><h2><span>${esc(mkt('part', { n: pi + 1 }))}</span> ${esc(name)}<em>${esc(pp)}</em></h2>${body}</section>`;
+    html += `<section class="mk-part" id="mk-part-${p}"><h2><span>${esc(mkt('part', { n: pi + 1 }))}</span> ${skHTML(p)}${esc(name)}<em>${esc(pp)}</em></h2>${body}</section>`;
   });
   let head;
   if (done) {
@@ -141,7 +141,7 @@ function renderMock() {
       <h2 class="mk-review">${esc(mkt('review'))}</h2>`;
   } else {
     head = `<div class="mk-bar-top"><span class="badge">${esc(mkt('pts', { n: Object.values(max).reduce((a, b) => a + b, 0) }))}</span>${MOCK.ends ? `<span class="kclock"><span id="mk-clock">–</span> ${esc(mkt('left'))}</span>` : ''}
-      <span class="mk-jump">${MK_PARTS.map(([p, n], i) => `<a href="#mock" data-mjump="${p}">${i + 1} · ${esc(n)}</a>`).join('')}</span>
+      <span class="mk-jump">${MK_PARTS.map(([p, n], i) => `<a href="#mock" data-mjump="${p}">${skHTML(p)}${i + 1} · ${esc(n)}</a>`).join('')}</span>
       <button type="button" class="btn primary" data-mact="submit">${esc(mkt('submit'))}</button></div>
       ${mkConfirm ? `<div class="fb info mk-confirm">${esc(mkt('submit_q'))} <span class="row"><button type="button" class="btn primary" data-mact="confirm">${esc(mkt('confirm'))}</button><button type="button" class="btn" data-mact="cancel">${esc(mkt('cancel'))}</button></span></div>` : ''}`;
   }
