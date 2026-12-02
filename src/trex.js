@@ -186,18 +186,17 @@ TEX.push({ id: 'b6', lvl: 2, n: '2.4', topic: 'tree-struct', title: M('Baum aus 
   } });
 
 /* 3.1 Java tracing */
-const JNODE = 'class Node {\n  int key;\n  Node left, right;   // null = kein Kind / no child\n}\n\n';
 const JV = {
-  sum: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  return n.key + f(n.left) + f(n.right);\n}', f: n => n ? n.k + JV.sum.f(n.l) + JV.sum.f(n.r) : 0, how: (n, a, b) => `${n.k} + ${a} + ${b}` },
-  leaves: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  if (n.left == null && n.right == null) return 1;\n  return f(n.left) + f(n.right);\n}', f: n => !n ? 0 : !n.l && !n.r ? 1 : JV.leaves.f(n.l) + JV.leaves.f(n.r), how: (n, a, b) => !n.l && !n.r ? (lang === 'de' ? 'Blatt' : 'leaf') : `${a} + ${b}` },
-  height: { code: 'static int f(Node n) {\n  if (n == null) return -1;\n  return 1 + Math.max(f(n.left), f(n.right));\n}', f: n => tH(n), how: (n, a, b) => `1 + max(${a}, ${b})` },
-  one: { code: 'static int f(Node n) {\n  if (n == null) return 0;\n  int c = 0;\n  if ((n.left == null) != (n.right == null)) c = 1;\n  return c + f(n.left) + f(n.right);\n}', f: n => n ? ((!n.l) !== (!n.r) ? 1 : 0) + JV.one.f(n.l) + JV.one.f(n.r) : 0, how: (n, a, b) => `${(!n.l) !== (!n.r) ? 1 : 0} + ${a} + ${b}` },
-  path: { code: 'static int walk(Node root) {\n  int s = 0;\n  Node c = root;\n  while (c != null) {\n    s = s + c.key;\n    if (c.key % 2 == 0) c = c.left;\n    else c = c.right;\n  }\n  return s;\n}' }
+  sum: { f: n => n ? n.k + JV.sum.f(n.l) + JV.sum.f(n.r) : 0, how: (n, a, b) => `${n.k} + ${a} + ${b}` },
+  leaves: { f: n => !n ? 0 : !n.l && !n.r ? 1 : JV.leaves.f(n.l) + JV.leaves.f(n.r), how: (n, a, b) => !n.l && !n.r ? (lang === 'de' ? 'Blatt' : 'leaf') : `${a} + ${b}` },
+  height: { f: n => tH(n), how: (n, a, b) => `1 + max(${a}, ${b})` },
+  one: { f: n => n ? ((!n.l) !== (!n.r) ? 1 : 0) + JV.one.f(n.l) + JV.one.f(n.r) : 0, how: (n, a, b) => `${(!n.l) !== (!n.r) ? 1 : 0} + ${a} + ${b}` },
+  path: {}
 };
 function jPath(t, even) { const p = []; let c = t; while (c) { p.push(c); c = (c.k % 2 === 0) === even ? c.l : c.r; } return p; }
 TEX.push({ id: 'b7', lvl: 3, n: '3.1', topic: 'tree-prog', title: M('Java: Was berechnet die Methode?', 'Java: what does the method compute?'), src: M('Programmierung, Kap. II.3', 'Programmierung, ch. II.3'),
   gen(R) { const n = rInt(R, 6, 7); return { t: tRandShape(R, rDistinct(R, n, 1, 20)), v: rPick(R, ['sum', 'leaves', 'height', 'one', 'path']) }; },
-  body: I => `<p>${esc(tx(M(`Der Baum unten ist mit der Klasse Node gebaut, root zeigt auf die Wurzel. Was liefert ${I.v === 'path' ? 'walk(root)' : 'f(root)'}?`, `The tree below is built from the class Node; root points to the root. What does ${I.v === 'path' ? 'walk(root)' : 'f(root)'} return?`)))}</p><div class="tex-2">${codeB(JNODE + JV[I.v].code)}${tSVG(I.t)}</div>`,
+  body: I => `<p>${esc(tx(M(`Der Baum unten ist mit der Klasse Node gebaut, root zeigt auf die Wurzel. Was liefert ${I.v === 'path' ? 'walk(root)' : 'f(root)'}?`, `The tree below is built from the class Node; root points to the root. What does ${I.v === 'path' ? 'walk(root)' : 'f(root)'} return?`)))}</p><div class="tex-2">${cmBlock('cm-b7', 'java', JNODE_L.concat(JV_L[I.v]))}${tSVG(I.t)}</div>`,
   fields: () => [{ id: 'v', lab: M('Rückgabewert', 'Return value'), num: 1 }],
   check(I, V) {
     const a = nP(V.v), t = I.t; let exp, tp = null;
@@ -224,10 +223,9 @@ TEX.push({ id: 'b7', lvl: 3, n: '3.1', topic: 'tree-prog', title: M('Java: Was b
 
 /* 3.2 Haskell foldTree */
 const hsTerm = n => n ? `Node ${n.l ? '(' + hsTerm(n.l) + ')' : 'Leaf'} ${n.k} ${n.r ? '(' + hsTerm(n.r) + ')' : 'Leaf'}` : 'Leaf';
-const HSDEF = 'data Tree a = Leaf | Node (Tree a) a (Tree a)\n\nfoldTree :: (b -> a -> b -> b) -> b -> Tree a -> b\nfoldTree f z Leaf         = z\nfoldTree f z (Node l x r) = f (foldTree f z l) x (foldTree f z r)\n\nt :: Tree Int\nt = ';
 TEX.push({ id: 'b8', lvl: 3, n: '3.2', topic: 'tree-prog', title: M('Haskell: foldTree auswerten', 'Haskell: evaluating foldTree'), src: M('Programmierung, Kap. III, Klausurstil', 'Programmierung, ch. III, exam style'),
   gen(R) { const n = rInt(R, 4, 6); return { t: tRandShape(R, rDistinct(R, n, 1, 9)) }; },
-  body: I => `<p>${esc(tx(M('Ein Baum mit Werten in den Knoten und eine Faltung, die jeden Node durch eine Funktion f ersetzt und jedes Leaf durch z.', 'A tree with values in its nodes and a fold that replaces every Node by a function f and every Leaf by z.')))}</p><div class="tex-stack">${codeB(HSDEF + hsTerm(I.t))}${tSVG(I.t)}</div>`,
+  body: I => `<p>${esc(tx(M('Ein Baum mit Werten in den Knoten und eine Faltung, die jeden Node durch eine Funktion f ersetzt und jedes Leaf durch z.', 'A tree with values in its nodes and a fold that replaces every Node by a function f and every Leaf by z.')))}</p><div class="tex-stack">${cmBlock('cm-b8', 'hs', HSDEF_L(hsTerm(I.t)))}${tSVG(I.t)}</div>`,
   fields: () => [{ id: 'a', lab: M('foldTree (\\l x r -> l + x + r) 0 t', 'foldTree (\\l x r -> l + x + r) 0 t'), num: 1, code: 1 }, { id: 'b', lab: M('foldTree (\\l x r -> l ++ [x] ++ r) [] t', 'foldTree (\\l x r -> l ++ [x] ++ r) [] t'), code: 1, phx: '[1,2,3]' }, { id: 'c', lab: M('foldTree (\\l x r -> 1 + max l r) 0 t', 'foldTree (\\l x r -> 1 + max l r) 0 t'), num: 1, code: 1 }, { id: 'd', lab: M('Typ von foldTree (\\l x r -> l ++ [x] ++ r) []', 'Type of foldTree (\\l x r -> l ++ [x] ++ r) []'), code: 1, phx: 'Tree a -> …' }],
   check(I, V) {
     const t = I.t, s = tKeys(tPre(t)).reduce((a, b) => a + b, 0), inl = tKeys(tIn(t)), h = tH(t) + 1, b = lsP(V.b), te = HT.eq(String(V.d || ''), 'Tree a -> [a]');
@@ -253,14 +251,14 @@ TEX.push({ id: 'b8', lvl: 3, n: '3.2', topic: 'tree-prog', title: M('Haskell: fo
 /* 3.3 Prolog predicates on trees */
 const PT1 = 'node(node(nil, 1, nil), 2, node(nil, 3, nil))', PT3 = 'node(node(node(nil, 4, nil), 5, nil), 6, nil)';
 const PV = {
-  summe: { q: M('Schreibe summe(T, S): S ist die Summe aller Zahlen im Baum T.', 'Write summe(T, S): S is the sum of all numbers in the tree T.'), model: 'summe(nil, 0).\nsumme(node(L, X, R), S) :- summe(L, SL), summe(R, SR), S is SL + X + SR.',
+  summe: { q: M('Schreibe summe(T, S): S ist die Summe aller Zahlen im Baum T.', 'Write summe(T, S): S is the sum of all numbers in the tree T.'), model: cmSrc(PV_L.summe),
     tests: [{ q: 'summe(nil, S)', exp: ['S = 0'] }, { q: `summe(${PT1}, S)`, exp: ['S = 6'] }, { q: `summe(${PT3}, S)`, exp: ['S = 15'] }, { q: `summe(${PT1}, 5)`, exp: false }] },
-  anzahl: { q: M('Schreibe anzahl(T, N): N ist die Anzahl der Knoten im Baum T.', 'Write anzahl(T, N): N is the number of nodes in the tree T.'), model: 'anzahl(nil, 0).\nanzahl(node(L, _, R), N) :- anzahl(L, NL), anzahl(R, NR), N is NL + NR + 1.',
+  anzahl: { q: M('Schreibe anzahl(T, N): N ist die Anzahl der Knoten im Baum T.', 'Write anzahl(T, N): N is the number of nodes in the tree T.'), model: cmSrc(PV_L.anzahl),
     tests: [{ q: 'anzahl(nil, N)', exp: ['N = 0'] }, { q: `anzahl(${PT1}, N)`, exp: ['N = 3'] }, { q: `anzahl(node(${PT1}, 9, ${PT3}), N)`, exp: ['N = 7'] }, { q: 'anzahl(node(nil, a, nil), 1)', exp: true }] },
   blaetter: { q: M('Schreibe blaetter(T, N): N ist die Anzahl der Blätter von T. Ein Blatt ist ein Knoten node(nil, X, nil). Jede Anfrage soll genau eine Antwort liefern.', 'Write blaetter(T, N): N is the number of leaves of T. A leaf is a node node(nil, X, nil). Every query should give exactly one answer.'),
-    model: 'blaetter(nil, 0).\nblaetter(node(nil, _, nil), 1).\nblaetter(node(L, _, R), N) :- L \\= nil, blaetter(L, NL), blaetter(R, NR), N is NL + NR.\nblaetter(node(nil, _, R), N) :- R \\= nil, blaetter(R, N).',
+    model: cmSrc(PV_L.blaetter),
     tests: [{ q: 'blaetter(nil, N)', exp: ['N = 0'] }, { q: 'blaetter(node(nil, 5, nil), N)', exp: ['N = 1'] }, { q: `blaetter(${PT1}, N)`, exp: ['N = 2'] }, { q: `blaetter(${PT3}, N)`, exp: ['N = 1'] }] },
-  spiegel: { q: M('Schreibe spiegel(T, S): S ist T gespiegelt, also mit vertauschten linken und rechten Teilbäumen auf allen Ebenen.', 'Write spiegel(T, S): S is T mirrored, i.e. with left and right subtrees swapped on every level.'), model: 'spiegel(nil, nil).\nspiegel(node(L, X, R), node(R2, X, L2)) :- spiegel(L, L2), spiegel(R, R2).',
+  spiegel: { q: M('Schreibe spiegel(T, S): S ist T gespiegelt, also mit vertauschten linken und rechten Teilbäumen auf allen Ebenen.', 'Write spiegel(T, S): S is T mirrored, i.e. with left and right subtrees swapped on every level.'), model: cmSrc(PV_L.spiegel),
     tests: [{ q: 'spiegel(nil, S)', exp: ['S = nil'] }, { q: `spiegel(${PT1}, S)`, exp: ['S = node(node(nil,3,nil),2,node(nil,1,nil))'] }, { q: `spiegel(${PT3}, S)`, exp: ['S = node(nil,6,node(nil,5,node(nil,4,nil)))'] }, { q: 'spiegel(node(nil, 1, nil), node(nil, 1, nil))', exp: true }] }
 };
 TEX.push({ id: 'b9', lvl: 3, n: '3.3', topic: 'tree-prog', title: M('Prolog: Prädikate über Bäume', 'Prolog: predicates on trees'), src: M('Programmierung, Kap. IV', 'Programmierung, ch. IV'),
@@ -286,7 +284,7 @@ TEX.push({ id: 'b9', lvl: 3, n: '3.3', topic: 'tree-prog', title: M('Prolog: Pr�
     return items;
   },
   hint: M('Zwei Fälle wie bei Listen: eine Klausel für nil, eine für node(L, X, R), die das Prädikat für L und R aufruft und die Ergebnisse verbindet.', 'Two cases, as with lists: one clause for nil, one for node(L, X, R) that calls the predicate for L and R and combines the results.'),
-  sol(I) { return { html: `<div class="lxsol"><span class="lab">${esc(lt('solution'))}</span>${codeB(PV[I.v].model)}<p class="small muted">${esc(tx(M('Der Aufbau folgt dem Datentyp: Für jeden Konstruktor (nil, node) gibt es eine Klausel. Der rekursive Aufruf geht nur auf die Teilbäume, deshalb endet er immer.', 'The structure follows the data type: one clause per constructor (nil, node). The recursive call only goes to the subtrees, which is why it always terminates.')))}</p></div>` }; } });
+  sol(I) { return { html: `<div class="lxsol"><span class="lab">${esc(lt('solution'))}</span>${cmBlock('cm-b9', 'pl', PV_L[I.v])}<p class="small muted">${esc(tx(M('Der Aufbau folgt dem Datentyp: Für jeden Konstruktor (nil, node) gibt es eine Klausel. Der rekursive Aufruf geht nur auf die Teilbäume, deshalb endet er immer.', 'The structure follows the data type: one clause per constructor (nil, node). The recursive call only goes to the subtrees, which is why it always terminates.')))}</p></div>` }; } });
 
 /* 4.1 AVL */
 TEX.push({ id: 'b10', lvl: 4, n: '4.1', topic: 'tree-struct', title: M('AVL-Baum: einfügen und rotieren', 'AVL tree: insert and rotate'), src: M('DSAL-Übung', 'DSAL exercise'),

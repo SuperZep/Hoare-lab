@@ -1003,6 +1003,25 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .tex-mc{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .tex-sol{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:12px}.tex-sol>.lab{font-family:var(--display);font-weight:600}
 .tex .rep-link{margin-left:auto}
+
+.cmb{display:grid;gap:6px;min-width:0}
+.cmsw{display:inline-flex;align-items:center;gap:8px;justify-self:start;cursor:pointer;font-family:var(--display);font-size:14px;color:var(--muted);min-height:32px;user-select:none}
+.cmsw input{position:absolute;opacity:0;width:1px;height:1px}
+.cmsw .sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--rule);transition:background .2s;flex:none}
+.cmsw .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.cmsw input:checked+.sw{background:var(--accent)}.cmsw input:checked+.sw::after{transform:translateX(16px)}
+.cmsw input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:2px}
+.cmb.cm-on .cmsw{color:var(--ink)}
+pre.cmc .cl{display:block;min-height:1.2em}
+pre.cmc .cm{display:none;color:var(--muted);font-style:italic;white-space:normal}
+pre.cmc .cl-c{display:none}
+.cmb.cm-on pre.cmc .cl{display:grid;grid-template-columns:var(--cw) minmax(16ch,1fr);column-gap:1ch;align-items:baseline}
+.cmb.cm-on pre.cmc .cl-n{display:block}
+.cmb.cm-on pre.cmc .cm{display:block}
+.cmb.cm-on pre.cmc .cl-c .cc{display:none}.cmb.cm-on pre.cmc .cl-c .cm{grid-column:1/-1}
+.tcode>div:has(.cm-on),.tex-2:has(.cm-on)>.cmb{grid-column:1/-1}
+@media (max-width:760px){.cmb.cm-on pre.cmc .cl{display:block}.cmb.cm-on pre.cmc .cm{padding:0 0 4px calc(var(--in,0ch) + 2ch)}}
+@media (prefers-reduced-motion:reduce){.cmsw .sw,.cmsw .sw::after{transition:none}}
 </style>
 </head>
 <body data-lang="de">
@@ -1688,52 +1707,11 @@ Oma = renate.</pre>
 
   <section class="sec" id="trees-code">
     <div class="sec-h"><span class="num">07</span><h2><span class="de">Derselbe Baum in Java, Haskell und Prolog</span><span class="en">The same tree in Java, Haskell and Prolog</span></h2></div>
-    <p class="prose"><span class="de">Drei Sprachen, eine Idee: Ein Baum ist entweder leer oder ein Knoten mit Wert und zwei Teilbäumen. Jede Funktion auf Bäumen hat deshalb zwei Fälle – genau wie bei Listen. Hier jeweils die Summe aller Werte und das Einfügen in einen Suchbaum.</span><span class="en">Three languages, one idea: a tree is either empty or a node with a value and two subtrees. Every function on trees therefore has two cases – just like with lists. Here, in each language, the sum of all values and inserting into a search tree.</span></p>
+    <p class="prose"><span class="de">Drei Sprachen, eine Idee: Ein Baum ist entweder leer oder ein Knoten mit Wert und zwei Teilbäumen. Jede Funktion auf Bäumen hat deshalb zwei Fälle – genau wie bei Listen. Hier jeweils die Summe aller Werte und das Einfügen in einen Suchbaum. Mit dem Schalter „Kommentare“ blendest du zu jeder Zeile eine Erklärung ein.</span><span class="en">Three languages, one idea: a tree is either empty or a node with a value and two subtrees. Every function on trees therefore has two cases – just like with lists. Here, in each language, the sum of all values and inserting into a search tree. The “Comments” switch shows an explanation for every line.</span></p>
     <div class="tcode">
-      <div><h3>Java</h3>
-<pre class="code">class Node {
-  int key;
-  Node left, right;     <span class="de">// null = kein Kind</span><span class="en">// null = no child</span>
-  Node(int key) { this.key = key; }
-}
-
-static int sum(Node n) {
-  if (n == null) return 0;          <span class="de">// leerer Baum</span><span class="en">// empty tree</span>
-  return n.key + sum(n.left) + sum(n.right);
-}
-
-static Node insert(Node n, int k) {
-  if (n == null) return new Node(k);
-  if (k &lt; n.key) n.left = insert(n.left, k);
-  else if (k &gt; n.key) n.right = insert(n.right, k);
-  return n;
-}</pre></div>
-      <div><h3>Haskell</h3>
-<pre class="code">data Tree a = Leaf | Node (Tree a) a (Tree a)
-
-sumTree :: Num a =&gt; Tree a -&gt; a
-sumTree Leaf         = 0
-sumTree (Node l x r) = sumTree l + x + sumTree r
-
-insert :: Ord a =&gt; a -&gt; Tree a -&gt; Tree a
-insert k Leaf = Node Leaf k Leaf
-insert k t@(Node l x r)
-  | k &lt; x     = Node (insert k l) x r
-  | k &gt; x     = Node l x (insert k r)
-  | otherwise = t</pre></div>
-      <div><h3>Prolog</h3>
-<pre class="code"><span class="de">% nil = leerer Baum, node(L, X, R) = Knoten</span><span class="en">% nil = empty tree, node(L, X, R) = node</span>
-summe(nil, 0).
-summe(node(L, X, R), S) :-
-    summe(L, SL), summe(R, SR),
-    S is SL + X + SR.
-
-einf(K, nil, node(nil, K, nil)).
-einf(K, node(L, X, R), node(L1, X, R)) :-
-    K &lt; X, einf(K, L, L1).
-einf(K, node(L, X, R), node(L, X, R1)) :-
-    K &gt; X, einf(K, R, R1).
-einf(K, node(L, K, R), node(L, K, R)).</pre></div>
+      <div><h3>Java</h3><div id="tr-code-java"></div></div>
+      <div><h3>Haskell</h3><div id="tr-code-hs"></div></div>
+      <div><h3>Prolog</h3><div id="tr-code-pl"></div></div>
     </div>
     <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
   </section>

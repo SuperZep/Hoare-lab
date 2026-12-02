@@ -396,7 +396,7 @@ function hpRun(act, val) {
 
 /* ---------- render + events ---------- */
 function renderTrees() {
-  trCalc(); trExpr(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
+  trCalc(); trExpr(); trCode(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
   try { renderTrEx(); } catch (e) { console.error(e); }
 }
 function initTrees() {
@@ -421,6 +421,7 @@ function initTrees() {
     const xi = e.target.closest('[data-xf]'); if (xi && xi.tagName === 'INPUT') { e.preventDefault(); const card = xi.closest('[data-tex]'); card.querySelector('[data-xa="check"]')?.click(); }
   });
   view.addEventListener('change', e => {
+    if (cmToggle(e)) return;
     const s = e.target.closest('[data-tw]'); if (s) { TRS.walk[s.dataset.tw] = s.value; trWalk(); view.querySelector(`[data-tw="${s.dataset.tw}"]`)?.focus(); return; }
     trExInput(e);
   });
