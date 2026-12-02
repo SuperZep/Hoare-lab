@@ -390,12 +390,39 @@ function ttCpu() { // makeMove() for Min: first successor with the smallest scor
   HWG.b = best; HWG.turn = 'o';
 }
 
+
+/* ---------- the user's own PDF of the sheet: shown locally, remembered on this device (IndexedDB), never uploaded ---------- */
+const HWPDF = { url: null, name: '', page: 1, loaded: false };
+const HWDB = { name: 'hoarelab-files', store: 'f', key: 'blatt6' };
+function hwDb() { return new Promise((res, rej) => { try { const r = indexedDB.open(HWDB.name, 1); r.onupgradeneeded = () => r.result.createObjectStore(HWDB.store); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+async function hwDbPut(v) { try { const db = await hwDb(); await new Promise((res, rej) => { const t = db.transaction(HWDB.store, 'readwrite'); v ? t.objectStore(HWDB.store).put(v, HWDB.key) : t.objectStore(HWDB.store).delete(HWDB.key); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) {} }
+async function hwDbGet() { try { const db = await hwDb(); return await new Promise(res => { const r = db.transaction(HWDB.store).objectStore(HWDB.store).get(HWDB.key); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch (e) { return null; } }
+function hwPdfSet(blob, name, save) {
+  if (HWPDF.url) URL.revokeObjectURL(HWPDF.url);
+  HWPDF.url = blob ? URL.createObjectURL(blob) : null; HWPDF.name = blob ? name : ''; HWPDF.page = 1;
+  if (save) hwDbPut(blob ? { blob, name } : null);
+  hwPdf();
+}
+function hwPdf() {
+  const el = document.getElementById('hw-pdf'); if (!el) return;
+  const de = lang === 'de';
+  if (!HWPDF.url) {
+    el.innerHTML = `<label class="hw-drop" data-hwdrop><input type="file" accept="application/pdf,.pdf" data-hwfile><b>${esc(de ? 'PDF auswählen oder hierher ziehen' : 'Choose a PDF or drop it here')}</b><span class="small muted">${esc(de ? 'z. B. Blatt06-Hausaufgaben.pdf aus dem Moodle-Lernraum' : 'e.g. Blatt06-Hausaufgaben.pdf from the Moodle course')}</span></label>`;
+    return;
+  }
+  el.innerHTML = `<div class="hw-pdf-bar"><span class="mono small">${esc(HWPDF.name)}</span><span class="small muted">· ${esc(de ? 'Seite' : 'page')} ${HWPDF.page}</span><a class="btn ghost" href="${HWPDF.url}#page=${HWPDF.page}" target="_blank" rel="noopener">${esc(de ? 'In neuem Tab öffnen' : 'Open in a new tab')}</a><button type="button" class="btn ghost" data-hwpdfrm>${esc(de ? 'Von diesem Gerät entfernen' : 'Remove from this device')}</button></div>
+    <iframe class="hw-pdf-frame" src="${HWPDF.url}#page=${HWPDF.page}" title="${esc(de ? 'Originalblatt' : 'Original sheet')}"></iframe>
+    <p class="small muted">${esc(de ? 'Wird das PDF hier nicht angezeigt (manche Browser und eingebettete Ansichten blockieren das), öffne es im neuen Tab.' : 'If the PDF is not shown here (some browsers and embedded views block it), open it in a new tab.')}</p>`;
+}
+async function hwPdfLoad() { if (HWPDF.loaded) return; HWPDF.loaded = true; const v = await hwDbGet(); if (v && v.blob) hwPdfSet(v.blob, v.name, false); }
+function hwPdfFile(f) { if (!f) return; if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return; hwPdfSet(f, f.name, true); }
+
 /* ---------- render + events ---------- */
 function renderHW() {
   document.querySelectorAll('[data-hwsol]').forEach(el => { el.innerHTML = hwSol(el.dataset.hwsol); });
   document.querySelectorAll('[data-hwcode]').forEach(el => { el.innerHTML = hcode(el.dataset.hwcode, el.dataset.hwcode); });
   const t = document.getElementById('hw-table'); if (t) t.innerHTML = hwTable();
-  hwCalc(); hwFig(); hwGame();
+  hwCalc(); hwFig(); hwGame(); hwPdf(); hwPdfLoad();
 }
 function initHW() {
   const v = document.getElementById('view-homework'); if (!v) return;
@@ -411,13 +438,19 @@ function initHW() {
     const md = e.target.closest('[data-hwmode]'); if (md) { v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.mode = md.dataset.hwmode; HWB.out = null; hwCalc(); return; }
     const f = e.target.closest('[data-hwf]'); if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
     const tt = e.target.closest('[data-tt]'); if (tt) { const c = HWG.b.split(''); c[+tt.dataset.tt] = 'O'; HWG.b = c.join(''); HWG.turn = 'x'; hwGame(); setTimeout(() => { if (ttWin(HWG.b) === ' ' && HWG.b.includes(' ')) ttCpu(); else HWG.turn = 'o'; hwGame(); document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); }, 350); return; }
+    const og = e.target.closest('[data-hwpage]'); if (og) { const box = document.getElementById('hw-pdf-box'); if (HWPDF.url) { HWPDF.page = +og.dataset.hwpage; hwPdf(); } box?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); if (!HWPDF.url) box?.querySelector('[data-hwfile]')?.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-hwpdfrm]')) { hwPdfSet(null, '', true); return; }
     const nw = e.target.closest('[data-ttnew]'); if (nw) { HWG.b = '         '; HWG.turn = 'o'; if (nw.dataset.ttnew === 'x') ttCpu(); hwGame(); return; }
   });
   v.addEventListener('change', e => {
     if (cmToggle(e)) return;
+    if (e.target.closest('[data-hwfile]')) { hwPdfFile(e.target.files && e.target.files[0]); return; }
     if (e.target.closest('[data-hwguard]')) { HWB.guard = e.target.checked; v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.out = null; hwCalc(); return; }
     if (e.target.closest('[data-tthint]')) { HWG.hints = e.target.checked; hwGame(); document.querySelector('[data-tthint]')?.focus(); }
   });
+  v.addEventListener('dragover', e => { const d = e.target.closest('[data-hwdrop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+  v.addEventListener('dragleave', e => { const d = e.target.closest('[data-hwdrop]'); if (d) d.classList.remove('over'); });
+  v.addEventListener('drop', e => { const d = e.target.closest('[data-hwdrop]'); if (d) { e.preventDefault(); hwPdfFile(e.dataTransfer.files && e.dataTransfer.files[0]); } });
   v.addEventListener('input', e => { const i = e.target.closest('[data-hwin]'); if (i) HWA.vals[i.dataset.hwin] = i.value; });
   v.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-hwb]')) { e.preventDefault(); v.querySelector('[data-hwa="run"]').click(); } });
 }
