@@ -1188,6 +1188,40 @@ pre.cmc .cl-c{display:none}
 :root[data-theme="dark"]{--spark:#FFD45C}
 @media (prefers-reduced-motion:reduce){.spark i{animation:none;opacity:.9;transform:none}.spark i:nth-child(2),.spark i:nth-child(3){opacity:.55}.is-new::after{animation:none;display:none}}
 .chip.is-new{padding-right:20px}
+
+/* ===== Java on trees: memory diagram and writing exercises ===== */
+.tex{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}.tex>*{min-width:0}.tp{grid-template-columns:minmax(0,1fr)}.tp>*{min-width:0}.tex-sol{grid-template-columns:minmax(0,1fr)}.tex-sol>*{min-width:0}.tex .lxsol,.tex pre{max-width:100%}.tex pre{overflow-x:auto}
+.tj-blk{display:grid;gap:10px;margin-top:8px;min-width:0}.tj-blk h3{font-size:18px}
+.tj-mem .mbox rect:first-child{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.tj-mem .mbox.cur rect:first-child{stroke:var(--accent);stroke-width:3;fill:var(--accent-soft)}
+.tj-mem .mbox.new rect:first-child{stroke:var(--ok);stroke-dasharray:5 3;fill:var(--ok-soft)}
+.tj-mem .mbox.lost{opacity:.55}.tj-mem .mbox.lost rect:first-child{stroke:var(--bad);stroke-dasharray:5 3;fill:var(--bad-soft)}
+.tj-mem .msep{stroke:var(--ink);stroke-width:1.2;opacity:.5}
+.tj-mem .mf{fill:transparent}.tj-mem .mf.hl{fill:color-mix(in srgb,var(--c-java) 22%,transparent)}
+.tj-mem .mkey{font-family:var(--mono);font-size:15px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.tj-mem .mdot{fill:var(--ink)}.tj-mem .mnull{stroke:var(--muted);stroke-width:1.5}
+.tj-mem .marr{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.8}.tj-mem .marr.hl{stroke:var(--c-java);stroke-width:2.6;opacity:1}.tj-mem .marrh{fill:var(--ink)}
+.tj-mem .mvar{font-family:var(--mono);font-size:12px;font-weight:700;fill:var(--accent);text-anchor:middle}
+.tj-mem .mtag{font-family:var(--display);font-size:11px;text-anchor:middle}.tj-mem .mtag.new{fill:var(--ok)}.tj-mem .mtag.lost{fill:var(--bad)}
+.tj-mem{overflow-x:auto}@media (max-width:640px){.tj-mem svg.tv{min-width:540px}}
+.tv .tnil.cur{fill:var(--accent);opacity:1}
+pre.tj-cloze{line-height:2;white-space:pre-wrap}
+.tj-gap{font-family:var(--mono);font-size:14px;padding:1px 6px;border:1.5px solid var(--accent);border-radius:6px;background:var(--paper);color:var(--ink);min-width:3ch}
+.tj-gap.yes{border-color:var(--ok);background:var(--ok-soft)}.tj-gap.no{border-color:var(--bad);background:var(--bad-soft)}
+.tj-par{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:par}
+.tj-par li{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:4px 6px 4px 10px;min-width:0}
+.tj-par li code{white-space:pre-wrap;font-size:13.5px;min-width:0;flex:1;background:none}
+@media (max-width:560px){.tj-par li{flex-wrap:wrap;padding:6px 8px}.tj-par li code{flex-basis:100%;font-size:13px}.tj-par-b{margin-left:auto}}
+.tj-par li.out{opacity:.5;border-style:dashed}.tj-par li.out code{text-decoration:line-through}
+.tj-par-b{display:flex;gap:4px;flex:none}.tj-par-b .btn{min-width:38px;min-height:36px;padding:2px 8px}.tj-par-b .btn.on{background:var(--bad-soft);border-color:var(--bad)}
+.tj-bug{display:grid;gap:2px;background:var(--code-bg);border-radius:10px;padding:8px;overflow-x:auto}
+.tj-bl{display:flex;align-items:center;gap:10px;padding:4px 8px;border-radius:6px;cursor:pointer;border:1.5px solid transparent}
+.tj-bl input{position:absolute;opacity:0;width:1px;height:1px}
+.tj-bl .ln{font-family:var(--mono);font-size:12px;color:var(--muted);width:1.6em;text-align:right;flex:none}
+.tj-bl code{white-space:pre-wrap;font-size:13.5px;background:none}
+.tj-bl:hover{background:var(--paper)}.tj-bl:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.tj-bl:has(input:focus-visible){outline:2px solid var(--accent)}
+.tj-bug .tj-bl.is-bug{border-color:var(--ok);background:var(--ok-soft)}.tj-bug .tj-bl.no{border-color:var(--bad);background:var(--bad-soft)}
 </style>
 </head>
 <body data-lang="de">
@@ -1891,6 +1925,12 @@ Oma = renate.</pre>
       <div><h3><i class="sk s-haskell" aria-hidden="true"></i> Haskell</h3><div id="tr-code-hs"></div></div>
       <div><h3><i class="sk s-prolog" aria-hidden="true"></i> Prolog</h3><div id="tr-code-pl"></div></div>
     </div>
+    <div class="tj-blk"><h3><span class="de">Java Schritt für Schritt: sum auf einem Beispielbaum</span><span class="en">Java step by step: sum on an example tree</span></h3>
+      <p class="small muted"><span class="de">Die aktive Zeile, die wartenden Aufrufe und der Baum laufen gemeinsam. Achte darauf, dass jeder Knoten erst fertig ist, wenn beide Teilbäume ihr Ergebnis geliefert haben – auch die leeren (die kleinen Quadrate).</span><span class="en">The active line, the waiting calls and the tree run together. Note that every node is only finished once both subtrees have returned their result – the empty ones too (the small squares).</span></p>
+      <div id="tr-sum"></div></div>
+    <div class="tj-blk"><h3><span class="de">Was im Speicher passiert: Verweise statt Linien</span><span class="en">What happens in memory: references instead of lines</span></h3>
+      <p class="small muted"><span class="de">Im Bild oben sind die Linien eigentlich Verweise: Jedes Node-Objekt hat zwei Felder left und right, die auf ein anderes Objekt zeigen – oder null sind. Hier läuft insert mit diesen Kästchen und Pfeilen. Schalte auf die fehlerhafte Version um und sieh, warum es n.left = insert(n.left, k) heißen muss.</span><span class="en">In the picture above, the lines are really references: every Node object has two fields, left and right, which point to another object – or are null. Here insert runs with these boxes and arrows. Switch to the faulty version and see why it has to be n.left = insert(n.left, k).</span></p>
+      <div id="tr-mem"></div></div>
     <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
   </section>
 

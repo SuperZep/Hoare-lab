@@ -210,15 +210,9 @@ TEX.push({ id: 'b7', lvl: 3, n: '3.1', topic: 'tree-prog', title: M('Java: Was b
   },
   hint: I => I.v === 'path' ? M('Gehe die Schleife Durchlauf für Durchlauf durch und schreibe s und c in eine Tabelle.', 'Go through the loop iteration by iteration and write s and c into a table.') : M('Rechne von unten nach oben: Zuerst f für die Blätter (dort ist f(null) bekannt), dann für ihre Elternknoten und so weiter bis zur Wurzel.', 'Compute from the bottom up: first f for the leaves (where f(null) is known), then for their parents, and so on up to the root.'),
   sol(I) {
-    const t = I.t;
-    if (I.v === 'path') { const p = jPath(t, true); let s = 0; return { steps: p.map((n, i) => { s += n.k; return { t, hl: pathHL(p.slice(0, i + 1).map(x => x.k), { [n.k]: 'cur' }), msg: M(`c = ${n.k}: s = ${s}. ${n.k} ist ${n.k % 2 === 0 ? 'gerade → links' : 'ungerade → rechts'}${(n.k % 2 === 0 ? n.l : n.r) ? '.' : ', dort ist null: Die Schleife endet.'}`, `c = ${n.k}: s = ${s}. ${n.k} is ${n.k % 2 === 0 ? 'even → left' : 'odd → right'}${(n.k % 2 === 0 ? n.l : n.r) ? '.' : '; there is null: the loop ends.'}`) }; }).concat([{ t, hl: pathHL(p.map(x => x.k)), msg: M(`Ergebnis: ${s}`, `Result: ${s}`) }]) }; }
-    const J = JV[I.v], lab = {}, steps = [], base = I.v === 'height' ? -1 : 0;
-    for (const n of tPost(t)) {
-      const a = n.l ? J.f(n.l) : base, b = n.r ? J.f(n.r) : base, v = J.f(n); lab[n.k] = String(v);
-      steps.push({ t, hl: Object.assign(Object.fromEntries(Object.keys(lab).map(k => [k, 'vis'])), { [n.k]: 'cur' }), lab: { ...lab }, msg: M(`f(${n.k}) = ${J.how(n, a, b)} = ${v}${!n.l || !n.r ? ` (f(null) = ${base})` : ''}`, `f(${n.k}) = ${J.how(n, a, b)} = ${v}${!n.l || !n.r ? ` (f(null) = ${base})` : ''}`) });
-    }
-    steps.push({ t, hl: { [t.k]: 'new' }, lab, msg: M(`Die Rekursion liefert die Werte von unten nach oben (wie eine Postorder). f(root) = ${J.f(t)}.`, `The recursion delivers the values from the bottom up (like a post-order). f(root) = ${J.f(t)}.`) });
-    return { steps };
+    const key = 'tj-b7-' + I.v + '-' + tKeys(tPre(I.t)).join('.') + '-' + lang;
+    if (!I._anim || I._anim.key !== key) I._anim = { key, spec: tjRec(I.t, I.v, 'f') };
+    return { html: `<p class="small muted">${esc(tx(M('Links läuft der Code Zeile für Zeile, rechts siehst du, welche Aufrufe gerade warten. Im Baum ist der aktive Knoten kräftig, wartende sind hell markiert, fertige tragen ihr Ergebnis. Die kleinen Quadrate sind die null-Teilbäume.', 'On the left the code runs line by line, on the right you see which calls are waiting. In the tree the active node is strong, waiting ones are lightly marked, finished ones carry their result. The small squares are the null subtrees.')))}</p>${tpHTML(key, I._anim.spec)}` };
   } });
 
 /* 3.2 Haskell foldTree */
@@ -436,7 +430,7 @@ function txCardHTML(def) {
   const ans = fields.map(f => s.vals[f.id]).filter(Boolean).join(' | ');
   return `<article class="xt tex" data-tex="${def.id}" id="tex-${def.id}">
     <div class="xt-h"><span class="xt-n">${def.n}</span><h3>${esc(tx(def.title))}</h3><span class="tex-src">${esc(tx(def.src))}</span>${badge}</div>
-    ${def.body(I)}
+    ${def.body(I, s)}
     <div class="lxfields">${fields.map(f => txFieldHTML(def, f, s, res)).join('')}</div>
     <div class="row"><button type="button" class="btn primary" data-xa="check">${esc(def.id === 'b9' ? lt('run_tests') : txt('check'))}</button><button type="button" class="btn" data-xa="hint" aria-pressed="${!!s.hint}">${esc(txt('hint'))}</button><button type="button" class="btn" data-xa="sol" aria-expanded="${!!s.sol}">${esc(s.sol ? txt('solhide') : txt('sol'))}</button><button type="button" class="btn ghost" data-xa="new">↻ ${esc(txt('fresh'))}</button>${reportLink({ area: 'Bäume', id: def.id + '#' + X.seed, name: tx(def.title), answer: ans })}</div>
     ${hint}${sol}
@@ -452,6 +446,7 @@ function txRerender(id, focusSel) {
   if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
 }
 function trExClick(e) {
+  const pb = e.target.closest('[data-xpar]'); if (pb) { tjParClick(pb); return; }
   const b = e.target.closest('[data-xa]'); if (!b) return;
   const card = b.closest('[data-tex]'), id = card.dataset.tex, def = txDef(id), s = txSt(id), a = b.dataset.xa;
   if (a === 'check') {

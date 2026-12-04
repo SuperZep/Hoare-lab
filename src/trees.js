@@ -60,9 +60,9 @@ function tSVG(root, o = {}) {
   const pos = new Map(), nils = []; let i = 0, maxD = 0;
   const walk = (n, d) => {
     maxD = Math.max(maxD, d);
-    if (n.l) walk(n.l, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1 });
+    if (n.l) walk(n.l, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1, side: 'l' });
     pos.set(n, { x: i++, d });
-    if (n.r) walk(n.r, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1 });
+    if (n.r) walk(n.r, d + 1); else if (nil) nils.push({ p: n, x: i++, d: d + 1, side: 'r' });
   };
   walk(root, 0);
   if (nil) maxD++;
@@ -74,7 +74,7 @@ function tSVG(root, o = {}) {
   for (const [n, p] of pos) {
     for (const c of [n.l, n.r]) if (c) { const q = pos.get(c); edges += `<line class="te ${o.ecls ? o.ecls(n, c) : ''}" x1="${X(p.x)}" y1="${Y(p.d)}" x2="${X(q.x)}" y2="${Y(q.d)}"/>`; }
   }
-  for (const nl of nils) { const p = pos.get(nl.p); edges += `<line class="te nil" x1="${X(p.x)}" y1="${Y(p.d)}" x2="${X(nl.x)}" y2="${Y(nl.d) - 6}"/>`; nodes += `<rect class="tnil" x="${X(nl.x) - 6}" y="${Y(nl.d) - 6}" width="12" height="12" rx="2"/>`; }
+  for (const nl of nils) { const p = pos.get(nl.p); edges += `<line class="te nil" x1="${X(p.x)}" y1="${Y(p.d)}" x2="${X(nl.x)}" y2="${Y(nl.d) - 6}"/>`; nodes += `<rect class="tnil ${o.nilCls ? o.nilCls(nl.p, nl.side) || '' : ''}" x="${X(nl.x) - 6}" y="${Y(nl.d) - 6}" width="12" height="12" rx="2"/>`; }
   for (const [n, p] of pos) {
     const id = tId(n), c = cls(n) || '', txt = String(o.text ? o.text(n) : n.k), L = lab ? lab(n) : null;
     const fs = txt.length > 2 ? ' style="font-size:12px"' : '';
@@ -403,7 +403,7 @@ function hpRun(act, val) {
 
 /* ---------- render + events ---------- */
 function renderTrees() {
-  trCalc(); trExpr(); trCode(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
+  trCalc(); trExpr(); trCode(); trSumAnim(); trMem(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
   try { renderTrEx(); } catch (e) { console.error(e); }
 }
 function initTrees() {
@@ -412,6 +412,7 @@ function initTrees() {
     if (stepClick(e)) return;
     const tc = e.target.closest('[data-tcn]'); if (tc) { TRS.calc = +tc.dataset.tcn; trCalc(); return; }
     const tk = e.target.closest('#tr-words [data-tk]'); if (tk) { TRS.words.sel = TRS.words.sel === tk.dataset.tk ? null : tk.dataset.tk; trWords(); document.querySelector(`#tr-words [data-tk="${tk.dataset.tk}"]`)?.focus({ preventScroll: true }); return; }
+    const tb = e.target.closest('[data-tjbug]'); if (tb) { TJM.bug = tb.dataset.tjbug === '1'; trMem(); document.querySelector(`[data-tjbug="${tb.dataset.tjbug}"]`)?.focus(); return; }
     if (e.target.closest('[data-tw-new]')) { TRS.walk.seed = newSeed(); trWalk(); return; }
     const pg = e.target.closest('[data-pg]');
     if (pg) { const box = pg.closest('[id^="tr-"]'), scope = box.id.slice(3), inp = box.querySelector('[data-pgin]'); TRS[scope].inp = inp ? inp.value : ''; pgRun(scope, pg.dataset.pg, inp ? inp.value : ''); if (!TRS[scope].err && ['ins', 'del', 'find'].includes(pg.dataset.pg)) TRS[scope].inp = ''; trPlay(scope); box.querySelector(`[data-pg="${pg.dataset.pg}"]`)?.focus({ preventScroll: true }); return; }
@@ -429,6 +430,7 @@ function initTrees() {
   });
   view.addEventListener('change', e => {
     if (cmToggle(e)) return;
+    if (e.target.closest('[data-tjkey]')) { TJM.key = +e.target.value; trMem(); document.querySelector('[data-tjkey]')?.focus(); return; }
     const s = e.target.closest('[data-tw]'); if (s) { TRS.walk[s.dataset.tw] = s.value; trWalk(); view.querySelector(`[data-tw="${s.dataset.tw}"]`)?.focus(); return; }
     trExInput(e);
   });
