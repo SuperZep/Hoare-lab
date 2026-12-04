@@ -3,7 +3,7 @@
    (Leitner boxes: 1, 3, 7, 14 days). A streak counts consecutive days. */
 const DT = {
   de: {
-    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation',
+    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation', t_jtree: 'Bäume · Java-Methode verfolgen', jtree_q: 'Was liefert {f} für diesen Baum?',
     check: 'Prüfen', next: 'Weiter', retry: 'Nochmal versuchen', reveal: 'Lösung zeigen', finish: 'Runde abschließen',
     right: 'Richtig.', wrong: 'Noch nicht.', revealed: 'Lösung', review: 'Wiederholung',
     syntax: 'Die Formel ist nicht lesbar. Schreibe zum Beispiel x + 2 > 5 && y >= 0.', unknown: 'Unbekannte Variable: {v}. Erlaubt sind x und y.',
@@ -45,7 +45,7 @@ const DT = {
     wd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], today: 'heute'
   },
   en: {
-    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification',
+    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification', t_jtree: 'Trees · tracing a Java method', jtree_q: 'What does {f} return for this tree?',
     check: 'Check', next: 'Next', retry: 'Try again', reveal: 'Show solution', finish: 'Finish round',
     right: 'Correct.', wrong: 'Not yet.', revealed: 'Solution', review: 'Review',
     syntax: 'The formula cannot be read. Write, for example, x + 2 > 5 && y >= 0.', unknown: 'Unknown variable: {v}. Only x and y are allowed.',
@@ -253,6 +253,32 @@ function genJava(seed) {
   };
 }
 
+/* ---------- generator 6: Java methods on trees (same code and animation as the trees page) ---------- */
+function genJtree(seed) {
+  const r = dRng(seed), R = () => r(), v = dPick(r, ['sum', 'leaves', 'height', 'one', 'path']);
+  const t = tRandShape(R, rDistinct(R, dInt(r, 5, 7), 1, 20)), spec = tjRec(t, v, 'f'), ans = spec.result;
+  const all = tPre(t), leaf = all.filter(n => !n.l && !n.r), two = all.filter(n => n.l && n.r);
+  let alts = [];
+  if (v === 'sum') alts = [[leaf.reduce((a, n) => a + n.k, 0), 'jt_sum_leaves']];
+  if (v === 'leaves') alts = [[all.length, 'jt_leaves_all']];
+  if (v === 'height') alts = [[ans + 1, 'jt_nodes']];
+  if (v === 'one') alts = [[leaf.length, 'jt_one_leaf'], [two.length, 'jt_one_two']];
+  if (v === 'path') { let s = 0, c = t; while (c) { s += c.k; c = c.k % 2 === 0 ? c.r : c.l; } alts = [[all.reduce((a, n) => a + n.k, 0), 'jt_path_all'], [s, 'jt_path_dir']]; }
+  const call = v === 'path' ? 'pfad(wurzel)' : 'f(wurzel)';
+  const code = ['class Knoten { int wert; Knoten links, rechts; }', '', ...spec.code].join('\n');
+  const how = { sum: TJN('f addiert alle Werte: Jeder Knoten liefert n.wert + f(links) + f(rechts).', 'f adds all values: every node returns n.wert + f(left) + f(right).'),
+    leaves: TJN('f zählt die Blätter: 1 für einen Knoten ohne Kinder, sonst die Summe beider Seiten.', 'f counts the leaves: 1 for a node without children, otherwise the sum of both sides.'),
+    height: TJN('f ist die Höhe in Kanten: der leere Baum −1, ein Blatt 0, sonst 1 + das Maximum.', 'f is the height in edges: the empty tree −1, a leaf 0, otherwise 1 + the maximum.'),
+    one: TJN('f zählt die Knoten mit genau einem Kind.', 'f counts the nodes with exactly one child.'),
+    path: TJN('pfad folgt einem Weg: gerade → links, ungerade → rechts, und addiert die Werte darauf.', 'pfad follows one path: even → left, odd → right, adding the values on it.') }[v];
+  return {
+    topic: 'jtree', link: '#trees-code', kind: 'num', answer: ans, alts,
+    body() { return `<p>${esc(dt('jtree_q', { f: call }))}</p><div class="dl-jt"><pre class="code">${esc(code)}</pre>${tSVG(t)}</div>`; },
+    check(vv) { const g = (vv.a || '').trim().replace(/[−–]/g, '-'); if (!/^-?\d+$/.test(g)) return { err: '' }; if (+g === ans) return { ok: true }; const al = alts.find(x => x[0] === +g && x[0] !== ans); return { ok: false, tip: al ? { k: al[1], rep: al[2] } : null }; },
+    solution() { return `<p><b class="mono">${esc(call)} = ${ans}</b>. ${esc(dL(how))}</p>${tpHTML('dt-' + seed + '-' + lang, spec)}`; }
+  };
+}
+
 /* ---------- generator 4: Haskell types ---------- */
 const HPOOL = [
   ['\\x y -> x', 'a -> b -> a', { de: 'Zwei Argumente beliebigen Typs; zurück kommt das erste.', en: 'Two arguments of arbitrary type; the first is returned.' }],
@@ -352,8 +378,8 @@ function genUnify(seed) {
   };
 }
 
-const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify };
-const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify'];
+const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify, jtree: genJtree };
+const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify', 'jtree']; // append only: the transfer code stores indices
 const DITEMS = {};
 function dItem(it) { const k = it.g + ':' + it.s; return DITEMS[k] || (DITEMS[k] = DGEN[it.g](it.s)); }
 
@@ -395,7 +421,7 @@ function dStartFocus(g) {
   DC = { v: {}, fb: null, shown: false }; dSave();
 }
 /* topics: follow the week plan (only what the lecture has covered) or a manual choice (DS.topics) */
-function dIntro(g) { const i = WEEKS.findIndex(w => w.daily === g); return i < 0 ? { i: 0, n: 1 } : { i, n: WEEKS[i].n }; }
+function dIntro(g) { const i = WEEKS.findIndex(w => w.daily === g || (w.daily2 || []).includes(g)); return i < 0 ? { i: 0, n: 1 } : { i, n: WEEKS[i].n }; }
 function dPlanInfo() { let cur = -1; try { cur = wCurrent().i; } catch (e) {} return cur; }
 function dAllowed() {
   if (Array.isArray(DS.topics) && DS.topics.length) return DTOPICS.filter(g => DS.topics.includes(g));
@@ -641,12 +667,12 @@ function dTopicsHTML() {
   const wn = cur >= 0 && WEEKS[cur] ? (WEEKS[cur].n || null) : null;
   const sum = own ? dt('top_sum_own') : wn ? dt('top_sum_plan', { n: wn }) : al.length === DTOPICS.length ? dt('top_sum_all') : dt('top_sum_plan', { n: '–' });
   const names = al.map(g => dt('t_' + g).split(' · ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog' };
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees' };
   const chip = g => {
     const on = al.includes(g), intro = dIntro(g), locked = !own && !on;
     return `<button type="button" class="dl-top s-${DSUBJ[g]} ${on ? 'on' : ''}" data-dtop="${g}" aria-pressed="${on}" ${own ? '' : 'disabled'}><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${locked ? `<em>${esc(dt('top_from', { n: intro.n }))}</em>` : ''}</button>`;
   };
-  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
+  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
   return `<details class="dl-topics" ${DTOPEN ? 'open' : ''}><summary><b>${esc(dt('top_l'))}:</b> ${esc(names)} <span class="muted">· ${esc(sum)}</span></summary>
     <div class="dl-top-body">
       <div class="dl-seg" role="radiogroup" aria-label="${esc(dt('top_l'))}">

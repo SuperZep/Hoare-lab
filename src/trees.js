@@ -403,7 +403,7 @@ function hpRun(act, val) {
 
 /* ---------- render + events ---------- */
 function renderTrees() {
-  trCalc(); trExpr(); trCode(); trSumAnim(); trMem(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
+  trCalc(); trExpr(); trCode(); trRezept(); trSumAnim(); trMem(); trSeries(); trWords(); trWalk(); trPlay('bst'); trPlay('avl'); trHeap();
   try { renderTrEx(); } catch (e) { console.error(e); }
 }
 function initTrees() {
@@ -412,6 +412,9 @@ function initTrees() {
     if (stepClick(e)) return;
     const tc = e.target.closest('[data-tcn]'); if (tc) { TRS.calc = +tc.dataset.tcn; trCalc(); return; }
     const tk = e.target.closest('#tr-words [data-tk]'); if (tk) { TRS.words.sel = TRS.words.sel === tk.dataset.tk ? null : tk.dataset.tk; trWords(); document.querySelector(`#tr-words [data-tk="${tk.dataset.tk}"]`)?.focus({ preventScroll: true }); return; }
+    const rzf = e.target.closest('[data-rzf]'); if (rzf) { TJM.rz.f = TJM.rz.f === rzf.dataset.rzf ? null : rzf.dataset.rzf; trRezept(); document.querySelector(`[data-rzf="${rzf.dataset.rzf}"]`)?.focus(); return; }
+    if (e.target.closest('[data-rza="test"]')) { tjRzTest(); trRezept(); document.querySelector('[data-rza="test"]')?.focus(); return; }
+    const tsr = e.target.closest('[data-tjser]'); if (tsr) { TJM.ser = tsr.dataset.tjser; trSeries(); document.querySelector(`[data-tjser="${TJM.ser}"]`)?.focus(); return; }
     const tb = e.target.closest('[data-tjbug]'); if (tb) { TJM.bug = tb.dataset.tjbug === '1'; trMem(); document.querySelector(`[data-tjbug="${tb.dataset.tjbug}"]`)?.focus(); return; }
     if (e.target.closest('[data-tw-new]')) { TRS.walk.seed = newSeed(); trWalk(); return; }
     const pg = e.target.closest('[data-pg]');
@@ -430,7 +433,8 @@ function initTrees() {
   });
   view.addEventListener('change', e => {
     if (cmToggle(e)) return;
-    if (e.target.closest('[data-tjkey]')) { TJM.key = +e.target.value; trMem(); document.querySelector('[data-tjkey]')?.focus(); return; }
+    const rzb = e.target.closest('[data-rzb]'); if (rzb) { const k = rzb.dataset.rzb; if (k === 'task') TJM.rz = { task: rzb.value, base: '', own: '', comb: '', res: null, f: TJM.rz.f }; else { TJM.rz[k] = rzb.value; TJM.rz.res = null; } trRezept(); document.querySelector(`[data-rzb="${k}"]`)?.focus(); return; }
+    if (e.target.closest('[data-tjkey]')) { TJM.k = +e.target.value; trMem(); document.querySelector('[data-tjkey]')?.focus(); return; }
     const s = e.target.closest('[data-tw]'); if (s) { TRS.walk[s.dataset.tw] = s.value; trWalk(); view.querySelector(`[data-tw="${s.dataset.tw}"]`)?.focus(); return; }
     trExInput(e);
   });

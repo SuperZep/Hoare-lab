@@ -196,7 +196,7 @@ const JV = {
 function jPath(t, even) { const p = []; let c = t; while (c) { p.push(c); c = (c.k % 2 === 0) === even ? c.l : c.r; } return p; }
 TEX.push({ id: 'b7', lvl: 3, n: '3.1', topic: 'tree-prog', title: M('Java: Was berechnet die Methode?', 'Java: what does the method compute?'), src: M('Programmierung, Kap. II.3', 'Programmierung, ch. II.3'),
   gen(R) { const n = rInt(R, 6, 7); return { t: tRandShape(R, rDistinct(R, n, 1, 20)), v: rPick(R, ['sum', 'leaves', 'height', 'one', 'path']) }; },
-  body: I => `<p>${esc(tx(M(`Der Baum unten ist mit der Klasse Node gebaut, root zeigt auf die Wurzel. Was liefert ${I.v === 'path' ? 'walk(root)' : 'f(root)'}?`, `The tree below is built from the class Node; root points to the root. What does ${I.v === 'path' ? 'walk(root)' : 'f(root)'} return?`)))}</p><div class="tex-2">${cmBlock('cm-b7', 'java', JNODE_L.concat(JV_L[I.v]))}${tSVG(I.t)}</div>`,
+  body: I => `<p>${esc(tx(M(`Der Baum unten ist mit der Klasse Knoten gebaut, wurzel zeigt auf die Wurzel. Was liefert ${I.v === 'path' ? 'pfad(wurzel)' : 'f(wurzel)'}?`, `The tree below is built from the class Knoten; wurzel points to the root. What does ${I.v === 'path' ? 'pfad(wurzel)' : 'f(wurzel)'} return?`)))}</p><div class="tex-2">${cmBlock('cm-b7', 'java', JNODE_L.concat(JV_L[I.v]))}${tSVG(I.t)}</div>`,
   fields: () => [{ id: 'v', lab: M('Rückgabewert', 'Return value'), num: 1 }],
   check(I, V) {
     const a = nP(V.v), t = I.t; let exp, tp = null;

@@ -12,9 +12,9 @@ const ST_TOPICS = [
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
   ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
   ['tree-struct', { de: 'Bäume: Durchläufe, Suchbäume, AVL, Heaps', en: 'Trees: traversals, search trees, AVL, heaps' }, { href: '#trees-ex' }, '#trees'],
-  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { href: '#trees-ex' }, '#trees']
+  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { gen: 'jtree' }, '#trees']
 ];
-const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify' };
+const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
   h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
 function stFresh() { return { v: 1, t: {}, e: {} }; }

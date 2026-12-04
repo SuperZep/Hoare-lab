@@ -22,21 +22,21 @@ function cmToggle(e) {
 
 /* section 07 */
 const CODE_JAVA = [
-  ['class Node {', 'Bauplan für einen Knoten', 'blueprint for one node'],
-  ['  int key;', 'der gespeicherte Wert', 'the stored value'],
-  ['  Node left, right;', 'Referenzen auf die Kinder; null = kein Kind', 'references to the children; null = no child'],
-  ['  Node(int key) { this.key = key; }', 'Konstruktor: neuer Knoten, noch ohne Kinder', 'constructor: a new node, no children yet'],
+  ['class Knoten {', 'Bauplan für einen Knoten', 'blueprint for one node'],
+  ['  int wert;', 'der gespeicherte Wert', 'the stored value'],
+  ['  Knoten links, rechts;', 'Referenzen auf die Kinder; null = kein Kind', 'references to the children; null = no child'],
+  ['  Knoten(int wert) { this.wert = wert; }', 'Konstruktor: neuer Knoten, noch ohne Kinder', 'constructor: a new node, no children yet'],
   ['}', 'Ende der Klasse', 'end of the class'],
   [''],
-  ['static int sum(Node n) {', 'Summe aller Werte im Teilbaum mit Wurzel n', 'sum of all values in the subtree rooted at n'],
+  ['static int summe(Knoten n) {', 'Summe aller Werte im Teilbaum mit Wurzel n', 'sum of all values in the subtree rooted at n'],
   ['  if (n == null) return 0;', 'Basisfall: der leere Baum hat Summe 0', 'base case: the empty tree has sum 0'],
-  ['  return n.key + sum(n.left) + sum(n.right);', 'eigener Wert + Summe links + Summe rechts', 'own value + sum on the left + sum on the right'],
+  ['  return n.wert + summe(n.links) + summe(n.rechts);', 'eigener Wert + Summe links + Summe rechts', 'own value + sum on the left + sum on the right'],
   ['}', 'Ende der Methode', 'end of the method'],
   [''],
-  ['static Node insert(Node n, int k) {', 'fügt k ein und gibt die Wurzel zurück', 'inserts k and returns the root'],
-  ['  if (n == null) return new Node(k);', 'freier Platz gefunden: hier entsteht ein neues Blatt', 'free spot found: a new leaf is created here'],
-  ['  if (k < n.key) n.left = insert(n.left, k);', 'kleiner: im linken Teilbaum weiter, Ergebnis wieder anhängen', 'smaller: continue in the left subtree and re-attach the result'],
-  ['  else if (k > n.key) n.right = insert(n.right, k);', 'größer: im rechten Teilbaum weiter', 'larger: continue in the right subtree'],
+  ['static Knoten fuegeEin(Knoten n, int k) {', 'fügt k ein und gibt die Wurzel zurück', 'inserts k and returns the root'],
+  ['  if (n == null) return new Knoten(k);', 'freier Platz gefunden: hier entsteht ein neues Blatt', 'free spot found: a new leaf is created here'],
+  ['  if (k < n.wert) n.links = fuegeEin(n.links, k);', 'kleiner: im linken Teilbaum weiter, Ergebnis wieder anhängen', 'smaller: continue in the left subtree and re-attach the result'],
+  ['  else if (k > n.wert) n.rechts = fuegeEin(n.rechts, k);', 'größer: im rechten Teilbaum weiter', 'larger: continue in the right subtree'],
   ['  return n;', 'n bleibt die Wurzel (bei Gleichheit ändert sich nichts)', 'n stays the root (nothing changes if equal)'],
   ['}', 'Ende der Methode', 'end of the method']
 ];
@@ -71,18 +71,18 @@ const CODE_PL = [
 
 /* exercise 3.1 (Java) – comments describe each line, they do not reveal the result */
 const JNODE_L = [
-  ['class Node {', 'ein Knoten des Baums', 'a node of the tree'],
-  ['  int key;', 'Wert des Knotens', 'value of the node'],
-  ['  Node left, right;', 'Kinder; null = kein Kind', 'children; null = no child'],
+  ['class Knoten {', 'ein Knoten des Baums', 'a node of the tree'],
+  ['  int wert;', 'Wert des Knotens', 'value of the node'],
+  ['  Knoten links, rechts;', 'Kinder; null = kein Kind', 'children; null = no child'],
   ['}', 'Ende der Klasse', 'end of the class'],
   ['']
 ];
 const JV_L = {
-  sum: [['static int f(Node n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  return n.key + f(n.left) + f(n.right);', 'eigener Wert plus die Ergebnisse beider Teilbäume', 'own value plus the results of both subtrees'], ['}', 'Ende der Methode', 'end of the method']],
-  leaves: [['static int f(Node n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  if (n.left == null && n.right == null) return 1;', 'Knoten ohne Kinder: Ergebnis 1', 'node without children: result 1'], ['  return f(n.left) + f(n.right);', 'sonst: Ergebnisse der Teilbäume addieren (der Knoten selbst zählt nicht)', 'otherwise: add the results of the subtrees (the node itself does not count)'], ['}', 'Ende der Methode', 'end of the method']],
-  height: [['static int f(Node n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return -1;', 'leerer Baum: Ergebnis −1 (nicht 0!)', 'empty tree: result −1 (not 0!)'], ['  return 1 + Math.max(f(n.left), f(n.right));', '1 plus das größere der beiden Teilergebnisse', '1 plus the larger of the two partial results'], ['}', 'Ende der Methode', 'end of the method']],
-  one: [['static int f(Node n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  int c = 0;', 'Beitrag dieses Knotens, zunächst 0', 'contribution of this node, 0 at first'], ['  if ((n.left == null) != (n.right == null)) c = 1;', 'wahr, wenn genau eins der beiden Kinder fehlt', 'true if exactly one of the two children is missing'], ['  return c + f(n.left) + f(n.right);', 'eigener Beitrag plus die Ergebnisse der Teilbäume', 'own contribution plus the results of the subtrees'], ['}', 'Ende der Methode', 'end of the method']],
-  path: [['static int walk(Node root) {', 'keine Rekursion: eine Schleife läuft durch den Baum', 'no recursion: a loop walks through the tree'], ['  int s = 0;', 'die Summe beginnt bei 0', 'the sum starts at 0'], ['  Node c = root;', 'c ist der aktuelle Knoten, Start an der Wurzel', 'c is the current node, starting at the root'], ['  while (c != null) {', 'solange es einen Knoten gibt', 'as long as there is a node'], ['    s = s + c.key;', 'Wert des aktuellen Knotens dazuzählen', 'add the value of the current node'], ['    if (c.key % 2 == 0) c = c.left;', 'gerader Wert (Rest 0 beim Teilen durch 2): nach links', 'even value (remainder 0 when divided by 2): go left'], ['    else c = c.right;', 'ungerader Wert: nach rechts', 'odd value: go right'], ['  }', 'Ende der Schleife', 'end of the loop'], ['  return s;', 'die gesammelte Summe', 'the collected sum'], ['}', 'Ende der Methode', 'end of the method']]
+  sum: [['static int f(Knoten n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  return n.wert + f(n.links) + f(n.rechts);', 'eigener Wert plus die Ergebnisse beider Teilbäume', 'own value plus the results of both subtrees'], ['}', 'Ende der Methode', 'end of the method']],
+  leaves: [['static int f(Knoten n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  if (n.links == null && n.rechts == null) return 1;', 'Knoten ohne Kinder: Ergebnis 1', 'node without children: result 1'], ['  return f(n.links) + f(n.rechts);', 'sonst: Ergebnisse der Teilbäume addieren (der Knoten selbst zählt nicht)', 'otherwise: add the results of the subtrees (the node itself does not count)'], ['}', 'Ende der Methode', 'end of the method']],
+  height: [['static int f(Knoten n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return -1;', 'leerer Baum: Ergebnis −1 (nicht 0!)', 'empty tree: result −1 (not 0!)'], ['  return 1 + Math.max(f(n.links), f(n.rechts));', '1 plus das größere der beiden Teilergebnisse', '1 plus the larger of the two partial results'], ['}', 'Ende der Methode', 'end of the method']],
+  one: [['static int f(Knoten n) {', 'f bekommt die Wurzel eines Teilbaums', 'f receives the root of a subtree'], ['  if (n == null) return 0;', 'leerer Baum: Ergebnis 0', 'empty tree: result 0'], ['  int c = 0;', 'Beitrag dieses Knotens, zunächst 0', 'contribution of this node, 0 at first'], ['  if ((n.links == null) != (n.rechts == null)) c = 1;', 'wahr, wenn genau eins der beiden Kinder fehlt', 'true if exactly one of the two children is missing'], ['  return c + f(n.links) + f(n.rechts);', 'eigener Beitrag plus die Ergebnisse der Teilbäume', 'own contribution plus the results of the subtrees'], ['}', 'Ende der Methode', 'end of the method']],
+  path: [['static int pfad(Knoten wurzel) {', 'keine Rekursion: eine Schleife läuft durch den Baum', 'no recursion: a loop walks through the tree'], ['  int s = 0;', 'die Summe beginnt bei 0', 'the sum starts at 0'], ['  Knoten c = wurzel;', 'c ist der aktuelle Knoten, Start an der Wurzel', 'c is the current node, starting at the root'], ['  while (c != null) {', 'solange es einen Knoten gibt', 'as long as there is a node'], ['    s = s + c.wert;', 'Wert des aktuellen Knotens dazuzählen', 'add the value of the current node'], ['    if (c.wert % 2 == 0) c = c.links;', 'gerader Wert (Rest 0 beim Teilen durch 2): nach links', 'even value (remainder 0 when divided by 2): go left'], ['    else c = c.rechts;', 'ungerader Wert: nach rechts', 'odd value: go right'], ['  }', 'Ende der Schleife', 'end of the loop'], ['  return s;', 'die gesammelte Summe', 'the collected sum'], ['}', 'Ende der Methode', 'end of the method']]
 };
 /* exercise 3.2 (Haskell) */
 const HSDEF_L = t => [

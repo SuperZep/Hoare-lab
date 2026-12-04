@@ -102,7 +102,7 @@ const WEEKS = [
     lab: [['#exam-java', { de: 'Java-Training: Ausgaben mit int und String', en: 'Java training: output with int and String' }]], ext: [['cb', 'String-1', 'https://codingbat.com/java/String-1']], daily: 'java' },
   { n: 8, k: 'java', s: { de: 'Rekursion, Listen', en: 'Recursion, lists' }, d: '2026-11-19', ch: 'II.3', t: { de: 'Rekursion und dynamische Datenstrukturen', en: 'Recursion and dynamic data structures' },
     x: { de: 'Rekursive Methoden, Aufrufe zählen; verkettete Listen.', en: 'Recursive methods, counting calls; linked lists.' },
-    lab: [['#exam-java', { de: 'Java-Training: Rekursion, verkettete Liste', en: 'Java training: recursion, linked list' }]], ext: [['cb', 'Recursion-1', 'https://codingbat.com/java/Recursion-1']], daily: 'java' },
+    lab: [['#exam-java', { de: 'Java-Training: Rekursion, verkettete Liste', en: 'Java training: recursion, linked list' }]], ext: [['cb', 'Recursion-1', 'https://codingbat.com/java/Recursion-1']], daily: 'java', daily2: ['jtree'] },
   { n: 9, k: 'java', s: { de: 'Vererbung, Interfaces', en: 'Inheritance, interfaces' }, d: '2026-11-23', ch: 'II.4', t: { de: 'Vererbung, abstrakte Klassen, Interfaces', en: 'Inheritance, abstract classes, interfaces' },
     x: { de: 'Unterklassen, dynamisches Binden, Überladen gegen Überschreiben, Interfaces und Pakete.', en: 'Subclasses, dynamic binding, overloading versus overriding, interfaces and packages.' },
     lab: [['#exam-java', { de: 'Java-Training: dynamisches Binden', en: 'Java training: dynamic binding' }]], ext: [['exj', { de: 'Konzepte', en: 'concepts' }, 'https://exercism.org/tracks/java/concepts'], ['dj', { de: 'Objektorientierung', en: 'object-oriented programming' }, 'https://dev.java/learn/language/oop/']], daily: 'java' },

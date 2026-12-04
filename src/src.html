@@ -679,7 +679,8 @@ body.touring{overflow:hidden}
 .dl-topic.t-java{--tc:var(--c-java)}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
-.dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}
+.dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}
+.dl-jt{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.dl-jt .tv-wrap{max-width:520px}.dl-jt pre{margin:0;font-size:13px;overflow-x:auto}@media (max-width:700px){.dl-jt{grid-template-columns:minmax(0,1fr)}}
 .dl-rev{font-family:var(--display);font-size:13px;font-weight:600;color:var(--warn)}
 .dl-count{margin-left:auto;font-size:12px;color:var(--muted)}
 .dl-q{display:grid;gap:12px;font-size:17px}
@@ -1191,7 +1192,7 @@ pre.cmc .cl-c{display:none}
 
 /* ===== Java on trees: memory diagram and writing exercises ===== */
 .tex{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}.tex>*{min-width:0}.tp{grid-template-columns:minmax(0,1fr)}.tp>*{min-width:0}.tex-sol{grid-template-columns:minmax(0,1fr)}.tex-sol>*{min-width:0}.tex .lxsol,.tex pre{max-width:100%}.tex pre{overflow-x:auto}
-.tj-blk{display:grid;gap:10px;margin-top:8px;min-width:0}.tj-blk h3{font-size:18px}
+.tj-blk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px;min-width:0}.tj-blk>*{min-width:0}.tj-blk h3{font-size:18px}
 .tj-mem .mbox rect:first-child{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
 .tj-mem .mbox.cur rect:first-child{stroke:var(--accent);stroke-width:3;fill:var(--accent-soft)}
 .tj-mem .mbox.new rect:first-child{stroke:var(--ok);stroke-dasharray:5 3;fill:var(--ok-soft)}
@@ -1222,6 +1223,27 @@ pre.tj-cloze{line-height:2;white-space:pre-wrap}
 .tj-bl:hover{background:var(--paper)}.tj-bl:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .tj-bl:has(input:focus-visible){outline:2px solid var(--accent)}
 .tj-bug .tj-bl.is-bug{border-color:var(--ok);background:var(--ok-soft)}.tj-bug .tj-bl.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* recipe */
+.rz-legend{display:flex;flex-wrap:wrap;gap:6px}
+.rz-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--rule);background:var(--paper);border-radius:999px;padding:4px 12px;font:600 13px var(--display);color:var(--ink);cursor:pointer;min-height:34px}
+.rz-chip i{width:12px;height:12px;border-radius:3px;background:var(--rz)}.rz-chip.on{border-color:var(--rz);background:color-mix(in srgb,var(--rz) 16%,var(--paper))}
+.rz-chip.b,.rzs.b{--rz:var(--rzb)}.rz-chip.l,.rzs.l{--rz:var(--rzl)}.rz-chip.r,.rzs.r{--rz:var(--rzr)}.rz-chip.c,.rzs.c{--rz:var(--rzc)}
+:root{--rzb:#C2410C;--rzl:#2563EB;--rzr:#0F8A6A;--rzc:#9333EA}
+:root[data-theme="dark"]{--rzb:#FB923C;--rzl:#7AA7FF;--rzr:#4FD1A5;--rzc:#C58BFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rzb:#FB923C;--rzl:#7AA7FF;--rzr:#4FD1A5;--rzc:#C58BFF}}
+.rzs{background:color-mix(in srgb,var(--rz) 15%,transparent);box-shadow:inset 3px 0 0 var(--rz);border-radius:3px;padding:0 4px 0 6px;transition:opacity .2s}
+.rzs.rz-mini{font:700 11px var(--display);text-transform:uppercase;letter-spacing:.04em;padding:1px 6px 1px 8px}
+label .rzs{font:700 11px var(--mono);padding:0 5px 0 7px}
+.rz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
+.rz-card{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px;min-width:0}
+.rz-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.rz-h b{font-size:15px;color:var(--c-java)}.rz-h span{font-size:13px;color:var(--muted)}
+pre.rz-code{font-size:12.5px;line-height:1.75;overflow-x:auto;margin:0}
+.rz-grid.rzf-b .rzs:not(.b),.rz-grid.rzf-l .rzs:not(.l),.rz-grid.rzf-r .rzs:not(.r),.rz-grid.rzf-c .rzs:not(.c){opacity:.25}
+.rz-you{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border:1.5px dashed var(--rule);border-radius:12px;padding:12px 14px;min-width:0}.rz-you h4{font-size:16px}
+.rz-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}.rz-sel>label{min-width:0;display:grid;gap:4px}.rz-sel select{width:100%;max-width:100%;min-width:0;font-family:var(--mono);font-size:13px}
+.rz-tests{font-size:13px}.rz-tests tr.yes td:last-child{color:var(--ok);font-weight:700}.rz-tests tr.no td:last-child{color:var(--bad);font-weight:700}
+.tj-tabs{flex-wrap:wrap}.tj-blk h4{font-size:15px}
 </style>
 </head>
 <body data-lang="de">
@@ -1925,14 +1947,20 @@ Oma = renate.</pre>
       <div><h3><i class="sk s-haskell" aria-hidden="true"></i> Haskell</h3><div id="tr-code-hs"></div></div>
       <div><h3><i class="sk s-prolog" aria-hidden="true"></i> Prolog</h3><div id="tr-code-pl"></div></div>
     </div>
-    <div class="tj-blk"><h3><span class="de">Java Schritt für Schritt: sum auf einem Beispielbaum</span><span class="en">Java step by step: sum on an example tree</span></h3>
+    <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.links</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.links</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
+      <div class="tj-blk"><h3><span class="de">Das Rezept: Jede Baum-Methode hat dieselbe Form</span><span class="en">The recipe: every tree method has the same shape</span></h3>
+      <p class="small muted"><span class="de">Fünf Methoden nebeneinander, dieselben Teile in derselben Farbe. Was sich ändert, sind nur drei Entscheidungen: der Wert für den leeren Baum, der Beitrag des Knotens und wie er mit den beiden Teilergebnissen verbunden wird. Den rekursiven Aufrufen vertraust du einfach: Sie liefern die richtige Antwort für den Teilbaum. Tippe in der Legende auf einen Teil, um nur ihn hervorzuheben.</span><span class="en">Five methods side by side, the same parts in the same colour. Only three decisions change: the value for the empty tree, the contribution of the node, and how it is joined with the two partial results. You simply trust the recursive calls: they return the right answer for the subtree. Tap a part in the legend to highlight only that part.</span></p>
+      <div id="tr-rezept"></div></div>
+    <div class="tj-blk"><h3><span class="de">Java Schritt für Schritt: summe auf einem Beispielbaum</span><span class="en">Java step by step: summe on an example tree</span></h3>
       <p class="small muted"><span class="de">Die aktive Zeile, die wartenden Aufrufe und der Baum laufen gemeinsam. Achte darauf, dass jeder Knoten erst fertig ist, wenn beide Teilbäume ihr Ergebnis geliefert haben – auch die leeren (die kleinen Quadrate).</span><span class="en">The active line, the waiting calls and the tree run together. Note that every node is only finished once both subtrees have returned their result – the empty ones too (the small squares).</span></p>
       <div id="tr-sum"></div></div>
     <div class="tj-blk"><h3><span class="de">Was im Speicher passiert: Verweise statt Linien</span><span class="en">What happens in memory: references instead of lines</span></h3>
-      <p class="small muted"><span class="de">Im Bild oben sind die Linien eigentlich Verweise: Jedes Node-Objekt hat zwei Felder left und right, die auf ein anderes Objekt zeigen – oder null sind. Hier läuft insert mit diesen Kästchen und Pfeilen. Schalte auf die fehlerhafte Version um und sieh, warum es n.left = insert(n.left, k) heißen muss.</span><span class="en">In the picture above, the lines are really references: every Node object has two fields, left and right, which point to another object – or are null. Here insert runs with these boxes and arrows. Switch to the faulty version and see why it has to be n.left = insert(n.left, k).</span></p>
+      <p class="small muted"><span class="de">Im Bild oben sind die Linien eigentlich Verweise: Jedes Knoten-Objekt hat zwei Felder links und rechts, die auf ein anderes Objekt zeigen – oder null sind. Hier läuft fuegeEin mit diesen Kästchen und Pfeilen. Schalte auf die fehlerhafte Version um und sieh, warum es n.links = fuegeEin(n.links, k) heißen muss.</span><span class="en">In the picture above, the lines are really references: every Knoten object has two fields, links (left) and rechts (right), which point to another object – or are null. Here fuegeEin (insert) runs with these boxes and arrows. Switch to the faulty version and see why it has to be n.links = fuegeEin(n.links, k).</span></p>
       <div id="tr-mem"></div></div>
-    <p class="small muted"><span class="de">Achte auf den Unterschied: Java ändert den vorhandenen Baum (die Referenz <code>n.left</code> wird umgesetzt), Haskell und Prolog bauen einen neuen Baum und lassen den alten unverändert.</span><span class="en">Note the difference: Java changes the existing tree (the reference <code>n.left</code> is reassigned), while Haskell and Prolog build a new tree and leave the old one unchanged.</span></p>
-  </section>
+    <div class="tj-blk"><h3><span class="de">Alles zusammen: die Klasse Baum</span><span class="en">Putting it together: the class Baum</span></h3>
+      <p class="small muted"><span class="de">Namen wie in der Vorlesung: Die Folien zu Kapitel II.3.2 nennen die Klassen <code>Knoten</code> (mit <code>wert</code>, <code>links</code>, <code>rechts</code>) und <code>Baum</code> (mit <code>wurzel</code>). Methoden für Bäume zeigen sie nicht; die Methodennamen hier folgen dem Muster der Listen-Methoden aus derselben Lektion (<code>suche</code>, <code>fuegeSortiertEin</code>, <code>loesche</code>). Verlangt deine Übung andere Namen, nimm diese. Der ganze Code ist mit javac getestet.</span><span class="en">Names as in the lecture: the slides for chapter II.3.2 call the classes <code>Knoten</code> (with <code>wert</code>, <code>links</code>, <code>rechts</code>) and <code>Baum</code> (with <code>wurzel</code>). They show no methods for trees; the method names here follow the pattern of the list methods from the same lesson (<code>suche</code>, <code>fuegeSortiertEin</code>, <code>loesche</code>). If your exercise sheet asks for other names, use those. All the code has been tested with javac.</span></p>
+      <div id="tr-series"></div></div>
+</section>
 
   <section class="sec" id="trees-ex">
     <div class="sec-h"><span class="num">08</span><h2><span class="de">Übungen: von leicht bis Klausurniveau</span><span class="en">Exercises: from easy to exam level</span></h2></div>
