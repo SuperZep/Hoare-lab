@@ -50,6 +50,7 @@ function tpRender(S, focusSel) {
   const box = document.querySelector(`.tp[data-tp="${CSS.escape(Object.keys(TPS).find(k => TPS[k] === S))}"]`);
   if (!box) { tpStop(S); return; }
   box.innerHTML = tpInner(S);
+  if (S.spec.onFrame) S.spec.onFrame(S);
   if (focusSel) box.querySelector(focusSel)?.focus({ preventScroll: true });
 }
 function tpStop(S) { if (S.timer) clearInterval(S.timer); S.timer = null; S.playing = false; }

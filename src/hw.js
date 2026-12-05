@@ -6,7 +6,7 @@ const HWT = {
         calls: 'Aufrufe', dec: 'Entscheidung', left: 'links weiter', right: 'rechts weiter', done: 'fertig', exact: 'genau getroffen', small: 'Intervall ≤ ε', stuck: 'm == l oder m == r', more: '… {n} weitere Aufrufe …',
         so: 'Endlosrekursion: Der Rechner hat nach {n} Aufrufen abgebrochen, Java bricht mit StackOverflowError ab. Das Intervall wird nie schmaler als ε = 1e-15, weil benachbarte double-Zahlen hier weiter als 1e-15 auseinanderliegen.',
         res: 'Ergebnis', bad: 'Bitte Zahlen eingeben, l < r.', deg: 'Grad 1 bis 5.', extonly: 'Die Extremstelle gibt es hier nur für quadratische Funktionen.', noroots: 'Die Voraussetzung ist verletzt: Nicht alle Nullstellen liegen getrennt im Intervall.',
-        newgame: 'Neues Spiel: du beginnst', cpu: 'Neues Spiel: Computer beginnt', you: 'Du bist O (Max), der Computer ist X (Min).', yturn: 'Du bist am Zug.', cturn: 'Der Computer denkt …', win_o: 'Du hast gewonnen! (Bewertung +1)', win_x: 'Der Computer hat gewonnen. (Bewertung −1)', draw: 'Unentschieden. (Bewertung 0)', hints: 'Bewertungen zeigen',
+        newgame: 'Neues Spiel: du beginnst', cpu: 'Neues Spiel: Computer beginnt', you: 'Du bist O (Max), der Computer ist X (Min).', yturn: 'Du bist am Zug.', cturn: 'Der Computer denkt …', cturn2: 'Der Computer rechnet – folge dem Code.', skip: '⏭ Zug sofort zeigen', codesw: 'Code mitlaufen lassen', codewait: 'Mach deinen ersten Zug: Dann siehst du hier Zeile für Zeile, wie unfold, makeMove und score den Zug des Computers finden.', win_o: 'Du hast gewonnen! (Bewertung +1)', win_x: 'Der Computer hat gewonnen. (Bewertung −1)', draw: 'Unentschieden. (Bewertung 0)', hints: 'Bewertungen zeigen',
         hintx: 'Die Zahl in einem freien Feld ist score() des Nachfolgers, wenn du dort spielst: +1 du gewinnst sicher, 0 unentschieden, −1 du verlierst bei bestem Spiel des Computers.' },
   en: { show: 'Step-by-step solution', next: 'Next step', all: 'All steps', hide: 'Hide solution', step: 'Step {i} of {n}', try: 'Try it yourself first, then reveal step by step.',
         check: 'Check', call: 'Call', ok: 'correct', expected: 'correct would be', fill: 'Enter the values (comma or point).',
@@ -14,7 +14,7 @@ const HWT = {
         calls: 'Calls', dec: 'Decision', left: 'go left', right: 'go right', done: 'done', exact: 'exact hit', small: 'interval ≤ ε', stuck: 'm == l or m == r', more: '… {n} more calls …',
         so: 'Infinite recursion: the calculator stopped after {n} calls, Java stops with a StackOverflowError. The interval never gets narrower than ε = 1e-15, because neighbouring double numbers are more than 1e-15 apart here.',
         res: 'Result', bad: 'Please enter numbers with l < r.', deg: 'Degree 1 to 5.', extonly: 'Here the extremum is only available for quadratic functions.', noroots: 'The precondition is violated: not all roots lie separately in the interval.',
-        newgame: 'New game: you start', cpu: 'New game: computer starts', you: 'You are O (Max), the computer is X (Min).', yturn: 'Your move.', cturn: 'The computer is thinking …', win_o: 'You won! (score +1)', win_x: 'The computer won. (score −1)', draw: 'Draw. (score 0)', hints: 'Show scores',
+        newgame: 'New game: you start', cpu: 'New game: computer starts', you: 'You are O (Max), the computer is X (Min).', yturn: 'Your move.', cturn: 'The computer is thinking …', cturn2: 'The computer is computing – follow the code.', skip: '⏭ Show the move now', codesw: 'Run the code alongside', codewait: 'Make your first move: then you will see here, line by line, how unfold, makeMove and score find the computer’s move.', win_o: 'You won! (score +1)', win_x: 'The computer won. (score −1)', draw: 'Draw. (score 0)', hints: 'Show scores',
         hintx: 'The number in a free square is score() of the successor if you play there: +1 you win for sure, 0 draw, −1 you lose if the computer plays its best.' }
 };
 const hwt = (k, rep) => { let s = HWT[lang][k] ?? HWT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
@@ -371,18 +371,124 @@ function hwFig() {
       <div class="tt-lv two">${node(HWF2.a1, de ? 'X spielt unten rechts · X gewinnt' : 'X plays bottom right · X wins', i >= 2, sc('−1', 3), '')}<div class="tt-n ghost"></div></div>
     </div>`;
 }
-const HWG = { b: '         ', turn: 'o', hints: false };
+const HWG = { b: '         ', turn: 'o', hints: false, code: true, anim: null, round: 0, cpuFirst: false };
+/* the game next to its code: every round becomes a line-by-line trace (anim.js); the board follows the frames */
+const TT_SQ = { de: ['oben links', 'oben Mitte', 'oben rechts', 'Mitte links', 'Mitte', 'Mitte rechts', 'unten links', 'unten Mitte', 'unten rechts'], en: ['top left', 'top middle', 'top right', 'middle left', 'centre', 'middle right', 'bottom left', 'bottom middle', 'bottom right'] };
+const ttSq = i => TT_SQ[lang][i];
+const ttDiff = (a, b) => [...a].findIndex((c, i) => c !== b[i]);
+const TTC = new Map();
+function ttCount(b, min) { const k = b + min; if (TTC.has(k)) return TTC.get(k); const v = 1 + ttSucc(b, min).reduce((a, x) => a + ttCount(x, !min), 0); TTC.set(k, v); return v; }
+const TT_LOOP = cpuFirst => { const de = lang === 'de'; return [
+  `GameState g = new GameState();          // ${de ? 'vereinfacht: leeres Brett' : 'simplified: empty board'}`,
+  `boolean min = ${cpuFirst};${cpuFirst ? `                     // ${de ? 'der Computer (X) beginnt' : 'the computer (X) starts'}` : `                    // ${de ? 'du (O, Max) beginnst' : 'you (O, Max) start'}`}`,
+  'while (g.getSuccessors(min).length > 0) {',
+  '    if (!min) {',
+  `        g = zugVomMenschen(g);           // ${de ? 'du klickst ein Feld' : 'you click a square'}`,
+  '    } else {',
+  '        MinMaxTree t = new MinMaxTree(true, g).unfold(9);',
+  '        g = t.makeMove().getState();',
+  '    }',
+  '    min = !min;',
+  '}',
+  `int ergebnis = g.evaluate();            // ${de ? '−1, 0 oder 1' : '−1, 0 or 1'}`]; };
+const TT_M0 = 13; // first line of makeMove in the listing
+const ttCode = cpuFirst => TT_LOOP(cpuFirst).concat([''], HWCODE.move.map(x => x[0]));
+const TJT = (de, en) => ({ de, en });
+function ttRound(b0, human, cpuFirst) {
+  // b0: board before this round's moves; human: index the person just played (or null when the computer opens)
+  const F = [], fr = (l, m, n, o = {}) => F.push({ l, n, m, st: o.st || ['main'], v: o.v || {}, board: o.board, viz: o.viz, free: o.free });
+  let b = b0;
+  if (human == null) {
+    fr([0, 1], 'loop', TJT('Neues Spiel: leeres Brett, min = true – der Computer (X, Min) beginnt.', 'New game: empty board, min = true – the computer (X, Min) starts.'), { v: { min: true }, board: b });
+  } else {
+    const c = b.split(''); c[human] = 'O'; b = c.join('');
+    fr(4, 'loop', TJT(`Du hast ${TT_SQ.de[human]} gewählt: g ist der neue Zustand mit deinem O.`, `You chose ${TT_SQ.en[human]}: g is the new state with your O.`), { v: { min: false }, board: b });
+    fr(9, 'loop', TJT('min = !min: jetzt ist Min (der Computer) am Zug.', 'min = !min: now Min (the computer) is to move.'), { v: { min: true }, board: b });
+  }
+  const end = (bb, minNow) => {
+    const w = ttWin(bb), r = w === 'X' ? -1 : w === 'O' ? 1 : 0;
+    fr(2, 'loop', TJT(`getSuccessors liefert ein leeres Array (${w !== ' ' ? 'es gibt einen Gewinner' : 'das Brett ist voll'}): die Schleife endet.`, `getSuccessors returns an empty array (${w !== ' ' ? 'there is a winner' : 'the board is full'}): the loop ends.`), { v: { min: minNow }, board: bb });
+    fr(11, 'loop', r < 0 ? TJT('evaluate() = −1: Min (der Computer) hat gewonnen.', 'evaluate() = −1: Min (the computer) has won.') : r > 0 ? TJT('evaluate() = 1: Max (du) hast gewonnen.', 'evaluate() = 1: Max (you) won.') : TJT('evaluate() = 0: unentschieden.', 'evaluate() = 0: a draw.'), { v: { min: minNow, ergebnis: r }, board: bb, free: true });
+  };
+  if (!ttSucc(b, true).length) { end(b, true); return { code: ttCode(cpuFirst), frames: F, final: b }; }
+  fr(2, 'loop', TJT('Es gibt noch freie Felder und keinen Gewinner: die Schleife läuft weiter.', 'There are free squares and no winner: the loop goes on.'), { v: { min: true }, board: b });
+  fr(3, 'loop', TJT('min ist true, also !min falsch: weiter im else-Zweig – der Computer zieht.', 'min is true, so !min is false: on to the else branch – the computer moves.'), { v: { min: true }, board: b });
+  const kids = ttSucc(b, true), sc = kids.map(k => ttScore(k, false)), sz = kids.map(k => ttCount(k, false)), sq = kids.map(k => ttDiff(b, k)), N = ttCount(b, true);
+  const known = new Set(); let cur = -1, best = -1;
+  const viz = () => { const K = new Set(known), c = cur, bb = best; return () => `<div class="tt-kids">${kids.map((k, i) => `<div class="tt-kid ${i === c ? 'cur' : ''} ${i === bb ? 'best' : ''}"><span class="mono small">[${i}]</span>${ttMini(k, sq[i])}${K.has(i) ? `<b class="tt-ks ${sc[i] > 0 ? 'p' : sc[i] < 0 ? 'm' : ''}">${sc[i] > 0 ? '+1' : sc[i] < 0 ? '−1' : '0'}</b>` : '<b class="tt-ks q">?</b>'}${i === bb ? '<span class="tt-star" aria-label="best">★</span>' : ''}</div>`).join('')}</div>`; };
+  fr(6, 'unfold', TJT(`unfold(9) klappt den ganzen restlichen Spielbaum aus: ${N} Knoten. Die Wurzel ist das Brett links, darunter ${kids.length} Kinder – ein Kind pro freiem Feld.`, `unfold(9) unfolds the whole remaining game tree: ${N} nodes. The root is the board on the left, below it ${kids.length} children – one child per free square.`), { v: { min: true, Knoten: N }, board: b, viz: viz() });
+  const st = ['main', 't.makeMove()'], fv = o => Object.assign({ min: true }, o);
+  fr(7, 'move', TJT('makeMove() wird auf der Wurzel aufgerufen: welches Kind ist das beste?', 'makeMove() is called on the root: which child is the best?'), { v: fv({}), board: b, viz: viz() });
+  cur = 0; best = 0;
+  fr(TT_M0 + 1, 'move', TJT(`best = successors[0]: zunächst ist das erste Kind der beste Zug (X ${TT_SQ.de[sq[0]]}).`, `best = successors[0]: at first the first child is the best move (X ${TT_SQ.en[sq[0]]}).`), { st, v: fv({ best: '[0]' }), board: b, viz: viz() });
+  known.add(0);
+  const what = v => v > 0 ? TJT('+1: dann gewinnst du bei bestem Spiel', '+1: then you win with best play') : v < 0 ? TJT('−1: dann gewinnt der Computer bei bestem Spiel', '−1: then the computer wins with best play') : TJT('0: dann wird es unentschieden', '0: then it ends in a draw');
+  fr(TT_M0 + 2, 'score', TJT(`best.score() geht rekursiv durch alle ${sz[0]} Knoten unter diesem Kind – Max und Min abwechselnd, an den Blättern evaluate(). Ergebnis ${what(sc[0]).de}.`, `best.score() walks recursively through all ${sz[0]} nodes below this child – Max and Min taking turns, evaluate() at the leaves. Result ${what(sc[0]).en}.`), { st: st.concat('successors[0].score()'), v: fv({ best: '[0]', bestScore: sc[0] }), board: b, viz: viz() });
+  let bs = sc[0];
+  for (let i = 1; i < kids.length; i++) {
+    cur = i;
+    fr(TT_M0 + 3, 'move', TJT(`i = ${i} < ${kids.length}: das nächste Kind (X ${TT_SQ.de[sq[i]]}).`, `i = ${i} < ${kids.length}: the next child (X ${TT_SQ.en[sq[i]]}).`), { st, v: fv({ i, best: `[${best}]`, bestScore: bs }), board: b, viz: viz() });
+    known.add(i);
+    fr(TT_M0 + 4, 'score', TJT(`successors[${i}].score(): ${sz[i]} Knoten, Ergebnis ${what(sc[i]).de}.`, `successors[${i}].score(): ${sz[i]} nodes, result ${what(sc[i]).en}.`), { st: st.concat(`successors[${i}].score()`), v: fv({ i, s: sc[i], best: `[${best}]`, bestScore: bs }), board: b, viz: viz() });
+    const better = sc[i] < bs;
+    fr(TT_M0 + 5, 'move', better ? TJT(`min ist true, also zählt s < bestScore: ${sc[i]} < ${bs} – ja, kleiner ist besser für den Computer.`, `min is true, so s < bestScore counts: ${sc[i]} < ${bs} – yes, smaller is better for the computer.`) : TJT(`min ist true, also zählt s < bestScore: ${sc[i]} < ${bs} – nein, best bleibt.`, `min is true, so s < bestScore counts: ${sc[i]} < ${bs} – no, best stays.`), { st, v: fv({ i, s: sc[i], best: `[${best}]`, bestScore: bs }), board: b, viz: viz() });
+    if (better) { best = i; bs = sc[i]; fr([TT_M0 + 6, TT_M0 + 7], 'move', TJT(`Neuer bester Zug: Kind [${i}], X ${TT_SQ.de[sq[i]]}, Bewertung ${bs}.`, `New best move: child [${i}], X ${TT_SQ.en[sq[i]]}, score ${bs}.`), { st, v: fv({ i, s: sc[i], best: `[${best}]`, bestScore: bs }), board: b, viz: viz() }); }
+  }
+  cur = -1;
+  fr(TT_M0 + 3, 'move', TJT(`i = ${kids.length}: alle Kinder verglichen, die Schleife endet.`, `i = ${kids.length}: all children compared, the loop ends.`), { st, v: fv({ i: kids.length, best: `[${best}]`, bestScore: bs }), board: b, viz: viz() });
+  fr(TT_M0 + 10, 'move', TJT(`return best: Kind [${best}] mit Bewertung ${bs}. Bei Gleichstand bleibt das erste gefundene – deshalb spielt der Computer bei mehreren gleich guten Zügen immer das Feld mit der kleinsten Nummer.`, `return best: child [${best}] with score ${bs}. On a tie the first one found stays – that is why, among equally good moves, the computer always plays the square with the lowest number.`), { st, v: fv({ best: `[${best}]`, bestScore: bs }), board: b, viz: viz() });
+  const b1 = kids[best];
+  fr(7, 'loop', TJT(`getState(): g ist jetzt der Zustand dieses Kindes – links erscheint das X ${TT_SQ.de[sq[best]]}.`, `getState(): g is now the state of this child – on the left the X appears ${TT_SQ.en[sq[best]]}.`), { v: { min: true }, board: b1 });
+  fr(9, 'loop', TJT('min = !min: du bist wieder am Zug.', 'min = !min: it is your turn again.'), { v: { min: false }, board: b1 });
+  if (!ttSucc(b1, false).length) end(b1, false);
+  else fr(2, 'loop', TJT('Es gibt noch Züge: die Schleife läuft weiter, und bei !min wartet zugVomMenschen auf deinen Klick.', 'There are moves left: the loop goes on, and with !min zugVomMenschen waits for your click.'), { v: { min: false }, board: b1, free: true });
+  return { code: ttCode(cpuFirst), frames: F, final: b1 };
+}
+function ttStruct(m, view, nx) {
+  const de = lang === 'de', it = (k, code, d) => `<li class="${m === k ? 'on' : ''}"><code>${code}</code><span class="small muted">${esc(d)}</span></li>`;
+  return `<div class="tt-struct" aria-label="${de ? 'Aufbau des Codes' : 'Structure of the code'}">${view ? `<div class="tt-mob" aria-hidden="true">${ttMini(view, nx)}<span class="small muted">${de ? 'das Brett von oben' : 'the board from above'}</span></div>` : ''}<b class="small">${de ? 'Aufbau des Codes' : 'Structure of the code'}</b>
+    <ul><li class="${m === 'loop' ? 'on' : ''}"><code>main</code><span class="small muted">${de ? 'Spielschleife: wer ist am Zug?' : 'game loop: who is to move?'}</span>
+      <ul>${it('unfold', 'unfold(9) → unfold()', de ? 'HA 5 a, b: Spielbaum bauen' : 'HA 5 a, b: build the game tree')}${it('move', 'makeMove()', de ? 'HA 5 d: bestes Kind wählen' : 'HA 5 d: choose the best child')}
+        <li class="${m === 'score' ? 'on' : ''}"><code>score()</code><span class="small muted">${de ? 'HA 5 c: rekursiv, Blätter mit evaluate()' : 'HA 5 c: recursive, leaves with evaluate()'}</span></li></ul></li></ul></div>`;
+}
+const ttMini = (b, nx) => `<div class="tt" role="img" aria-label="${esc(b.split('').map(c => c === ' ' ? '·' : c).join(''))}">${b.split('').map((c, i) => `<span class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}${i === nx ? ' nx' : ''}">${c === ' ' ? '' : c}</span>`).join('')}</div>`;
+const ttAnimId = () => 'hw-tt-' + HWG.round;
+function ttFrame() { const A = HWG.anim; if (!A) return null; const S = TPS[ttAnimId()]; return S ? A.frames[S.i] : A.frames[0]; }
+function ttBusy() { const A = HWG.anim; if (!A || !HWG.code) return false; const S = TPS[ttAnimId()]; return !S || !A.frames[S.i].free; }
+function hwGameBoard() {
+  const el = document.getElementById('hw-tt-left'); if (!el) return;
+  const G = HWG, f = HWG.code ? ttFrame() : null, view = f ? f.board : G.b, busy = ttBusy();
+  const w = ttWin(view), full = !view.includes(' '), over = !busy && (w !== ' ' || full);
+  const status = busy ? hwt('cturn2') : w === 'O' ? hwt('win_o') : w === 'X' ? hwt('win_x') : full ? hwt('draw') : G.turn === 'o' ? hwt('yturn') : hwt('cturn');
+  const can = !busy && !over && G.turn === 'o';
+  const hint = i => G.hints && can ? (() => { const c = G.b.split(''); c[i] = 'O'; const v = ttScore(c.join(''), true); return `<i class="tt-h ${v > 0 ? 'p' : v < 0 ? 'm' : ''}">${v > 0 ? '+1' : v < 0 ? '−1' : '0'}</i>`; })() : '';
+  const nx = f && G.anim.frames[0].board !== view ? ttDiff(G.anim.frames[0].board, view) : -1;
+  el.innerHTML = `<div class="tt big" role="grid">${view.split('').map((c, i) => `<button type="button" class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}${c === 'X' && i === nx ? ' nx' : ''}" data-tt="${i}" ${c !== ' ' || !can ? 'disabled' : ''} aria-label="${i + 1}: ${c === ' ' ? (lang === 'de' ? 'frei' : 'free') : c}">${c === ' ' ? hint(i) : c}</button>`).join('')}</div>
+    <div class="fb ${!busy && w === 'O' ? 'ok' : !busy && w === 'X' ? 'bad' : 'info'}" aria-live="polite">${esc(status)}</div>
+    ${busy ? `<button type="button" class="btn ghost" data-ttskip>${esc(hwt('skip'))}</button>` : ''}`;
+  const sEl = document.getElementById('hw-tt-struct'); if (sEl) sEl.innerHTML = ttStruct(f ? f.m : null, view, nx);
+}
 function hwGame() {
   const el = document.getElementById('hw-game'); if (!el) return;
-  const G = HWG, w = ttWin(G.b), full = !G.b.includes(' '), over = w !== ' ' || full;
-  const status = w === 'O' ? hwt('win_o') : w === 'X' ? hwt('win_x') : full ? hwt('draw') : G.turn === 'o' ? hwt('yturn') : hwt('cturn');
-  const hint = i => G.hints && !over && G.turn === 'o' ? (() => { const c = G.b.split(''); c[i] = 'O'; const v = ttScore(c.join(''), true); return `<i class="tt-h ${v > 0 ? 'p' : v < 0 ? 'm' : ''}">${v > 0 ? '+1' : v < 0 ? '−1' : '0'}</i>`; })() : '';
+  const G = HWG, de = lang === 'de';
   el.innerHTML = `<p class="small muted">${esc(hwt('you'))}</p>
-    <div class="tt-game"><div class="tt big" role="grid">${G.b.split('').map((c, i) => `<button type="button" class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}" data-tt="${i}" ${c !== ' ' || over || G.turn !== 'o' ? 'disabled' : ''} aria-label="${i + 1}: ${c === ' ' ? (lang === 'de' ? 'frei' : 'free') : c}">${c === ' ' ? hint(i) : c}</button>`).join('')}</div>
-      <div class="tt-side"><div class="fb ${w === 'O' ? 'ok' : w === 'X' ? 'bad' : 'info'}" aria-live="polite">${esc(status)}</div>
+    <div class="tt-game ${G.code ? 'with-code' : ''}"><div class="tt-left"><div id="hw-tt-left"></div>
       <label class="cmsw"><input type="checkbox" role="switch" data-tthint ${G.hints ? 'checked' : ''}><span class="sw" aria-hidden="true"></span><span>${esc(hwt('hints'))}</span></label>
       ${G.hints ? `<p class="small muted">${esc(hwt('hintx'))}</p>` : ''}
-      <div class="row"><button type="button" class="btn" data-ttnew="o">${esc(hwt('newgame'))}</button><button type="button" class="btn ghost" data-ttnew="x">${esc(hwt('cpu'))}</button></div></div></div>`;
+      <label class="cmsw"><input type="checkbox" role="switch" data-ttcode ${G.code ? 'checked' : ''}><span class="sw" aria-hidden="true"></span><span>${esc(hwt('codesw'))}</span></label>
+      <div class="row"><button type="button" class="btn" data-ttnew="o">${esc(hwt('newgame'))}</button><button type="button" class="btn ghost" data-ttnew="x">${esc(hwt('cpu'))}</button></div></div>
+      ${G.code ? `<div class="tt-code"><div id="hw-tt-struct"></div>${G.anim ? tpHTML(ttAnimId(), Object.assign(G.anim, { code: ttCode(G.cpuFirst) })) : `<div class="fb info">${esc(hwt('codewait'))}</div><pre class="code tp-code tt-idle">${esc(ttCode(G.cpuFirst).join('\n'))}</pre>`}</div>` : ''}</div>`;
+  hwGameBoard();
+}
+function ttStart(human) { // a new round: the person played `human` (or null: the computer opens)
+  const G = HWG, b0 = G.b;
+  const A = ttRound(b0, human, G.cpuFirst);
+  G.b = A.final; G.turn = 'o'; G.round++;
+  A.onFrame = () => hwGameBoard();
+  G.anim = A;
+  if (!G.code) { hwGame(); return; }
+  hwGame();
+  const S = TPS[ttAnimId()]; if (S) { S.i = 0; tpPlay(S); tpRender(S); }
 }
 function ttCpu() { // makeMove() for Min: first successor with the smallest score
   const s = ttSucc(HWG.b, true); if (!s.length) return;
@@ -390,7 +496,6 @@ function ttCpu() { // makeMove() for Min: first successor with the smallest scor
   for (let i = 1; i < s.length; i++) { const v = ttScore(s[i], false); if (v < bs) { best = s[i]; bs = v; } }
   HWG.b = best; HWG.turn = 'o';
 }
-
 
 /* ---------- the user's own PDF of the sheet: shown locally, remembered on this device (IndexedDB), never uploaded ---------- */
 const HWPDF = { url: null, name: '', page: 1, loaded: false };
@@ -478,16 +583,18 @@ function initHW() {
       hwFig(); document.querySelector('#hw-fig [data-hwf="play"]')?.focus({ preventScroll: true }); return; }
     if (f) { if (HWFA.timer) { clearInterval(HWFA.timer); HWFA.timer = null; } }
     if (f) { const k = f.dataset.hwf; HWF.i = k === 'next' ? Math.min(HWF2S.length - 1, HWF.i + 1) : k === 'prev' ? Math.max(0, HWF.i - 1) : 0; hwFig(); document.querySelector(`#hw-fig [data-hwf="${k}"]:not([disabled])`)?.focus({ preventScroll: true }); return; }
-    const tt = e.target.closest('[data-tt]'); if (tt) { const c = HWG.b.split(''); c[+tt.dataset.tt] = 'O'; HWG.b = c.join(''); HWG.turn = 'x'; hwGame(); setTimeout(() => { if (ttWin(HWG.b) === ' ' && HWG.b.includes(' ')) ttCpu(); else HWG.turn = 'o'; hwGame(); document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); }, 350); return; }
+    const tt = e.target.closest('[data-tt]'); if (tt) { ttStart(+tt.dataset.tt); if (!HWG.code) document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); else document.querySelector('#hw-game .tp [data-tpa="play"]')?.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-ttskip]')) { const S = TPS[ttAnimId()]; if (S) { tpStop(S); S.i = S.spec.frames.length - 1; tpRender(S); } document.querySelector('#hw-game [data-tt]:not([disabled])')?.focus({ preventScroll: true }); return; }
     const og = e.target.closest('[data-hwpage]'); if (og) { const box = document.getElementById('hw-pdf-box'); if (HWPDF.url) { HWPDF.page = +og.dataset.hwpage; hwPdf(); } box?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); if (!HWPDF.url) box?.querySelector('[data-hwfile]')?.focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-hwpdfrm]')) { hwPdfSet(null, '', true); return; }
-    const nw = e.target.closest('[data-ttnew]'); if (nw) { HWG.b = '         '; HWG.turn = 'o'; if (nw.dataset.ttnew === 'x') ttCpu(); hwGame(); return; }
+    const nw = e.target.closest('[data-ttnew]'); if (nw) { const S = TPS[ttAnimId()]; if (S) tpStop(S); HWG.b = '         '; HWG.turn = 'o'; HWG.anim = null; HWG.round++; HWG.cpuFirst = nw.dataset.ttnew === 'x'; if (HWG.cpuFirst) ttStart(null); else hwGame(); return; }
   });
   v.addEventListener('change', e => {
     if (cmToggle(e)) return;
     if (e.target.closest('[data-hwfile]')) { hwPdfFile(e.target.files && e.target.files[0]); return; }
     if (e.target.closest('[data-hwguard]')) { HWB.guard = e.target.checked; v.querySelectorAll('[data-hwb]').forEach(i => { HWB[i.dataset.hwb] = i.value; }); HWB.out = null; hwCalc(); return; }
     if (e.target.closest('[data-tthint]')) { HWG.hints = e.target.checked; hwGame(); document.querySelector('[data-tthint]')?.focus(); }
+    if (e.target.closest('[data-ttcode]')) { HWG.code = e.target.checked; const S = TPS[ttAnimId()]; if (S) { tpStop(S); S.i = S.spec.frames.length - 1; } hwGame(); document.querySelector('[data-ttcode]')?.focus(); }
   });
   v.addEventListener('dragover', e => { const d = e.target.closest('[data-hwdrop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
   v.addEventListener('dragleave', e => { const d = e.target.closest('[data-hwdrop]'); if (d) d.classList.remove('over'); });
