@@ -1120,13 +1120,13 @@ pre.cmc .cl-c{display:none}
 @keyframes ttnx{from{background:var(--accent-soft)}}
 @media (prefers-reduced-motion:reduce){.tt.big>button.nx,.tt>span.nx{animation:none}}
 .tt-struct{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 12px}
-.tt-struct ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}.tt-struct ul ul{margin-left:14px;border-left:2px solid var(--rule);padding-left:10px}
+.tt-struct ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}.tt-struct ul ul{margin-left:14px;border-left:2px solid var(--rule);padding-left:10px}.tt-st-main{display:none}
 .tt-struct li{display:grid;gap:0}.tt-struct li>code{font-size:12.5px;justify-self:start;padding:1px 6px;border-radius:5px;transition:background .2s}
 .tt-struct li.on>code{background:var(--accent);color:#fff}.tt-struct li.on>span{color:var(--ink)}
 .tt-kids{display:flex;flex-wrap:wrap;gap:8px}.tt-mob{display:none}
 .tt-kid{position:relative;display:grid;justify-items:center;gap:3px;padding:6px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper)}
 .tt-kid.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}.tt-kid.best{border-color:var(--ok)}
-.tt-ks{font:700 13px var(--mono)}.tt-ks.p{color:var(--ok)}.tt-ks.m{color:var(--bad)}.tt-ks.q{color:var(--muted)}
+.tt-kl{display:flex;gap:5px;align-items:baseline;font-size:12px}.tt-ks{font:700 13px var(--mono)}.tt-ks.p{color:var(--ok)}.tt-ks.m{color:var(--bad)}.tt-ks.q{color:var(--muted)}
 .tt-star{position:absolute;top:-8px;right:-6px;color:var(--ok);font-size:15px}
 @media (max-width:900px){.tt-game.with-code{grid-template-columns:minmax(0,1fr)}.tt-game.with-code .tt-left{width:auto}#hw-tt-struct{position:sticky;top:62px;z-index:2}.tt-struct{box-shadow:0 4px 12px rgba(0,0,0,.10)}.tt-mob{display:flex;order:2;flex:none}.tt-mob>span{display:none}.tt-mob .tt{grid-template-columns:repeat(3,18px);grid-auto-rows:18px}.tt-struct{padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.tt-struct>b{display:none}.tt-struct li>span{display:none}.tt-struct ul,.tt-struct ul ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;border:0}.tt-struct li{display:flex}.tt-struct li>code{font-size:11.5px}.tt-kids{gap:6px}.tt-kid{padding:4px}.tt-kid .tt{grid-template-columns:repeat(3,17px);grid-auto-rows:17px}.tt-code{border-left:0;padding-left:0;border-top:3px solid var(--c-java);padding-top:12px}}
 .tt-tree{display:grid;gap:18px;justify-items:center;padding:6px 0}
@@ -1166,7 +1166,7 @@ pre.cmc .cl-c{display:none}
 .tp-ln i{display:inline-block;width:1.4em;font-style:normal;color:var(--accent)}
 .tp-ln.cur{background:var(--accent-soft);color:var(--ink);font-weight:600}
 .tp-side{display:grid;gap:10px;align-content:start}
-.tp-box{display:grid;gap:6px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
+.tp-st-h{display:none}.tp-box{display:grid;gap:6px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
 .tp-box>b{font-family:var(--display);font-size:12.5px;color:var(--muted);font-weight:600}
 .tp-vars{margin:0;display:grid;gap:3px}.tp-vars>div{display:flex;gap:10px;justify-content:space-between;padding:2px 6px;border-radius:6px;transition:background .3s}
 .tp-vars dt{color:var(--muted);font-size:13.5px}.tp-vars dd{margin:0;font-size:14.5px;font-weight:600;word-break:break-all;text-align:right}
@@ -1263,6 +1263,47 @@ pre.rz-code{font-size:12.5px;line-height:1.75;overflow-x:auto;margin:0}
 .rz-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}.rz-sel>label{min-width:0;display:grid;gap:4px}.rz-sel select{width:100%;max-width:100%;min-width:0;font-family:var(--mono);font-size:13px}
 .rz-tests{font-size:13px}.rz-tests tr.yes td:last-child{color:var(--ok);font-weight:700}.rz-tests tr.no td:last-child{color:var(--bad);font-weight:700}
 .tj-tabs{flex-wrap:wrap}.tj-blk h4{font-size:15px}
+
+/* game + code: use the width, keep the height down (wide screens) */
+@media (min-width:1100px){
+  .hw-game-box{width:min(1140px,calc(100vw - 40px));padding:12px 16px;gap:8px}
+  .hw-game-box>h3{font-size:18px}
+  .tt-game.with-code{grid-template-columns:212px minmax(0,1fr);gap:16px}
+  .tt-game.with-code .tt-left{width:212px;gap:8px}
+  .tt-game.with-code .tt.big{grid-template-columns:repeat(3,64px);grid-auto-rows:64px}.tt-game.with-code .tt.big>button{font-size:30px}
+  .tt-game.with-code .tt-left .fb{padding:6px 10px;font-size:14px}
+  .tt-game.with-code .tt-left .cmsw{font-size:13px}
+  .tt-game.with-code .tt-left .row{grid-template-columns:1fr 1fr;gap:6px}.tt-game.with-code .tt-left .row .btn{font-size:12.5px;padding:6px 8px;min-height:0;line-height:1.25}
+  .tt-code{gap:8px;padding-left:14px;container-type:inline-size}
+  .tt-struct{padding:6px 10px;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:2px 12px;align-items:start}
+  .tt-struct>b{align-self:center;writing-mode:horizontal-tb;max-width:7em;line-height:1.2}
+  .tt-struct ul{display:contents}.tt-struct>ul>li,.tt-struct ul ul{display:contents}
+  .tt-struct li{display:grid;gap:1px;align-content:start}.tt-struct li>span{font-size:12px;line-height:1.3}
+  .tt-struct>ul>li>code,.tt-struct>ul>li>span{display:none}
+  .tt-struct>ul>li{display:contents}.tt-struct .tt-st-main{display:grid}.tt-struct ul ul li.tt-st-main::before{content:none}
+  .tt-code .tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bar bar" "prog prog" "code code" "side side" "viz note";gap:7px 14px;align-items:start}
+  .tt-code .tp{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .tt-code .tp-main{display:contents}
+  .tt-code .tp-bar{grid-area:bar}.tt-code .tp-prog{grid-area:prog}
+  .tt-code .tp .tp-code{grid-area:code;line-height:1.4;font-size:11px;padding:6px 8px;column-count:2;column-gap:16px;column-rule:1px solid var(--rule);overflow:visible}
+  .tt-code .tp-code .tp-ln{break-inside:avoid;white-space:pre}.tt-code .tp-code .tp-ln:nth-child(14){break-before:column}
+  .tt-code .tp-side{grid-area:side;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.tt-code .tp-box{grid-template-columns:minmax(0,1fr)}.tt-code .tp-box>b{font-size:12px}.tt-code .tp-viz{grid-area:viz}.tt-code .tp-note{grid-area:note;margin:0;font-size:14px;padding:7px 12px;min-height:0}
+  .tt-code .tp-box{padding:5px 8px;gap:3px}
+  .tt-code .tp-vars{display:flex;flex-wrap:wrap;gap:4px}.tt-code .tp-vars>div{display:flex;gap:6px;padding:1px 7px;border-radius:6px;background:var(--code-bg)}.tt-code .tp-vars dt,.tt-code .tp-vars dd{margin:0;font-size:12.5px}
+  .tt-code .tp-st-v{display:none}.tt-code .tp-st-h{display:inline}
+  .tt-code .tp-stack{display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;justify-content:flex-end;gap:4px}.tt-code .tp-stack li{white-space:nowrap}.tt-code .tp-stack li{font-size:12px;padding:1px 7px}
+  .tt-code .tp-stack li+li::after{content:'›';margin-left:6px;color:var(--muted)}
+  .tt-code .tt-kids{gap:5px;flex-wrap:wrap}.tt-code .tt-kid{padding:3px;gap:2px}
+  .tt-code .tt-kids{gap:4px;flex-wrap:wrap}.tt-code .tt-kid .tt{grid-template-columns:repeat(3,13px);grid-auto-rows:13px;gap:1px}.tt-code .tt-kid .tt>span{font-size:9.5px}
+  .tt-kl{display:flex;gap:5px;align-items:baseline;font-size:11.5px}
+  .tt-code .tt-idle{max-height:none;line-height:1.4;font-size:11px;column-count:2;column-gap:16px;column-rule:1px solid var(--rule);white-space:pre}
+}
+@media (min-width:1100px){@container (max-width:859px){
+  .tt-code .tp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"bar bar" "prog prog" "code side" "code viz" "code note"}
+  .tt-code .tp-code{column-count:1;font-size:11px;overflow-x:auto}.tt-code .tp-code .tp-ln:nth-child(14){break-before:auto}
+  .tt-code .tp-side{grid-template-columns:minmax(0,1fr)}
+  .tt-code .tt-idle{column-count:1}
+}}
 </style>
 </head>
 <body data-lang="de">
@@ -2105,7 +2146,7 @@ Oma = renate.</pre>
       <div data-hwsol="h5d"></div>
     </article>
 
-    <div class="hw-calc-box">
+    <div class="hw-calc-box hw-game-box">
       <h3><span class="de">Spiel gegen deine Lösung</span><span class="en">Play against your solution</span></h3>
       <p class="small muted"><span class="de">Der Computer zieht genau wie makeMove() auf dem vollständig ausgeklappten Baum. Bei bestem Spiel endet TicTacToe immer unentschieden – mehr als ein Unentschieden ist gegen diesen Gegner nicht drin.</span><span class="en">The computer moves exactly like makeMove() on the fully unfolded tree. With perfect play TicTacToe always ends in a draw – against this opponent a draw is the best you can get.</span></p>
       <div id="hw-game"></div>

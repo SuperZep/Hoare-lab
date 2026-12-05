@@ -379,18 +379,18 @@ const ttDiff = (a, b) => [...a].findIndex((c, i) => c !== b[i]);
 const TTC = new Map();
 function ttCount(b, min) { const k = b + min; if (TTC.has(k)) return TTC.get(k); const v = 1 + ttSucc(b, min).reduce((a, x) => a + ttCount(x, !min), 0); TTC.set(k, v); return v; }
 const TT_LOOP = cpuFirst => { const de = lang === 'de'; return [
-  `GameState g = new GameState();          // ${de ? 'vereinfacht: leeres Brett' : 'simplified: empty board'}`,
-  `boolean min = ${cpuFirst};${cpuFirst ? `                     // ${de ? 'der Computer (X) beginnt' : 'the computer (X) starts'}` : `                    // ${de ? 'du (O, Max) beginnst' : 'you (O, Max) start'}`}`,
+  `GameState g = new GameState();  // ${de ? 'vereinfacht: leeres Brett' : 'simplified: empty board'}`,
+  `boolean min = ${cpuFirst};${cpuFirst ? `             // ${de ? 'der Computer (X) beginnt' : 'the computer (X) starts'}` : `            // ${de ? 'du (O, Max) beginnst' : 'you (O, Max) start'}`}`,
   'while (g.getSuccessors(min).length > 0) {',
   '    if (!min) {',
-  `        g = zugVomMenschen(g);           // ${de ? 'du klickst ein Feld' : 'you click a square'}`,
+  `        g = zugVomMenschen(g);  // ${de ? 'du klickst ein Feld' : 'you click a square'}`,
   '    } else {',
   '        MinMaxTree t = new MinMaxTree(true, g).unfold(9);',
   '        g = t.makeMove().getState();',
   '    }',
   '    min = !min;',
   '}',
-  `int ergebnis = g.evaluate();            // ${de ? '−1, 0 oder 1' : '−1, 0 or 1'}`]; };
+  `int ergebnis = g.evaluate();    // ${de ? '−1, 0 oder 1' : '−1, 0 or 1'}`]; };
 const TT_M0 = 13; // first line of makeMove in the listing
 const ttCode = cpuFirst => TT_LOOP(cpuFirst).concat([''], HWCODE.move.map(x => x[0]));
 const TJT = (de, en) => ({ de, en });
@@ -415,7 +415,7 @@ function ttRound(b0, human, cpuFirst) {
   fr(3, 'loop', TJT('min ist true, also !min falsch: weiter im else-Zweig – der Computer zieht.', 'min is true, so !min is false: on to the else branch – the computer moves.'), { v: { min: true }, board: b });
   const kids = ttSucc(b, true), sc = kids.map(k => ttScore(k, false)), sz = kids.map(k => ttCount(k, false)), sq = kids.map(k => ttDiff(b, k)), N = ttCount(b, true);
   const known = new Set(); let cur = -1, best = -1;
-  const viz = () => { const K = new Set(known), c = cur, bb = best; return () => `<div class="tt-kids">${kids.map((k, i) => `<div class="tt-kid ${i === c ? 'cur' : ''} ${i === bb ? 'best' : ''}"><span class="mono small">[${i}]</span>${ttMini(k, sq[i])}${K.has(i) ? `<b class="tt-ks ${sc[i] > 0 ? 'p' : sc[i] < 0 ? 'm' : ''}">${sc[i] > 0 ? '+1' : sc[i] < 0 ? '−1' : '0'}</b>` : '<b class="tt-ks q">?</b>'}${i === bb ? '<span class="tt-star" aria-label="best">★</span>' : ''}</div>`).join('')}</div>`; };
+  const viz = () => { const K = new Set(known), c = cur, bb = best; return () => `<div class="tt-kids">${kids.map((k, i) => `<div class="tt-kid ${i === c ? 'cur' : ''} ${i === bb ? 'best' : ''}">${ttMini(k, sq[i])}<span class="tt-kl"><span class="mono">[${i}]</span>${K.has(i) ? `<b class="tt-ks ${sc[i] > 0 ? 'p' : sc[i] < 0 ? 'm' : ''}">${sc[i] > 0 ? '+1' : sc[i] < 0 ? '−1' : '0'}</b>` : '<b class="tt-ks q">?</b>'}</span>${i === bb ? '<span class="tt-star" aria-label="best">★</span>' : ''}</div>`).join('')}</div>`; };
   fr(6, 'unfold', TJT(`unfold(9) klappt den ganzen restlichen Spielbaum aus: ${N} Knoten. Die Wurzel ist das Brett links, darunter ${kids.length} Kinder – ein Kind pro freiem Feld.`, `unfold(9) unfolds the whole remaining game tree: ${N} nodes. The root is the board on the left, below it ${kids.length} children – one child per free square.`), { v: { min: true, Knoten: N }, board: b, viz: viz() });
   const st = ['main', 't.makeMove()'], fv = o => Object.assign({ min: true }, o);
   fr(7, 'move', TJT('makeMove() wird auf der Wurzel aufgerufen: welches Kind ist das beste?', 'makeMove() is called on the root: which child is the best?'), { v: fv({}), board: b, viz: viz() });
@@ -448,7 +448,7 @@ function ttStruct(m, view, nx) {
   const de = lang === 'de', it = (k, code, d) => `<li class="${m === k ? 'on' : ''}"><code>${code}</code><span class="small muted">${esc(d)}</span></li>`;
   return `<div class="tt-struct" aria-label="${de ? 'Aufbau des Codes' : 'Structure of the code'}">${view ? `<div class="tt-mob" aria-hidden="true">${ttMini(view, nx)}<span class="small muted">${de ? 'das Brett von oben' : 'the board from above'}</span></div>` : ''}<b class="small">${de ? 'Aufbau des Codes' : 'Structure of the code'}</b>
     <ul><li class="${m === 'loop' ? 'on' : ''}"><code>main</code><span class="small muted">${de ? 'Spielschleife: wer ist am Zug?' : 'game loop: who is to move?'}</span>
-      <ul>${it('unfold', 'unfold(9) → unfold()', de ? 'HA 5 a, b: Spielbaum bauen' : 'HA 5 a, b: build the game tree')}${it('move', 'makeMove()', de ? 'HA 5 d: bestes Kind wählen' : 'HA 5 d: choose the best child')}
+      <ul class="tt-st-in"><li class="${m === 'loop' ? 'on' : ''} tt-st-main"><code>main</code><span class="small muted">${de ? 'Spielschleife: wer ist am Zug?' : 'game loop: who is to move?'}</span></li>${it('unfold', 'unfold(9) → unfold()', de ? 'HA 5 a, b: Spielbaum bauen' : 'HA 5 a, b: build the game tree')}${it('move', 'makeMove()', de ? 'HA 5 d: bestes Kind wählen' : 'HA 5 d: choose the best child')}
         <li class="${m === 'score' ? 'on' : ''}"><code>score()</code><span class="small muted">${de ? 'HA 5 c: rekursiv, Blätter mit evaluate()' : 'HA 5 c: recursive, leaves with evaluate()'}</span></li></ul></li></ul></div>`;
 }
 const ttMini = (b, nx) => `<div class="tt" role="img" aria-label="${esc(b.split('').map(c => c === ' ' ? '·' : c).join(''))}">${b.split('').map((c, i) => `<span class="${c === 'X' ? 'x' : c === 'O' ? 'o' : ''}${i === nx ? ' nx' : ''}">${c === ' ' ? '' : c}</span>`).join('')}</div>`;

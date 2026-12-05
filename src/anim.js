@@ -6,9 +6,9 @@
 const TPS = {};
 const TPT = {
   de: { play: 'Abspielen', pause: 'Pause', again: 'Nochmal', back: 'Schritt zurück', fwd: 'Schritt vor', first: 'Zum Anfang', step: 'Schritt {i} von {n}', speed: 'Tempo', slow: 'langsam', mid: 'mittel', fast: 'schnell',
-        vars: 'Variablen', stack: 'Aufrufe (oben = aktiv)', none: '—', title: 'Ablauf animiert' },
+        vars: 'Variablen', stack: 'Aufrufe (oben = aktiv)', stackH: 'Aufrufe (rechts = aktiv)', none: '—', title: 'Ablauf animiert' },
   en: { play: 'Play', pause: 'Pause', again: 'Again', back: 'Step back', fwd: 'Step forward', first: 'To the start', step: 'Step {i} of {n}', speed: 'Speed', slow: 'slow', mid: 'medium', fast: 'fast',
-        vars: 'Variables', stack: 'Calls (top = active)', none: '—', title: 'Animated run' }
+        vars: 'Variables', stack: 'Calls (top = active)', stackH: 'Calls (right = active)', none: '—', title: 'Animated run' }
 };
 const tpt = (k, rep) => { let s = TPT[lang][k] ?? TPT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const TP_SPEED = { slow: 1500, mid: 850, fast: 320 };
@@ -32,7 +32,7 @@ function tpInner(S) {
   const changed = k => !prev || !prev.v || JSON.stringify(prev.v[k]) !== JSON.stringify(vs[k]);
   const fmt = x => Array.isArray(x) ? `{${x.join(', ')}}` : x === null ? 'null' : typeof x === 'boolean' ? String(x) : String(x);
   const vars = names.length ? `<div class="tp-box"><b>${esc(tpt('vars'))}</b><dl class="tp-vars">${names.map(k => `<div class="${changed(k) && S.i > 0 ? 'ch' : ''}"><dt class="mono">${esc(k)}</dt><dd class="mono">${esc(fmt(vs[k]))}</dd></div>`).join('')}</dl></div>` : '';
-  const st = f.st && f.st.length ? `<div class="tp-box"><b>${esc(tpt('stack'))}</b><ol class="tp-stack" reversed>${f.st.slice().reverse().map((x, k) => `<li class="${k === 0 ? 'top' : ''} mono">${esc(x)}</li>`).join('')}</ol></div>` : '';
+  const st = f.st && f.st.length ? `<div class="tp-box"><b><span class="tp-st-v">${esc(tpt('stack'))}</span><span class="tp-st-h">${esc(tpt('stackH'))}</span></b><ol class="tp-stack" reversed>${f.st.slice().reverse().map((x, k) => `<li class="${k === 0 ? 'top' : ''} mono">${esc(x)}</li>`).join('')}</ol></div>` : '';
   const side = vars || st ? `<div class="tp-side">${vars}${st}</div>` : '';
   const playLab = S.playing ? '⏸ ' + tpt('pause') : S.i >= n - 1 ? '↻ ' + tpt('again') : '▶ ' + tpt('play');
   return `<div class="tp-bar"><button type="button" class="btn primary tp-play" data-tpa="play" aria-pressed="${S.playing}">${esc(playLab)}</button>
