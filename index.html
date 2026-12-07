@@ -680,7 +680,11 @@ body.touring{overflow:hidden}
 .dl-topic.t-java{--tc:var(--c-java)}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
-.dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}
+.dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}.dl-topic.t-khs,.dl-topic.t-khh{--tc:var(--c-classes)}
+.dl-swap{display:grid;gap:8px;padding:12px 14px;border:1px dashed var(--rule);border-radius:12px;background:var(--paper)}.dl-swap p{margin:0}
+.dl-swap-b{font-size:13.5px;margin-left:auto}.dl-card-h .dl-swap-b + .rep-link{margin-left:0}
+.dl-khq{margin:0;padding:10px 14px;border-left:3px solid var(--c-classes);background:color-mix(in srgb,var(--c-classes) 7%,transparent);border-radius:0 8px 8px 0;font-style:italic;font-size:18px}
+.dl-opt .mono{font-size:14px;word-break:break-word}
 .dl-jt{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.dl-jt .tv-wrap{max-width:520px}.dl-jt pre{margin:0;font-size:13px;overflow-x:auto}@media (max-width:700px){.dl-jt{grid-template-columns:minmax(0,1fr)}}
 .dl-rev{font-family:var(--display);font-size:13px;font-weight:600;color:var(--warn)}
 .dl-count{margin-left:auto;font-size:12px;color:var(--muted)}
@@ -1621,7 +1625,7 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
     <div class="kicker">Programmierung · WS 2026/27</div>
     <h1 id="weeks-title"><span class="de">Semester-Wochenplan</span><span class="en">Semester week by week</span></h1>
     <p class="lede"><span class="de">Woche für Woche: was gerade in der Vorlesung dran ist, was du hier im Hoare Lab dazu übst und welche Seite im Netz dich weiterbringt.</span><span class="en">Week by week: what the lecture is covering, what you can practise here in Hoare Lab, and which site on the web takes you further.</span></p>
-    <p class="wk-disc small"><span class="de">Orientierungsplan: Die Reihenfolge folgt den Kapiteln der Vorlesung, das genaue Tempo legt die Vorlesung fest. Verbindlich sind die Ankündigungen im Moodle-Kurs und die wöchentlichen Übungsblätter. Vorlesungszeit laut RWTH: 12. Oktober 2026 bis 5. Februar 2027, Weihnachtspause 23. Dezember bis 5. Januar.</span><span class="en">Orientation plan: the order follows the chapters of the lecture; the lecture sets the actual pace. The announcements in the Moodle course and the weekly exercise sheets are what counts. Lecture period according to RWTH: 12 October 2026 to 5 February 2027, Christmas break 23 December to 5 January.</span></p>
+    <p class="wk-disc small"><span class="de">Orientierungsplan: Die Reihenfolge folgt den Kapiteln der Vorlesung, das genaue Tempo legt die Vorlesung fest. Verbindlich sind die Ankündigungen im Moodle-Kurs und die wöchentlichen Übungsblätter. Vorlesungszeit laut RWTH: 12. Oktober 2026 bis 5. Februar 2027, Weihnachtspause 23. Dezember bis 5. Januar. Stand 7. Dezember: Der Plan ist um eine Woche nach hinten verschoben; in der Woche ab 7. Dezember ist Woche 10 dran. Pause und Vorlesungsende bleiben, deshalb bleibt am Ende eine Woche für Wiederholung.</span><span class="en">Orientation plan: the order follows the chapters of the lecture; the lecture sets the actual pace. The announcements in the Moodle course and the weekly exercise sheets are what counts. Lecture period according to RWTH: 12 October 2026 to 5 February 2027, Christmas break 23 December to 5 January. As of 7 December the plan has been moved back by one week; the week starting 7 December is week 10. The break and the end of lectures stay the same, so one week for review remains at the end.</span></p>
   </div>
   <div id="weeks" class="wk-wrap"></div>
   <div class="pager"><a class="btn" href="#prog">← Programmierung</a><a class="btn primary" href="#resources"><span class="de">Weiterlernen →</span><span class="en">Learn more →</span></a></div>
@@ -7452,7 +7456,7 @@ const ST_TOPICS = [
   ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { gen: 'jtree' }, '#trees'],
   ['oo-design', { de: 'Klassenhierarchie entwerfen', en: 'Designing class hierarchies' }, { href: '#kh-ex' }, '#classes']
 ];
-const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog' };
+const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog', khs: 'oo-design', khh: 'oo-design' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
   h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
 function stFresh() { return { v: 1, t: {}, e: {} }; }
@@ -7543,7 +7547,8 @@ function initProgress() {
    (Leitner boxes: 1, 3, 7, 14 days). A streak counts consecutive days. */
 const DT = {
   de: {
-    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation', t_jtree: 'Bäume · Java-Methode verfolgen', jtree_q: 'Was liefert {f} für diesen Baum?',
+    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation', t_jtree: 'Bäume · Java-Methode verfolgen', t_khs: 'Klassenhierarchie · Satz → Baustein', t_khh: 'Klassenhierarchie · Java-Kopf',
+    swap: 'Thema tauschen', swap_h: 'Statt dieser Aufgabe eine zu diesem Thema:', swap_note: 'Die getauschte Aufgabe zählt wie jede andere. Eine Wiederholung, die du tauschst, kommt später wieder.', swap_later: 'laut Plan ab Woche {n}', swap_close: 'Abbrechen', jtree_q: 'Was liefert {f} für diesen Baum?',
     check: 'Prüfen', next: 'Weiter', retry: 'Nochmal versuchen', reveal: 'Lösung zeigen', finish: 'Runde abschließen',
     right: 'Richtig.', wrong: 'Noch nicht.', revealed: 'Lösung', review: 'Wiederholung',
     syntax: 'Die Formel ist nicht lesbar. Schreibe zum Beispiel x + 2 > 5 && y >= 0.', unknown: 'Unbekannte Variable: {v}. Erlaubt sind x und y.',
@@ -7585,7 +7590,8 @@ const DT = {
     wd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], today: 'heute'
   },
   en: {
-    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification', t_jtree: 'Trees · tracing a Java method', jtree_q: 'What does {f} return for this tree?',
+    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification', t_jtree: 'Trees · tracing a Java method', t_khs: 'Class hierarchy · sentence → building block', t_khh: 'Class hierarchy · Java header',
+    swap: 'Swap topic', swap_h: 'Instead of this task, one on this topic:', swap_note: 'The swapped task counts like any other. A review you swap comes back later.', swap_later: 'in the plan from week {n}', swap_close: 'Cancel', jtree_q: 'What does {f} return for this tree?',
     check: 'Check', next: 'Next', retry: 'Try again', reveal: 'Show solution', finish: 'Finish round',
     right: 'Correct.', wrong: 'Not yet.', revealed: 'Solution', review: 'Review',
     syntax: 'The formula cannot be read. Write, for example, x + 2 > 5 && y >= 0.', unknown: 'Unknown variable: {v}. Only x and y are allowed.',
@@ -7918,8 +7924,8 @@ function genUnify(seed) {
   };
 }
 
-const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify, jtree: genJtree };
-const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify', 'jtree']; // append only: the transfer code stores indices
+const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify, jtree: genJtree, khs: s => khDailyS(s), khh: s => khDailyH(s) };
+const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify', 'jtree', 'khs', 'khh']; // append only: the transfer code stores indices
 const DITEMS = {};
 function dItem(it) { const k = it.g + ':' + it.s; return DITEMS[k] || (DITEMS[k] = DGEN[it.g](it.s)); }
 
@@ -7974,7 +7980,7 @@ function dFilterSession(S) { // replace open tasks whose topic is not allowed (k
   if (!S || S.done || S.focus) return false;
   const al = dAllowed(), ok = new Set(al); let ch = false, j = 0;
   S.items.forEach((it, k) => {
-    if (S.res[k] || ok.has(it.g)) return;
+    if (S.res[k] || it.own || ok.has(it.g)) return;
     const g = al[(k + j++) % al.length];
     S.items[k] = { g, s: dHash(S.date + '#' + S.round + '#r' + k + '#' + g) }; ch = true;
   });
@@ -8019,7 +8025,7 @@ function dPack() {
     n: DS.stats.n, k: DS.stats.ok, x: Object.entries(DS.box).map(([key, v]) => { const [g, sd] = key.split(':'); return [gi(g), (+sd).toString(36), v.b, v.d - t]; }) };
   try { if (WDONE.size) o.w = [...WDONE]; } catch (e) {}
   const S = DS.sess;
-  if (S && S.date === dToday()) o.q = [S.round, S.idx, S.done ? 1 : 0, S.items.map(i => [gi(i.g), i.s.toString(36), i.rev ? 1 : 0]), S.res.map(r => r ? (r.ok ? 1 : 0) : -1)];
+  if (S && S.date === dToday()) o.q = [S.round, S.idx, S.done ? 1 : 0, S.items.map(i => [gi(i.g), i.s.toString(36), (i.rev ? 1 : 0) | (i.own ? 2 : 0)]), S.res.map(r => r ? (r.ok ? 1 : 0) : -1)];
   return o;
 }
 function dUnpack(o) {
@@ -8031,7 +8037,7 @@ function dUnpack(o) {
   for (const [i, sd, b, d] of o.x) R.box[g(i) + ':' + parseInt(sd, 36)] = { b: Math.min(4, Math.max(1, +b)), d: o.t + d };
   if (o.q && dStr(o.t) === dToday()) {
     const [round, idx, done, items, res] = o.q;
-    R.sess = { date: dToday(), round, idx, done: !!done, items: items.map(([i, sd, rv]) => ({ g: g(i), s: parseInt(sd, 36), ...(rv ? { rev: true } : {}) })), res: res.map(r => r < 0 ? null : { ok: r === 1 }) };
+    R.sess = { date: dToday(), round, idx, done: !!done, items: items.map(([i, sd, rv]) => ({ g: g(i), s: parseInt(sd, 36), ...(rv & 1 ? { rev: true } : {}), ...(rv & 2 ? { own: true } : {}) })), res: res.map(r => r < 0 ? null : { ok: r === 1 }) };
   }
   return R;
 }
@@ -8152,7 +8158,7 @@ function dCard(S) {
   const key = `data-dl="a"`;
   let input = '';
   if (G.kind === 'mc') {
-    input = `<div class="dl-opts" role="radiogroup">${G.opts.map((o, i) => { const sel = DC.v.a === String(i), right = DC.fb && i === G.answer, wrongSel = DC.fb && sel && i !== G.answer; return `<button type="button" class="dl-opt ${sel ? 'sel' : ''} ${right ? 'right' : ''} ${wrongSel ? 'wrong' : ''}" data-opt="${i}" role="radio" aria-checked="${sel}" ${DC.fb ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span>${esc(dt(o))}</button>`; }).join('')}</div>`;
+    input = `<div class="dl-opts" role="radiogroup">${G.opts.map((o, i) => { const sel = DC.v.a === String(i), right = DC.fb && i === G.answer, wrongSel = DC.fb && sel && i !== G.answer; return `<button type="button" class="dl-opt ${sel ? 'sel' : ''} ${right ? 'right' : ''} ${wrongSel ? 'wrong' : ''}" data-opt="${i}" role="radio" aria-checked="${sel}" ${DC.fb ? 'disabled' : ''}><span class="k">${'ABCDEF'[i]}</span><span class="${G.mono ? 'mono' : ''}">${esc(typeof o === 'object' ? dL(o) : dt(o))}</span></button>`; }).join('')}</div>`;
   } else {
     const ph = G.kind === 'num' ? dt('java_ph') : G.kind === 'unify' ? dt('unify_ph') : G.kind === 'text' ? dt(G.ph) : 'x + 2 > 5';
     input = `<div class="dl-in"><input id="dl-input" class="mono" ${key} value="${esc(DC.v.a || '')}" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" autocapitalize="off" ${G.kind === 'num' ? 'inputmode="numeric"' : ''} ${locked || DC.v.n === '1' ? 'disabled' : ''} aria-label="${esc(dt('t_' + G.topic))}">
@@ -8168,7 +8174,8 @@ function dCard(S) {
   else if (DC.fb && !DC.fb.err) btns = `<button type="button" class="btn" data-dact="reveal">${esc(dt('reveal'))}</button><button type="button" class="btn primary" data-dact="check">${esc(dt('check'))}</button>`;
   else if (G.kind !== 'mc') btns = `<button type="button" class="btn primary" data-dact="check">${esc(dt('check'))}</button>`;
   return `<article class="dl-card" aria-live="polite">
-    <div class="dl-card-h"><span class="dl-topic t-${G.topic}">${esc(dt('t_' + G.topic))}</span>${it.rev ? `<span class="dl-rev">↻ ${esc(dt('review'))}</span>` : ''}<span class="dl-count mono">${esc(dt('task_of', { i: S.idx + 1, n: S.items.length }))}</span>${reportLink({ area: 'Täglich', id: it.g + ':' + it.s, name: dt('t_' + G.topic), answer: DC.v.a || (DC.v.n === '1' ? 'nicht unifizierbar' : '') })}</div>
+    <div class="dl-card-h"><span class="dl-topic t-${G.topic}">${esc(dt('t_' + G.topic))}</span>${it.rev ? `<span class="dl-rev">↻ ${esc(dt('review'))}</span>` : ''}<span class="dl-count mono">${esc(dt('task_of', { i: S.idx + 1, n: S.items.length }))}</span>${!r && !DC.fb && !DC.shown ? `<button type="button" class="linkbtn dl-swap-b" data-dact="swap" aria-expanded="${!!DC.swap}">⇄ ${esc(dt('swap'))}</button>` : ''}${reportLink({ area: 'Täglich', id: it.g + ':' + it.s, name: dt('t_' + G.topic), answer: DC.v.a || (DC.v.n === '1' ? 'nicht unifizierbar' : '') })}</div>
+    ${DC.swap && !r && !DC.fb && !DC.shown ? dSwapHTML(it) : ''}
     <div class="dl-q">${G.body()}</div>
     ${input}
     ${fbh}
@@ -8201,18 +8208,31 @@ function renderDaily() {
   const inp = document.getElementById('dl-input');
   if (inp && !inp.disabled && !DSY.open && document.activeElement === document.body && innerWidth > 720) inp.focus({ preventScroll: true });
 }
+/* swap the current open task for one on a topic the student picks (any topic, also outside the plan) */
+function dSwapHTML(it) {
+  const al = new Set(dAllowed());
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees', khs: 'classes', khh: 'classes' };
+  const chip = g => `<button type="button" class="dl-top s-${DSUBJ[g]}" data-dswap="${g}"><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${al.has(g) ? '' : `<em>${esc(dt('swap_later', { n: dIntro(g).n }))}</em>`}</button>`;
+  const gr = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree', 'khs', 'khh']].map(x => `<span class="chip-g">${x.filter(g => g !== it.g).map(chip).join('')}</span>`).join('');
+  return `<div class="dl-swap" role="group" aria-label="${esc(dt('swap'))}"><p class="small"><b>${esc(dt('swap_h'))}</b></p><div class="dl-tops">${gr}</div><p class="small muted">${esc(dt('swap_note'))} <button type="button" class="linkbtn" data-dact="swap">${esc(dt('swap_close'))}</button></p></div>`;
+}
+function dSwap(g) {
+  const S = dSession(); if (S.done || S.res[S.idx] || !DGEN[g]) return;
+  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true };
+  DC = { v: {}, fb: null, shown: false }; dSave(); renderDaily(); dFocusAfter('#dl-input, .dl-opt');
+}
 let DTOPEN = false;
 function dTopicsHTML() {
   const own = Array.isArray(DS.topics) && DS.topics.length, al = dAllowed(), cur = dPlanInfo();
   const wn = cur >= 0 && WEEKS[cur] ? (WEEKS[cur].n || null) : null;
   const sum = own ? dt('top_sum_own') : wn ? dt('top_sum_plan', { n: wn }) : al.length === DTOPICS.length ? dt('top_sum_all') : dt('top_sum_plan', { n: '–' });
   const names = al.map(g => dt('t_' + g).split(' · ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees' };
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees', khs: 'classes', khh: 'classes' };
   const chip = g => {
     const on = al.includes(g), intro = dIntro(g), locked = !own && !on;
     return `<button type="button" class="dl-top s-${DSUBJ[g]} ${on ? 'on' : ''}" data-dtop="${g}" aria-pressed="${on}" ${own ? '' : 'disabled'}><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${locked ? `<em>${esc(dt('top_from', { n: intro.n }))}</em>` : ''}</button>`;
   };
-  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
+  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree', 'khs', 'khh']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
   return `<details class="dl-topics" ${DTOPEN ? 'open' : ''}><summary><b>${esc(dt('top_l'))}:</b> ${esc(names)} <span class="muted">· ${esc(sum)}</span></summary>
     <div class="dl-top-body">
       <div class="dl-seg" role="radiogroup" aria-label="${esc(dt('top_l'))}">
@@ -8236,6 +8256,8 @@ function dAct(a) {
     if (!S.res[S.idx]) { S.res[S.idx] = { ok: res.ok }; dRecord(it, res.ok); dSave(); try { stRecord(GEN_TOPIC[it.g], res.ok, res.ok ? null : res.tip); } catch (e) {} }
     DC.fb = res; if (!res.ok && G.kind === 'mc') DC.shown = true;
     renderDaily(); dFocusAfter(res.ok || G.kind === 'mc' ? '[data-dact="next"]' : '#dl-input');
+  } else if (a === 'swap') {
+    DC.swap = !DC.swap; renderDaily(); dFocusAfter(DC.swap ? '[data-dswap]' : '[data-dact="swap"]');
   } else if (a === 'reveal') {
     const it = S.items[S.idx];
     if (!S.res[S.idx]) { S.res[S.idx] = { ok: false }; dRecord(it, false); dSave(); try { stRecord(GEN_TOPIC[it.g], false, null); } catch (e) {} }
@@ -8269,6 +8291,7 @@ function initDaily() {
   const root = document.getElementById('daily'); if (!root) return;
   root.addEventListener('click', e => {
     const o = e.target.closest('[data-opt]'); if (o && !o.disabled) { DC.v.a = o.dataset.opt; DC.fb = null; dAct('check'); return; }
+    const sw = e.target.closest('[data-dswap]'); if (sw) { dSwap(sw.dataset.dswap); return; }
     const b = e.target.closest('[data-dact]'); if (b) { dAct(b.dataset.dact); return; }
     const m = e.target.closest('[data-dtmode]');
     if (m) { DS.topics = m.dataset.dtmode === 'own' ? (Array.isArray(DS.topics) && DS.topics.length ? DS.topics : dAllowed()) : null; if (m.dataset.dtmode === 'own' && !DS.topics.length) DS.topics = dAllowed(); dTopicsChanged(); const f = root.querySelector(`[data-dtmode="${m.dataset.dtmode}"]`); if (f) f.focus({ preventScroll: true }); return; }
@@ -8300,7 +8323,7 @@ const WT = {
   de: {
     kicker: 'Programmierung · WS 2026/27', title: 'Semester-Wochenplan',
     lede: 'Woche für Woche: was gerade in der Vorlesung dran ist, was du hier im Hoare Lab dazu übst und welche Seite im Netz dich weiterbringt.',
-    disclaimer: 'Orientierungsplan: Die Reihenfolge folgt den Kapiteln der Vorlesung, das genaue Tempo legt die Vorlesung fest. Stand 24. November: Die Vorlesung ist bereits in Woche 9. Der Plan ist daran angepasst: Die ersten acht Wochen sind zusammengerückt, am Ende bleiben zwei Wochen für Wiederholung. Verbindlich sind die Ankündigungen im Moodle-Kurs und die wöchentlichen Übungsblätter.',
+    disclaimer: 'Orientierungsplan: Die Reihenfolge folgt den Kapiteln der Vorlesung, das genaue Tempo legt die Vorlesung fest. Stand 7. Dezember: Der Plan ist um eine Woche nach hinten verschoben; in der Woche ab 7. Dezember ist Woche 10 dran. Die Weihnachtspause und das Ende der Vorlesungszeit bleiben, deshalb bleibt am Ende eine Woche für Wiederholung. Verbindlich sind die Ankündigungen im Moodle-Kurs und die wöchentlichen Übungsblätter.',
     week: 'Woche {n}', now: 'diese Woche', done: 'erledigt', mark: 'Als erledigt markieren', lab: 'Im Hoare Lab', ext: 'Weiterlernen', daily: 'Täglich-Schwerpunkt',
     progress: '{k} von {n} Wochen erledigt', before: 'Das Semester beginnt am 12. Oktober 2026.', after: 'Die Vorlesungszeit ist vorbei: Jetzt zählt die Klausurvorbereitung.',
     jump: 'Zur aktuellen Woche', thisweek: 'Diese Woche in Programmierung', open_plan: 'Zum Wochenplan →', break: 'Weihnachtspause', exam: 'Klausurphase',
@@ -8317,7 +8340,7 @@ const WT = {
   en: {
     kicker: 'Programmierung · WS 2026/27', title: 'Semester week by week',
     lede: 'Week by week: what the lecture is covering, what you can practise here in Hoare Lab, and which site on the web takes you further.',
-    disclaimer: 'Orientation plan: the order follows the chapters of the lecture; the lecture sets the actual pace. As of 24 November the lecture is already in week 9. The plan has been adjusted: the first eight weeks are compressed, and two weeks for review remain at the end. The announcements in the Moodle course and the weekly exercise sheets are what counts.',
+    disclaimer: 'Orientation plan: the order follows the chapters of the lecture; the lecture sets the actual pace. As of 7 December the plan has been moved back by one week; the week starting 7 December is week 10. The Christmas break and the end of the lecture period stay the same, so one week for review remains at the end. The announcements in the Moodle course and the weekly exercise sheets are what counts.',
     week: 'Week {n}', now: 'this week', done: 'done', mark: 'Mark as done', lab: 'In Hoare Lab', ext: 'Learn more', daily: 'Daily focus',
     progress: '{k} of {n} weeks done', before: 'The semester starts on 12 October 2026.', after: 'The lecture period is over: now it is all about exam preparation.',
     jump: 'Go to the current week', thisweek: 'This week in Programmierung', open_plan: 'Open the week plan →', break: 'Christmas break', exam: 'Exam period',
@@ -8377,53 +8400,53 @@ const WEEKS = [
   { n: 1, k: 'java', s: { de: 'Einführung, erste Programme', en: 'Intro, first programs' }, d: '2026-10-12', ch: 'I · II.1.1', t: { de: 'Einführung, erste Java-Programme', en: 'Introduction, first Java programs' },
     x: { de: 'Was ist ein Programm, wie übersetzt und startet man es? Variablen, Ausgabe, die ersten Programme.', en: 'What is a program, how is it compiled and run? Variables, output, the first programs.' },
     lab: [['#prog', { de: 'Überblick Programmierung', en: 'Programmierung overview' }], ['#java', { de: 'Java-Seite', en: 'Java page' }]], ext: [['cb', 'Warmup-1', 'https://codingbat.com/java/Warmup-1'], ['dj']], daily: 'java' },
-  { n: 2, k: 'java', s: { de: 'Datentypen, Kontrollstrukturen', en: 'Data types, control flow' }, d: '2026-10-19', ch: 'II.1.2 · II.1.3', t: { de: 'Datentypen und Kontrollstrukturen', en: 'Data types and control structures' },
+  { n: 2, k: 'java', s: { de: 'Datentypen, Kontrollstrukturen', en: 'Data types, control flow' }, d: '2026-10-26', ch: 'II.1.2 · II.1.3', t: { de: 'Datentypen und Kontrollstrukturen', en: 'Data types and control structures' },
     x: { de: 'int, double, boolean, char; if, while, for. Ganzzahldivision und Modulo sind klassische Fallen.', en: 'int, double, boolean, char; if, while, for. Integer division and modulo are classic traps.' },
     lab: [['#daily', { de: 'Täglich: Java verfolgen', en: 'Daily: tracing Java' }]], ext: [['cb', 'Logic-1', 'https://codingbat.com/java/Logic-1'], ['cb', 'Warmup-2', 'https://codingbat.com/java/Warmup-2']], daily: 'java' },
-  { n: 3, k: 'hoare', s: { de: 'Hoare: Zuweisung', en: 'Hoare: assignment' }, d: '2026-10-22', ch: 'II.1.4', t: { de: 'Verifikation I: Hoare-Tripel und Zuweisung', en: 'Verification I: Hoare triples and assignment' },
+  { n: 3, k: 'hoare', s: { de: 'Hoare: Zuweisung', en: 'Hoare: assignment' }, d: '2026-10-29', ch: 'II.1.4', t: { de: 'Verifikation I: Hoare-Tripel und Zuweisung', en: 'Verification I: Hoare triples and assignment' },
     x: { de: 'Zusicherungen, Vor- und Nachbedingung, die Zuweisungsregel: von unten nach oben rechnen.', en: 'Assertions, pre- and postconditions, the assignment rule: working from the bottom up.' },
     lab: [['#hoare', { de: 'Lektion Hoare-Kalkül', en: 'Hoare logic lesson' }], ['#daily', { de: 'Täglich: schwächste Vorbedingung', en: 'Daily: weakest precondition' }]], ext: [['ptb']], daily: 'hwp' },
-  { n: 4, k: 'hoare', s: { de: 'Hoare: Invarianten', en: 'Hoare: invariants' }, d: '2026-10-29', ch: 'II.1.4', t: { de: 'Verifikation II: Schleifen und Invarianten', en: 'Verification II: loops and invariants' },
+  { n: 4, k: 'hoare', s: { de: 'Hoare: Invarianten', en: 'Hoare: invariants' }, d: '2026-11-05', ch: 'II.1.4', t: { de: 'Verifikation II: Schleifen und Invarianten', en: 'Verification II: loops and invariants' },
     x: { de: 'Die while-Regel: Invariante am Anfang, Erhalt im Rumpf, Nachbedingung am Ende.', en: 'The while rule: invariant at the start, preserved by the body, postcondition at the end.' },
     lab: [['#practice', { de: 'Übungen mit gegebener Invariante', en: 'Exercises with a given invariant' }], ['#daily', { de: 'Täglich: Invariante prüfen', en: 'Daily: checking an invariant' }]], ext: [], daily: 'hinv' },
-  { n: 5, k: 'hoare', s: { de: 'Invariante finden, Arrays', en: 'Finding invariants, arrays' }, d: '2026-11-05', ch: 'II.1.4 · II.1.5', t: { de: 'Invarianten finden, Terminierung, Arrays', en: 'Finding invariants, termination, arrays' },
+  { n: 5, k: 'hoare', s: { de: 'Invariante finden, Arrays', en: 'Finding invariants, arrays' }, d: '2026-11-12', ch: 'II.1.4 · II.1.5', t: { de: 'Invarianten finden, Terminierung, Arrays', en: 'Finding invariants, termination, arrays' },
     x: { de: 'Invariante selbst finden, Terminierung mit einer Variante zeigen; Reihungen (Arrays) in Java.', en: 'Finding the invariant yourself, proving termination with a variant; arrays in Java.' },
     lab: [['#practice', { de: 'Invariante finden, if/else, Arrays', en: 'Find the invariant, if/else, arrays' }], ['#exam-hoare', { de: 'Hoare-Klausur-Simulation', en: 'Hoare exam simulation' }]], ext: [['cb', 'Array-1', 'https://codingbat.com/java/Array-1']], daily: 'hinv' },
-  { n: 6, k: 'java', s: { de: 'Objekte, Klassen', en: 'Objects, classes' }, d: '2026-11-12', ch: 'II.2', t: { de: 'Objekte, Klassen und Methoden', en: 'Objects, classes and methods' },
+  { n: 6, k: 'java', s: { de: 'Objekte, Klassen', en: 'Objects, classes' }, d: '2026-11-19', ch: 'II.2', t: { de: 'Objekte, Klassen und Methoden', en: 'Objects, classes and methods' },
     x: { de: 'Klassen und Objekte, Methoden und Parameterübergabe: Werte gegen Referenzen.', en: 'Classes and objects, methods and parameter passing: values versus references.' },
     lab: [['#exam-java', { de: 'Java-Training: Parameter und Referenzen', en: 'Java training: parameters and references' }]], ext: [['exj'], ['cb', 'Array-2', 'https://codingbat.com/java/Array-2']], daily: 'java' },
-  { n: 7, k: 'java', s: { de: 'Datenabstraktion, Strings', en: 'Abstraction, strings' }, d: '2026-11-16', ch: 'II.2', t: { de: 'Datenabstraktion, Konstruktoren, Strings', en: 'Data abstraction, constructors, strings' },
+  { n: 7, k: 'java', s: { de: 'Datenabstraktion, Strings', en: 'Abstraction, strings' }, d: '2026-11-23', ch: 'II.2', t: { de: 'Datenabstraktion, Konstruktoren, Strings', en: 'Data abstraction, constructors, strings' },
     x: { de: 'Kapselung mit private, Konstruktoren, vordefinierte Klassen wie String.', en: 'Encapsulation with private, constructors, predefined classes such as String.' },
     lab: [['#exam-java', { de: 'Java-Training: Ausgaben mit int und String', en: 'Java training: output with int and String' }]], ext: [['cb', 'String-1', 'https://codingbat.com/java/String-1']], daily: 'java' },
-  { n: 8, k: 'java', s: { de: 'Rekursion, Listen', en: 'Recursion, lists' }, d: '2026-11-19', ch: 'II.3', t: { de: 'Rekursion und dynamische Datenstrukturen', en: 'Recursion and dynamic data structures' },
+  { n: 8, k: 'java', s: { de: 'Rekursion, Listen', en: 'Recursion, lists' }, d: '2026-11-26', ch: 'II.3', t: { de: 'Rekursion und dynamische Datenstrukturen', en: 'Recursion and dynamic data structures' },
     x: { de: 'Rekursive Methoden, Aufrufe zählen; verkettete Listen.', en: 'Recursive methods, counting calls; linked lists.' },
     lab: [['#exam-java', { de: 'Java-Training: Rekursion, verkettete Liste', en: 'Java training: recursion, linked list' }]], ext: [['cb', 'Recursion-1', 'https://codingbat.com/java/Recursion-1']], daily: 'java', daily2: ['jtree'] },
-  { n: 9, k: 'java', s: { de: 'Vererbung, Interfaces', en: 'Inheritance, interfaces' }, d: '2026-11-23', ch: 'II.4', t: { de: 'Vererbung, abstrakte Klassen, Interfaces', en: 'Inheritance, abstract classes, interfaces' },
+  { n: 9, k: 'java', s: { de: 'Vererbung, Interfaces', en: 'Inheritance, interfaces' }, d: '2026-11-30', ch: 'II.4', t: { de: 'Vererbung, abstrakte Klassen, Interfaces', en: 'Inheritance, abstract classes, interfaces' },
     x: { de: 'Unterklassen, dynamisches Binden, Überladen gegen Überschreiben, Interfaces und Pakete.', en: 'Subclasses, dynamic binding, overloading versus overriding, interfaces and packages.' },
-    lab: [['#classes', { de: 'Klassenhierarchie: Klausuraufgabe Teil a und b', en: 'Class hierarchy: exam task parts a and b' }], ['#exam-java', { de: 'Java-Training: dynamisches Binden', en: 'Java training: dynamic binding' }]], ext: [['exj', { de: 'Konzepte', en: 'concepts' }, 'https://exercism.org/tracks/java/concepts'], ['dj', { de: 'Objektorientierung', en: 'object-oriented programming' }, 'https://dev.java/learn/language/oop/']], daily: 'java' },
-  { n: 10, k: 'haskell', s: { de: 'Haskell: Grundlagen', en: 'Haskell basics' }, d: '2026-11-30', ch: 'III', t: { de: 'Haskell: Prinzipien, Deklarationen, Ausdrücke', en: 'Haskell: principles, declarations, expressions' },
+    lab: [['#classes', { de: 'Klassenhierarchie: Klausuraufgabe Teil a und b', en: 'Class hierarchy: exam task parts a and b' }], ['#exam-java', { de: 'Java-Training: dynamisches Binden', en: 'Java training: dynamic binding' }]], ext: [['exj', { de: 'Konzepte', en: 'concepts' }, 'https://exercism.org/tracks/java/concepts'], ['dj', { de: 'Objektorientierung', en: 'object-oriented programming' }, 'https://dev.java/learn/language/oop/']], daily: 'java', daily2: ['khs', 'khh'] },
+  { n: 10, k: 'haskell', s: { de: 'Haskell: Grundlagen', en: 'Haskell basics' }, d: '2026-12-07', ch: 'III', t: { de: 'Haskell: Prinzipien, Deklarationen, Ausdrücke', en: 'Haskell: principles, declarations, expressions' },
     x: { de: 'Funktionen statt Anweisungen, GHCi, Ausdrücke und ihre Typen.', en: 'Functions instead of statements, GHCi, expressions and their types.' },
     lab: [['#haskell', { de: 'Haskell-Seite', en: 'Haskell page' }], ['#daily', { de: 'Täglich: Typ bestimmen', en: 'Daily: finding the type' }]], ext: [['mooc', { de: 'Lektion 1', en: 'Lecture 1' }, 'https://haskell.mooc.fi/part1#lecture-1-and-so-it-begins'], ['play']], daily: 'htype' },
-  { n: 11, k: 'haskell', s: { de: 'Muster, Listen', en: 'Patterns, lists' }, d: '2026-12-07', ch: 'III', t: { de: 'Muster, Listen, Rekursion', en: 'Patterns, lists, recursion' },
+  { n: 11, k: 'haskell', s: { de: 'Muster, Listen', en: 'Patterns, lists' }, d: '2026-12-14', ch: 'III', t: { de: 'Muster, Listen, Rekursion', en: 'Patterns, lists, recursion' },
     x: { de: 'Pattern Matching, Listen und rekursive Funktionen auf Listen.', en: 'Pattern matching, lists and recursive functions on lists.' },
     lab: [['#exam-haskell', { de: 'Haskell-Training: Pattern Matching', en: 'Haskell training: pattern matching' }]], ext: [['mooc', { de: 'Lektion 2–3', en: 'Lectures 2–3' }, 'https://haskell.mooc.fi/part1#lecture-2-either-you-die-a-hero']], daily: 'htype' },
-  { n: 12, k: 'haskell', s: { de: 'Typen, Typklassen', en: 'Types, type classes' }, d: '2026-12-14', ch: 'III', t: { de: 'Typen und Datenstrukturen', en: 'Types and data structures' },
-    x: { de: 'Polymorphie, Typklassen, eigene Datentypen mit data, Bäume.', en: 'Polymorphism, type classes, your own data types with data, trees.' },
-    lab: [['#exam-haskell', { de: 'Haskell-Training: Typen bestimmen', en: 'Haskell training: determining types' }], ['#daily', { de: 'Täglich: Typ bestimmen', en: 'Daily: finding the type' }]], ext: [['mooc', { de: 'Lektion 4–5', en: 'Lectures 4–5' }, 'https://haskell.mooc.fi/part1#lecture-4-real-classy']], daily: 'htype' },
   { pause: true, k: 'pause', s: { de: 'Weihnachtspause', en: 'Christmas break' }, d: '2026-12-21', t: { de: 'Weihnachtspause (23.12. – 5.1.)', en: 'Christmas break (23 Dec – 5 Jan)' },
     x: { de: 'Keine Vorlesung. Ein guter Moment, den Java-Teil und den Hoare-Kalkül zu wiederholen, bevor es mit Haskell weitergeht.', en: 'No lectures. A good moment to review the Java part and Hoare logic before Haskell continues.' },
     lab: [['#exam-hoare', { de: 'Hoare-Klausur-Simulation', en: 'Hoare exam simulation' }], ['#exam-java', { de: 'Java-Training', en: 'Java training' }]], ext: [['lyah']] },
-  { n: 13, k: 'haskell', s: { de: 'Höhere Ordnung, Lazy', en: 'Higher order, laziness' }, d: '2027-01-04', ch: 'III', t: { de: 'Funktionale Programmiertechniken', en: 'Functional programming techniques' },
-    x: { de: 'Funktionen höherer Ordnung, map, filter, foldr und foldl, Lazy Evaluation. Vorlesung wieder ab 6. Januar.', en: 'Higher-order functions, map, filter, foldr and foldl, lazy evaluation. Lectures resume on 6 January.' },
+  { n: 12, k: 'haskell', s: { de: 'Typen, Typklassen', en: 'Types, type classes' }, d: '2027-01-04', ch: 'III', t: { de: 'Typen und Datenstrukturen', en: 'Types and data structures' },
+    x: { de: 'Polymorphie, Typklassen, eigene Datentypen mit data, Bäume. Vorlesung wieder ab 6. Januar.', en: 'Polymorphism, type classes, your own data types with data, trees. Lectures resume on 6 January.' },
+    lab: [['#exam-haskell', { de: 'Haskell-Training: Typen bestimmen', en: 'Haskell training: determining types' }], ['#daily', { de: 'Täglich: Typ bestimmen', en: 'Daily: finding the type' }]], ext: [['mooc', { de: 'Lektion 4–5', en: 'Lectures 4–5' }, 'https://haskell.mooc.fi/part1#lecture-4-real-classy']], daily: 'htype' },
+  { n: 13, k: 'haskell', s: { de: 'Höhere Ordnung, Lazy', en: 'Higher order, laziness' }, d: '2027-01-11', ch: 'III', t: { de: 'Funktionale Programmiertechniken', en: 'Functional programming techniques' },
+    x: { de: 'Funktionen höherer Ordnung, map, filter, foldr und foldl, Lazy Evaluation.', en: 'Higher-order functions, map, filter, foldr and foldl, lazy evaluation.' },
     lab: [['#exam-haskell', { de: 'Haskell-Training: Auswerten und Lazy Evaluation', en: 'Haskell training: evaluation and lazy evaluation' }]], ext: [['exh'], ['play']], daily: 'htype' },
-  { n: 14, k: 'prolog', s: { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, d: '2027-01-11', ch: 'IV', t: { de: 'Prolog: Fakten, Regeln, Unifikation', en: 'Prolog: facts, rules, unification' },
+  { n: 14, k: 'prolog', s: { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, d: '2027-01-18', ch: 'IV', t: { de: 'Prolog: Fakten, Regeln, Unifikation', en: 'Prolog: facts, rules, unification' },
     x: { de: 'Logisches Programmieren: Fakten, Regeln, Anfragen und die Unifikation mit Occurs-Check.', en: 'Logic programming: facts, rules, queries and unification with the occurs check.' },
     lab: [['#prolog', { de: 'Prolog-Seite', en: 'Prolog page' }], ['#exam-prolog', { de: 'Prolog-Training: Unifikation', en: 'Prolog training: unification' }], ['#daily', { de: 'Täglich: Unifikation', en: 'Daily: unification' }]], ext: [['lpn', { de: 'Kapitel 1–2', en: 'Chapters 1–2' }, 'https://lpn.swi-prolog.org/lpnpage.php?pagetype=html&pageid=lpn-htmlch1'], ['swish']], daily: 'unify' },
-  { n: 15, k: 'prolog', s: { de: 'Resolution, Listen', en: 'Resolution, lists' }, d: '2027-01-18', ch: 'IV', t: { de: 'Resolution, Backtracking, Listen, Arithmetik', en: 'Resolution, backtracking, lists, arithmetic' },
+  { n: 15, k: 'prolog', s: { de: 'Resolution, Listen', en: 'Resolution, lists' }, d: '2027-01-25', ch: 'IV', t: { de: 'Resolution, Backtracking, Listen, Arithmetik', en: 'Resolution, backtracking, lists, arithmetic' },
     x: { de: 'Wie Prolog Antworten sucht, rekursive Prädikate auf Listen, Rechnen mit is.', en: 'How Prolog searches for answers, recursive predicates on lists, arithmetic with is.' },
     lab: [['#exam-prolog', { de: 'Prolog-Training: Anfragen und Prädikate', en: 'Prolog training: queries and predicates' }]], ext: [['lpn', { de: 'Kapitel 3–5', en: 'Chapters 3–5' }, 'https://lpn.swi-prolog.org/lpnpage.php?pagetype=html&pageid=lpn-htmlch3'], ['exp']], daily: 'unify' },
-  { rev: true, k: 'rev', s: { de: 'Wiederholung, Probeklausuren', en: 'Review, practice exams' }, d: '2027-01-25', t: { de: 'Wiederholung und Probeklausuren', en: 'Review and practice exams' },
-    x: { de: 'Die letzten zwei Vorlesungswochen bis zum 5. Februar: In der Vorlesung kommen meist Ergänzungen und Wiederholung. Schreib jetzt Probeklausuren mit Zeitlimit und arbeite gezielt an deinen schwächsten Themen.', en: 'The last two lecture weeks until 5 February: the lecture usually adds extras and revision. Now write timed practice exams and work specifically on your weakest topics.' },
+  { rev: true, k: 'rev', s: { de: 'Wiederholung, Probeklausuren', en: 'Review, practice exams' }, d: '2027-02-01', t: { de: 'Wiederholung und Probeklausuren', en: 'Review and practice exams' },
+    x: { de: 'Die letzte Vorlesungswoche bis zum 5. Februar: In der Vorlesung kommen meist Ergänzungen und Wiederholung. Schreib jetzt Probeklausuren mit Zeitlimit und arbeite gezielt an deinen schwächsten Themen.', en: 'The last lecture week until 5 February: the lecture usually adds extras and revision. Now write timed practice exams and work specifically on your weakest topics.' },
     lab: [['#mock', { de: 'Probeklausur mit Zeitlimit', en: 'Timed practice exam' }], ['#progress', { de: 'Meine Schwächen', en: 'My weak spots' }], ['#print', { de: 'Probeklausur auf Papier', en: 'Practice exam on paper' }]], ext: [] },
   { exam: true, k: 'exam', s: { de: 'Klausurphase · Termin in RWTHonline', en: 'Exam period · date in RWTHonline' }, d: '2027-02-08', t: { de: 'Klausurvorbereitung', en: 'Exam preparation' },
     x: { de: 'Die Vorlesungszeit endet am 5. Februar. Die Klausur liegt meist im Februar; den Termin findest du in RWTHonline. Jetzt alle vier Klausur-Trainings unter Zeitdruck durchspielen.', en: 'The lecture period ends on 5 February. The exam is usually in February; you will find the date in RWTHonline. Now work through all four exam trainings under time pressure.' },
@@ -11071,7 +11094,8 @@ const KH_SC = [
     [M('Jeder Inhalt eines Streamingdienstes ist ein Film oder eine Serie.', 'Every item of content on a streaming service is a film or a series.'), 'abs'],
     [M('Jeder Inhalt hat einen Titel und ein Erscheinungsjahr.', 'Every item of content has a title and a year of release.'), 'attr'],
     [M('Bei Filmen ist die Dauer in Minuten interessant.', 'For films, the length in minutes matters.'), 'attr'],
-    [M('Dokumentarfilme sind spezielle Filme, für die ein Thema gespeichert wird.', 'Documentaries are special films for which a topic is stored.'), 'sub'],
+    [M('Dokumentarfilme sind spezielle Filme.', 'Documentaries are special films.'), 'sub'],
+    [M('Für Dokumentarfilme wird ein Thema gespeichert (Text).', 'For documentaries a topic is stored (text).'), 'attr'],
     [M('Es gibt auch Filme, die keine Dokumentarfilme sind.', 'There are also films that are not documentaries.'), 'conc'],
     [M('Eine Serie besteht aus beliebig vielen Episoden.', 'A series consists of any number of episodes.'), 'arr'],
     [M('Jede Episode hat eine Nummer und eine Dauer in Minuten.', 'Every episode has a number and a length in minutes.'), 'attr'],
@@ -11209,9 +11233,11 @@ const KH_SC = [
     [M('Jede Person an der Hochschule ist ein Student oder ein Angestellter.', 'Every person at the university is a student or an employee.'), 'abs'],
     [M('Jede Person hat einen Vornamen, einen Nachnamen und ein Geburtsjahr.', 'Every person has a first name, a last name and a year of birth.'), 'attr'],
     [M('Studenten haben eine Matrikelnummer, Angestellte eine Personalnummer.', 'Students have a matriculation number, employees a staff number.'), 'attr'],
-    [M('Professoren sind spezielle Angestellte; für sie wird der Name ihres Lehrstuhls gespeichert.', 'Professors are special employees; for them the name of their chair is stored.'), 'sub'],
+    [M('Professoren sind spezielle Angestellte.', 'Professors are special employees.'), 'sub'],
+    [M('Für Professoren wird der Name ihres Lehrstuhls gespeichert.', 'For professors the name of their chair is stored.'), 'attr'],
     [M('Es gibt auch Angestellte, die keine Professoren sind, etwa in der Verwaltung.', 'There are also employees who are not professors, for example in administration.'), 'conc'],
-    [M('Tutoren sind spezielle Studenten. Die meisten Studenten sind aber keine Tutoren.', 'Tutors are special students. Most students, however, are not tutors.'), 'sub'],
+    [M('Tutoren sind spezielle Studenten.', 'Tutors are special students.'), 'sub'],
+    [M('Die meisten Studenten sind aber keine Tutoren.', 'Most students, however, are not tutors.'), 'conc'],
     [M('Professoren und Tutoren unterrichten. Wer unterrichtet, hat die Methoden void unterrichten(Kurs k) und int getLehrstunden().', 'Professors and tutors teach. Whoever teaches has the methods void unterrichten(Kurs k) and int getLehrstunden().'), 'iface'],
     [M('Ein Kurs hat einen Titel und beliebig viele teilnehmende Studenten.', 'A course has a title and any number of participating students.'), 'arr']
   ],
@@ -11245,8 +11271,11 @@ const KH_SC = [
     [M('Jede Figur in einem Spiel ist ein Held oder ein Monster.', 'Every character in a game is a hero or a monster.'), 'abs'],
     [M('Jede Figur hat einen Namen und Lebenspunkte (ganze Zahl).', 'Every character has a name and hit points (a whole number).'), 'attr'],
     [M('Helden haben einen Erfahrungswert (ganze Zahl).', 'Heroes have an experience value (a whole number).'), 'attr'],
-    [M('Magier sind spezielle Helden mit Manapunkten (ganze Zahl). Es gibt auch Helden, die keine Magier sind.', 'Wizards are special heroes with mana points (a whole number). There are also heroes who are not wizards.'), 'sub'],
-    [M('Jedes Monster ist ein Drache oder ein Skelett. Bei Drachen ist die Feuerkraft interessant (ganze Zahl).', 'Every monster is a dragon or a skeleton. For dragons the fire power matters (a whole number).'), 'abs'],
+    [M('Magier sind spezielle Helden.', 'Wizards are special heroes.'), 'sub'],
+    [M('Magier haben Manapunkte (ganze Zahl).', 'Wizards have mana points (a whole number).'), 'attr'],
+    [M('Es gibt auch Helden, die keine Magier sind.', 'There are also heroes who are not wizards.'), 'conc'],
+    [M('Jedes Monster ist ein Drache oder ein Skelett.', 'Every monster is a dragon or a skeleton.'), 'abs'],
+    [M('Bei Drachen ist die Feuerkraft interessant (ganze Zahl).', 'For dragons the fire power matters (a whole number).'), 'attr'],
     [M('Drachen und Magier können fliegen. Sie haben die Methode void fliegen(int hoehe).', 'Dragons and wizards can fly. They have the method void fliegen(int hoehe).'), 'iface'],
     [M('Alles, was angegriffen werden kann, hat die Methode void schaden(int punkte). Angreifen kann man alle Figuren, aber auch Kisten.', 'Everything that can be attacked has the method void schaden(int punkte). All characters can be attacked, but so can chests.'), 'iface'],
     [M('Kisten sind keine Figuren; sie haben einen Inhalt (Text).', 'Chests are not characters; they have contents (text).'), 'attr'],
@@ -11830,14 +11859,17 @@ function khClozeFb(def, s) {
   if (!bad.length) return dgBox(null);
   return `<div class="kh-cfb">${bad.map(r => `<div><b>${esc(r.lab)}:</b> <span class="lxexp">${esc(txt('expected'))} <span class="mono">${esc(r.exp)}</span></span>${dgBox(r.tip)}</div>`).join('')}</div>`;
 }
+function khScrollSel(root) { (root || document).querySelectorAll('.khd-wrap').forEach(w => { const g = w.querySelector('.khb.sel'); if (!g || w.scrollWidth <= w.clientWidth) return; const r = g.getBoundingClientRect(), wr = w.getBoundingClientRect(); w.scrollLeft += r.left - wr.left - (wr.width - r.width) / 2; }); }
 function renderKhEx() {
   const root = document.getElementById('kh-ex-d'); if (!root) return;
   root.innerHTML = `<p class="small muted">${esc(kt('note'))}</p><div class="xts">${KHX.map(khCardHTML).join('')}</div>`;
+  requestAnimationFrame(() => khScrollSel(root));
 }
 function khRerender(id, focusSel) {
   const el = document.getElementById('khx-' + id); if (!el) return;
   const tmp = document.createElement('div'); tmp.innerHTML = khCardHTML(khDef(id)); const neu = tmp.firstElementChild; el.replaceWith(neu);
   if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
+  requestAnimationFrame(() => khScrollSel(neu));
 }
 function khLive(card) {
   const id = card.dataset.khx, def = khDef(id), I = khInst(def).I, box = card.querySelector('[data-khlive]');
@@ -11884,6 +11916,37 @@ function initClasses() {
   view.addEventListener('click', khClick);
   view.addEventListener('change', khChange);
   view.addEventListener('keydown', e => { const nb = e.target.closest('#kh-note-d [data-khn]'); if (nb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nb.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+}
+
+/* ---------- Täglich: two short task types ---------- */
+const KH_TAGWHY = {
+  abs: M('„Jedes X ist ein A, B oder C“ zählt alle Arten auf. Es gibt also keine Objekte, die nur X sind: X wird abstract, und A, B, C bekommen einen Pfeil zu X.', '“Every X is an A, B or C” lists all kinds. So there are no objects that are just X: X becomes abstract, and A, B, C get an arrow to X.'),
+  sub: M('„A sind spezielle X“: A ist eine Unterklasse, also ein Pfeil von A zu X (extends).', '“A are special X”: A is a subclass, so an arrow from A to X (extends).'),
+  conc: M('„Es gibt auch X, die keine … sind“: X braucht eigene Objekte und bleibt eine normale Klasse, obwohl es Unterklassen hat.', '“There are also X that are not …”: X needs objects of its own and stays an ordinary class, even though it has subclasses.'),
+  iface: M('Eine Fähigkeit mit Methoden, die Klassen aus verschiedenen Zweigen teilen: ein Interface mit diesen Methoden, Pfeile von den Klassen dorthin (implements).', 'An ability with methods shared by classes from different branches: an interface with these methods, arrows from the classes to it (implements).'),
+  attr: M('Ein einzelner Wert (Zahl, Text, ja/nein) wird ein private Attribut in der Klasse, für die der Text ihn nennt, so hoch wie möglich.', 'A single value (number, text, yes/no) becomes a private attribute in the class the text names it for, as high as possible.'),
+  arr: M('„Beliebig viele“ Objekte einer anderen Klasse werden ein Array-Attribut, dazu ein benutzt-Pfeil. Das ist eine hat-Beziehung, keine Vererbung.', '“Any number of” objects of another class become an array attribute, plus a uses arrow. That is a has relation, not inheritance.')
+};
+function khDailyS(seed) {
+  const R = tRng(seed), tag = rPick(R, KH_TAGS);
+  const q = rPick(R, KH_SC.flatMap(sc => sc.text.map(([m, t]) => ({ m, t }))).filter(x => x.t === tag));
+  return {
+    topic: 'khs', link: '#kh-words', kind: 'mc', answer: KH_TAGS.indexOf(tag),
+    opts: KH_TAGS.map(t => M(KHT.de['tag_' + t], KHT.en['tag_' + t])),
+    body() { return `<p>${esc(lang === 'de' ? 'Welche Entscheidung im Klassendiagramm verlangt dieser Satz aus einem Aufgabentext vor allem?' : 'Which decision in the class diagram does this sentence from a task text call for above all?')}</p><blockquote class="dl-khq">${esc(tx(q.m))}</blockquote>`; },
+    check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const got = KH_TAGS[+v.a]; return { ok: got === tag, tip: got !== tag ? { m: KH_TAGTIP[tag + '>' + got] || KH_TAGWHY[tag] } : null }; },
+    solution() { return `<p><b>${esc(kt('tag_' + tag))}.</b> ${esc(tx(KH_TAGWHY[tag]))}</p>`; }
+  };
+}
+function khDailyH(seed) {
+  const I = khDef('k3').gen(tRng(seed)), sc = khSc(I.sc), isIf = khItem(sc, I.n).k === 'interface';
+  return {
+    topic: 'khh', link: '#kh-code', kind: 'mc', mono: true, answer: I.o1.findIndex(o => o[0] === 0),
+    opts: I.o1.map(o => o[1]),
+    body() { return `<p>${esc(kt(isIf ? 'h_qi' : 'h_q', { n: I.n }))} ${esc(lang === 'de' ? `(Szenario „${tx(sc.title)}“, der markierte Kasten)` : `(scenario “${tx(sc.title)}”, the marked box)`)}</p>${khSVG(khModel(sc, { only: [I.n, ...khItem(sc, I.n).up, ...khKids(sc, I.n)] }), { sel: I.n })}`; },
+    check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const o = I.o1[+v.a]; return { ok: o[0] === 0, tip: o[0] !== 0 && o[2] ? { m: o[2] } : null }; },
+    solution() { return `<p>${esc(lang === 'de' ? 'Pfeil zu einer Klasse: extends (nur eine). Pfeile zu Interfaces: implements. «abstract» wird abstract.' : 'Arrow to a class: extends (only one). Arrows to interfaces: implements. «abstract» becomes abstract.')}</p><pre class="code">${esc(khJava(sc, I.n))}</pre>`; }
+  };
 }
 /* ================= Hausaufgaben mit Lösung: Übungsblatt 6 (HA 3 Rekursion, HA 5 MinMaxTree) ================= */
 const HWT = {

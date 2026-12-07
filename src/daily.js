@@ -3,7 +3,8 @@
    (Leitner boxes: 1, 3, 7, 14 days). A streak counts consecutive days. */
 const DT = {
   de: {
-    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation', t_jtree: 'Bäume · Java-Methode verfolgen', jtree_q: 'Was liefert {f} für diesen Baum?',
+    t_hwp: 'Hoare · schwächste Vorbedingung', t_hinv: 'Hoare · Invariante prüfen', t_java: 'Java · Programm verfolgen', t_htype: 'Haskell · Typ bestimmen', t_unify: 'Prolog · Unifikation', t_jtree: 'Bäume · Java-Methode verfolgen', t_khs: 'Klassenhierarchie · Satz → Baustein', t_khh: 'Klassenhierarchie · Java-Kopf',
+    swap: 'Thema tauschen', swap_h: 'Statt dieser Aufgabe eine zu diesem Thema:', swap_note: 'Die getauschte Aufgabe zählt wie jede andere. Eine Wiederholung, die du tauschst, kommt später wieder.', swap_later: 'laut Plan ab Woche {n}', swap_close: 'Abbrechen', jtree_q: 'Was liefert {f} für diesen Baum?',
     check: 'Prüfen', next: 'Weiter', retry: 'Nochmal versuchen', reveal: 'Lösung zeigen', finish: 'Runde abschließen',
     right: 'Richtig.', wrong: 'Noch nicht.', revealed: 'Lösung', review: 'Wiederholung',
     syntax: 'Die Formel ist nicht lesbar. Schreibe zum Beispiel x + 2 > 5 && y >= 0.', unknown: 'Unbekannte Variable: {v}. Erlaubt sind x und y.',
@@ -45,7 +46,8 @@ const DT = {
     wd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], today: 'heute'
   },
   en: {
-    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification', t_jtree: 'Trees · tracing a Java method', jtree_q: 'What does {f} return for this tree?',
+    t_hwp: 'Hoare · weakest precondition', t_hinv: 'Hoare · checking an invariant', t_java: 'Java · tracing a program', t_htype: 'Haskell · finding the type', t_unify: 'Prolog · unification', t_jtree: 'Trees · tracing a Java method', t_khs: 'Class hierarchy · sentence → building block', t_khh: 'Class hierarchy · Java header',
+    swap: 'Swap topic', swap_h: 'Instead of this task, one on this topic:', swap_note: 'The swapped task counts like any other. A review you swap comes back later.', swap_later: 'in the plan from week {n}', swap_close: 'Cancel', jtree_q: 'What does {f} return for this tree?',
     check: 'Check', next: 'Next', retry: 'Try again', reveal: 'Show solution', finish: 'Finish round',
     right: 'Correct.', wrong: 'Not yet.', revealed: 'Solution', review: 'Review',
     syntax: 'The formula cannot be read. Write, for example, x + 2 > 5 && y >= 0.', unknown: 'Unknown variable: {v}. Only x and y are allowed.',
@@ -378,8 +380,8 @@ function genUnify(seed) {
   };
 }
 
-const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify, jtree: genJtree };
-const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify', 'jtree']; // append only: the transfer code stores indices
+const DGEN = { hwp: genHwp, hinv: genHinv, java: genJava, htype: genHtype, unify: genUnify, jtree: genJtree, khs: s => khDailyS(s), khh: s => khDailyH(s) };
+const DTOPICS = ['hwp', 'hinv', 'java', 'htype', 'unify', 'jtree', 'khs', 'khh']; // append only: the transfer code stores indices
 const DITEMS = {};
 function dItem(it) { const k = it.g + ':' + it.s; return DITEMS[k] || (DITEMS[k] = DGEN[it.g](it.s)); }
 
@@ -434,7 +436,7 @@ function dFilterSession(S) { // replace open tasks whose topic is not allowed (k
   if (!S || S.done || S.focus) return false;
   const al = dAllowed(), ok = new Set(al); let ch = false, j = 0;
   S.items.forEach((it, k) => {
-    if (S.res[k] || ok.has(it.g)) return;
+    if (S.res[k] || it.own || ok.has(it.g)) return;
     const g = al[(k + j++) % al.length];
     S.items[k] = { g, s: dHash(S.date + '#' + S.round + '#r' + k + '#' + g) }; ch = true;
   });
@@ -479,7 +481,7 @@ function dPack() {
     n: DS.stats.n, k: DS.stats.ok, x: Object.entries(DS.box).map(([key, v]) => { const [g, sd] = key.split(':'); return [gi(g), (+sd).toString(36), v.b, v.d - t]; }) };
   try { if (WDONE.size) o.w = [...WDONE]; } catch (e) {}
   const S = DS.sess;
-  if (S && S.date === dToday()) o.q = [S.round, S.idx, S.done ? 1 : 0, S.items.map(i => [gi(i.g), i.s.toString(36), i.rev ? 1 : 0]), S.res.map(r => r ? (r.ok ? 1 : 0) : -1)];
+  if (S && S.date === dToday()) o.q = [S.round, S.idx, S.done ? 1 : 0, S.items.map(i => [gi(i.g), i.s.toString(36), (i.rev ? 1 : 0) | (i.own ? 2 : 0)]), S.res.map(r => r ? (r.ok ? 1 : 0) : -1)];
   return o;
 }
 function dUnpack(o) {
@@ -491,7 +493,7 @@ function dUnpack(o) {
   for (const [i, sd, b, d] of o.x) R.box[g(i) + ':' + parseInt(sd, 36)] = { b: Math.min(4, Math.max(1, +b)), d: o.t + d };
   if (o.q && dStr(o.t) === dToday()) {
     const [round, idx, done, items, res] = o.q;
-    R.sess = { date: dToday(), round, idx, done: !!done, items: items.map(([i, sd, rv]) => ({ g: g(i), s: parseInt(sd, 36), ...(rv ? { rev: true } : {}) })), res: res.map(r => r < 0 ? null : { ok: r === 1 }) };
+    R.sess = { date: dToday(), round, idx, done: !!done, items: items.map(([i, sd, rv]) => ({ g: g(i), s: parseInt(sd, 36), ...(rv & 1 ? { rev: true } : {}), ...(rv & 2 ? { own: true } : {}) })), res: res.map(r => r < 0 ? null : { ok: r === 1 }) };
   }
   return R;
 }
@@ -612,7 +614,7 @@ function dCard(S) {
   const key = `data-dl="a"`;
   let input = '';
   if (G.kind === 'mc') {
-    input = `<div class="dl-opts" role="radiogroup">${G.opts.map((o, i) => { const sel = DC.v.a === String(i), right = DC.fb && i === G.answer, wrongSel = DC.fb && sel && i !== G.answer; return `<button type="button" class="dl-opt ${sel ? 'sel' : ''} ${right ? 'right' : ''} ${wrongSel ? 'wrong' : ''}" data-opt="${i}" role="radio" aria-checked="${sel}" ${DC.fb ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span>${esc(dt(o))}</button>`; }).join('')}</div>`;
+    input = `<div class="dl-opts" role="radiogroup">${G.opts.map((o, i) => { const sel = DC.v.a === String(i), right = DC.fb && i === G.answer, wrongSel = DC.fb && sel && i !== G.answer; return `<button type="button" class="dl-opt ${sel ? 'sel' : ''} ${right ? 'right' : ''} ${wrongSel ? 'wrong' : ''}" data-opt="${i}" role="radio" aria-checked="${sel}" ${DC.fb ? 'disabled' : ''}><span class="k">${'ABCDEF'[i]}</span><span class="${G.mono ? 'mono' : ''}">${esc(typeof o === 'object' ? dL(o) : dt(o))}</span></button>`; }).join('')}</div>`;
   } else {
     const ph = G.kind === 'num' ? dt('java_ph') : G.kind === 'unify' ? dt('unify_ph') : G.kind === 'text' ? dt(G.ph) : 'x + 2 > 5';
     input = `<div class="dl-in"><input id="dl-input" class="mono" ${key} value="${esc(DC.v.a || '')}" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" autocapitalize="off" ${G.kind === 'num' ? 'inputmode="numeric"' : ''} ${locked || DC.v.n === '1' ? 'disabled' : ''} aria-label="${esc(dt('t_' + G.topic))}">
@@ -628,7 +630,8 @@ function dCard(S) {
   else if (DC.fb && !DC.fb.err) btns = `<button type="button" class="btn" data-dact="reveal">${esc(dt('reveal'))}</button><button type="button" class="btn primary" data-dact="check">${esc(dt('check'))}</button>`;
   else if (G.kind !== 'mc') btns = `<button type="button" class="btn primary" data-dact="check">${esc(dt('check'))}</button>`;
   return `<article class="dl-card" aria-live="polite">
-    <div class="dl-card-h"><span class="dl-topic t-${G.topic}">${esc(dt('t_' + G.topic))}</span>${it.rev ? `<span class="dl-rev">↻ ${esc(dt('review'))}</span>` : ''}<span class="dl-count mono">${esc(dt('task_of', { i: S.idx + 1, n: S.items.length }))}</span>${reportLink({ area: 'Täglich', id: it.g + ':' + it.s, name: dt('t_' + G.topic), answer: DC.v.a || (DC.v.n === '1' ? 'nicht unifizierbar' : '') })}</div>
+    <div class="dl-card-h"><span class="dl-topic t-${G.topic}">${esc(dt('t_' + G.topic))}</span>${it.rev ? `<span class="dl-rev">↻ ${esc(dt('review'))}</span>` : ''}<span class="dl-count mono">${esc(dt('task_of', { i: S.idx + 1, n: S.items.length }))}</span>${!r && !DC.fb && !DC.shown ? `<button type="button" class="linkbtn dl-swap-b" data-dact="swap" aria-expanded="${!!DC.swap}">⇄ ${esc(dt('swap'))}</button>` : ''}${reportLink({ area: 'Täglich', id: it.g + ':' + it.s, name: dt('t_' + G.topic), answer: DC.v.a || (DC.v.n === '1' ? 'nicht unifizierbar' : '') })}</div>
+    ${DC.swap && !r && !DC.fb && !DC.shown ? dSwapHTML(it) : ''}
     <div class="dl-q">${G.body()}</div>
     ${input}
     ${fbh}
@@ -661,18 +664,31 @@ function renderDaily() {
   const inp = document.getElementById('dl-input');
   if (inp && !inp.disabled && !DSY.open && document.activeElement === document.body && innerWidth > 720) inp.focus({ preventScroll: true });
 }
+/* swap the current open task for one on a topic the student picks (any topic, also outside the plan) */
+function dSwapHTML(it) {
+  const al = new Set(dAllowed());
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees', khs: 'classes', khh: 'classes' };
+  const chip = g => `<button type="button" class="dl-top s-${DSUBJ[g]}" data-dswap="${g}"><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${al.has(g) ? '' : `<em>${esc(dt('swap_later', { n: dIntro(g).n }))}</em>`}</button>`;
+  const gr = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree', 'khs', 'khh']].map(x => `<span class="chip-g">${x.filter(g => g !== it.g).map(chip).join('')}</span>`).join('');
+  return `<div class="dl-swap" role="group" aria-label="${esc(dt('swap'))}"><p class="small"><b>${esc(dt('swap_h'))}</b></p><div class="dl-tops">${gr}</div><p class="small muted">${esc(dt('swap_note'))} <button type="button" class="linkbtn" data-dact="swap">${esc(dt('swap_close'))}</button></p></div>`;
+}
+function dSwap(g) {
+  const S = dSession(); if (S.done || S.res[S.idx] || !DGEN[g]) return;
+  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true };
+  DC = { v: {}, fb: null, shown: false }; dSave(); renderDaily(); dFocusAfter('#dl-input, .dl-opt');
+}
 let DTOPEN = false;
 function dTopicsHTML() {
   const own = Array.isArray(DS.topics) && DS.topics.length, al = dAllowed(), cur = dPlanInfo();
   const wn = cur >= 0 && WEEKS[cur] ? (WEEKS[cur].n || null) : null;
   const sum = own ? dt('top_sum_own') : wn ? dt('top_sum_plan', { n: wn }) : al.length === DTOPICS.length ? dt('top_sum_all') : dt('top_sum_plan', { n: '–' });
   const names = al.map(g => dt('t_' + g).split(' · ')[0]).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees' };
+  const DSUBJ = { hwp: 'hoare', hinv: 'hoare', java: 'java', htype: 'haskell', unify: 'prolog', jtree: 'trees', khs: 'classes', khh: 'classes' };
   const chip = g => {
     const on = al.includes(g), intro = dIntro(g), locked = !own && !on;
     return `<button type="button" class="dl-top s-${DSUBJ[g]} ${on ? 'on' : ''}" data-dtop="${g}" aria-pressed="${on}" ${own ? '' : 'disabled'}><span>${skHTML(DSUBJ[g])}${esc(dt('t_' + g))}</span>${locked ? `<em>${esc(dt('top_from', { n: intro.n }))}</em>` : ''}</button>`;
   };
-  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
+  const chips = [['java', 'htype', 'unify'], ['hwp', 'hinv', 'jtree', 'khs', 'khh']].map(gr => `<span class="chip-g">${gr.map(chip).join('')}</span>`).join('');
   return `<details class="dl-topics" ${DTOPEN ? 'open' : ''}><summary><b>${esc(dt('top_l'))}:</b> ${esc(names)} <span class="muted">· ${esc(sum)}</span></summary>
     <div class="dl-top-body">
       <div class="dl-seg" role="radiogroup" aria-label="${esc(dt('top_l'))}">
@@ -696,6 +712,8 @@ function dAct(a) {
     if (!S.res[S.idx]) { S.res[S.idx] = { ok: res.ok }; dRecord(it, res.ok); dSave(); try { stRecord(GEN_TOPIC[it.g], res.ok, res.ok ? null : res.tip); } catch (e) {} }
     DC.fb = res; if (!res.ok && G.kind === 'mc') DC.shown = true;
     renderDaily(); dFocusAfter(res.ok || G.kind === 'mc' ? '[data-dact="next"]' : '#dl-input');
+  } else if (a === 'swap') {
+    DC.swap = !DC.swap; renderDaily(); dFocusAfter(DC.swap ? '[data-dswap]' : '[data-dact="swap"]');
   } else if (a === 'reveal') {
     const it = S.items[S.idx];
     if (!S.res[S.idx]) { S.res[S.idx] = { ok: false }; dRecord(it, false); dSave(); try { stRecord(GEN_TOPIC[it.g], false, null); } catch (e) {} }
@@ -729,6 +747,7 @@ function initDaily() {
   const root = document.getElementById('daily'); if (!root) return;
   root.addEventListener('click', e => {
     const o = e.target.closest('[data-opt]'); if (o && !o.disabled) { DC.v.a = o.dataset.opt; DC.fb = null; dAct('check'); return; }
+    const sw = e.target.closest('[data-dswap]'); if (sw) { dSwap(sw.dataset.dswap); return; }
     const b = e.target.closest('[data-dact]'); if (b) { dAct(b.dataset.dact); return; }
     const m = e.target.closest('[data-dtmode]');
     if (m) { DS.topics = m.dataset.dtmode === 'own' ? (Array.isArray(DS.topics) && DS.topics.length ? DS.topics : dAllowed()) : null; if (m.dataset.dtmode === 'own' && !DS.topics.length) DS.topics = dAllowed(); dTopicsChanged(); const f = root.querySelector(`[data-dtmode="${m.dataset.dtmode}"]`); if (f) f.focus({ preventScroll: true }); return; }

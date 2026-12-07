@@ -14,7 +14,8 @@ const KH_SC = [
     [M('Jeder Inhalt eines Streamingdienstes ist ein Film oder eine Serie.', 'Every item of content on a streaming service is a film or a series.'), 'abs'],
     [M('Jeder Inhalt hat einen Titel und ein Erscheinungsjahr.', 'Every item of content has a title and a year of release.'), 'attr'],
     [M('Bei Filmen ist die Dauer in Minuten interessant.', 'For films, the length in minutes matters.'), 'attr'],
-    [M('Dokumentarfilme sind spezielle Filme, für die ein Thema gespeichert wird.', 'Documentaries are special films for which a topic is stored.'), 'sub'],
+    [M('Dokumentarfilme sind spezielle Filme.', 'Documentaries are special films.'), 'sub'],
+    [M('Für Dokumentarfilme wird ein Thema gespeichert (Text).', 'For documentaries a topic is stored (text).'), 'attr'],
     [M('Es gibt auch Filme, die keine Dokumentarfilme sind.', 'There are also films that are not documentaries.'), 'conc'],
     [M('Eine Serie besteht aus beliebig vielen Episoden.', 'A series consists of any number of episodes.'), 'arr'],
     [M('Jede Episode hat eine Nummer und eine Dauer in Minuten.', 'Every episode has a number and a length in minutes.'), 'attr'],
@@ -152,9 +153,11 @@ const KH_SC = [
     [M('Jede Person an der Hochschule ist ein Student oder ein Angestellter.', 'Every person at the university is a student or an employee.'), 'abs'],
     [M('Jede Person hat einen Vornamen, einen Nachnamen und ein Geburtsjahr.', 'Every person has a first name, a last name and a year of birth.'), 'attr'],
     [M('Studenten haben eine Matrikelnummer, Angestellte eine Personalnummer.', 'Students have a matriculation number, employees a staff number.'), 'attr'],
-    [M('Professoren sind spezielle Angestellte; für sie wird der Name ihres Lehrstuhls gespeichert.', 'Professors are special employees; for them the name of their chair is stored.'), 'sub'],
+    [M('Professoren sind spezielle Angestellte.', 'Professors are special employees.'), 'sub'],
+    [M('Für Professoren wird der Name ihres Lehrstuhls gespeichert.', 'For professors the name of their chair is stored.'), 'attr'],
     [M('Es gibt auch Angestellte, die keine Professoren sind, etwa in der Verwaltung.', 'There are also employees who are not professors, for example in administration.'), 'conc'],
-    [M('Tutoren sind spezielle Studenten. Die meisten Studenten sind aber keine Tutoren.', 'Tutors are special students. Most students, however, are not tutors.'), 'sub'],
+    [M('Tutoren sind spezielle Studenten.', 'Tutors are special students.'), 'sub'],
+    [M('Die meisten Studenten sind aber keine Tutoren.', 'Most students, however, are not tutors.'), 'conc'],
     [M('Professoren und Tutoren unterrichten. Wer unterrichtet, hat die Methoden void unterrichten(Kurs k) und int getLehrstunden().', 'Professors and tutors teach. Whoever teaches has the methods void unterrichten(Kurs k) and int getLehrstunden().'), 'iface'],
     [M('Ein Kurs hat einen Titel und beliebig viele teilnehmende Studenten.', 'A course has a title and any number of participating students.'), 'arr']
   ],
@@ -188,8 +191,11 @@ const KH_SC = [
     [M('Jede Figur in einem Spiel ist ein Held oder ein Monster.', 'Every character in a game is a hero or a monster.'), 'abs'],
     [M('Jede Figur hat einen Namen und Lebenspunkte (ganze Zahl).', 'Every character has a name and hit points (a whole number).'), 'attr'],
     [M('Helden haben einen Erfahrungswert (ganze Zahl).', 'Heroes have an experience value (a whole number).'), 'attr'],
-    [M('Magier sind spezielle Helden mit Manapunkten (ganze Zahl). Es gibt auch Helden, die keine Magier sind.', 'Wizards are special heroes with mana points (a whole number). There are also heroes who are not wizards.'), 'sub'],
-    [M('Jedes Monster ist ein Drache oder ein Skelett. Bei Drachen ist die Feuerkraft interessant (ganze Zahl).', 'Every monster is a dragon or a skeleton. For dragons the fire power matters (a whole number).'), 'abs'],
+    [M('Magier sind spezielle Helden.', 'Wizards are special heroes.'), 'sub'],
+    [M('Magier haben Manapunkte (ganze Zahl).', 'Wizards have mana points (a whole number).'), 'attr'],
+    [M('Es gibt auch Helden, die keine Magier sind.', 'There are also heroes who are not wizards.'), 'conc'],
+    [M('Jedes Monster ist ein Drache oder ein Skelett.', 'Every monster is a dragon or a skeleton.'), 'abs'],
+    [M('Bei Drachen ist die Feuerkraft interessant (ganze Zahl).', 'For dragons the fire power matters (a whole number).'), 'attr'],
     [M('Drachen und Magier können fliegen. Sie haben die Methode void fliegen(int hoehe).', 'Dragons and wizards can fly. They have the method void fliegen(int hoehe).'), 'iface'],
     [M('Alles, was angegriffen werden kann, hat die Methode void schaden(int punkte). Angreifen kann man alle Figuren, aber auch Kisten.', 'Everything that can be attacked has the method void schaden(int punkte). All characters can be attacked, but so can chests.'), 'iface'],
     [M('Kisten sind keine Figuren; sie haben einen Inhalt (Text).', 'Chests are not characters; they have contents (text).'), 'attr'],
@@ -773,14 +779,17 @@ function khClozeFb(def, s) {
   if (!bad.length) return dgBox(null);
   return `<div class="kh-cfb">${bad.map(r => `<div><b>${esc(r.lab)}:</b> <span class="lxexp">${esc(txt('expected'))} <span class="mono">${esc(r.exp)}</span></span>${dgBox(r.tip)}</div>`).join('')}</div>`;
 }
+function khScrollSel(root) { (root || document).querySelectorAll('.khd-wrap').forEach(w => { const g = w.querySelector('.khb.sel'); if (!g || w.scrollWidth <= w.clientWidth) return; const r = g.getBoundingClientRect(), wr = w.getBoundingClientRect(); w.scrollLeft += r.left - wr.left - (wr.width - r.width) / 2; }); }
 function renderKhEx() {
   const root = document.getElementById('kh-ex-d'); if (!root) return;
   root.innerHTML = `<p class="small muted">${esc(kt('note'))}</p><div class="xts">${KHX.map(khCardHTML).join('')}</div>`;
+  requestAnimationFrame(() => khScrollSel(root));
 }
 function khRerender(id, focusSel) {
   const el = document.getElementById('khx-' + id); if (!el) return;
   const tmp = document.createElement('div'); tmp.innerHTML = khCardHTML(khDef(id)); const neu = tmp.firstElementChild; el.replaceWith(neu);
   if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
+  requestAnimationFrame(() => khScrollSel(neu));
 }
 function khLive(card) {
   const id = card.dataset.khx, def = khDef(id), I = khInst(def).I, box = card.querySelector('[data-khlive]');
@@ -827,4 +836,35 @@ function initClasses() {
   view.addEventListener('click', khClick);
   view.addEventListener('change', khChange);
   view.addEventListener('keydown', e => { const nb = e.target.closest('#kh-note-d [data-khn]'); if (nb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nb.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+}
+
+/* ---------- Täglich: two short task types ---------- */
+const KH_TAGWHY = {
+  abs: M('„Jedes X ist ein A, B oder C“ zählt alle Arten auf. Es gibt also keine Objekte, die nur X sind: X wird abstract, und A, B, C bekommen einen Pfeil zu X.', '“Every X is an A, B or C” lists all kinds. So there are no objects that are just X: X becomes abstract, and A, B, C get an arrow to X.'),
+  sub: M('„A sind spezielle X“: A ist eine Unterklasse, also ein Pfeil von A zu X (extends).', '“A are special X”: A is a subclass, so an arrow from A to X (extends).'),
+  conc: M('„Es gibt auch X, die keine … sind“: X braucht eigene Objekte und bleibt eine normale Klasse, obwohl es Unterklassen hat.', '“There are also X that are not …”: X needs objects of its own and stays an ordinary class, even though it has subclasses.'),
+  iface: M('Eine Fähigkeit mit Methoden, die Klassen aus verschiedenen Zweigen teilen: ein Interface mit diesen Methoden, Pfeile von den Klassen dorthin (implements).', 'An ability with methods shared by classes from different branches: an interface with these methods, arrows from the classes to it (implements).'),
+  attr: M('Ein einzelner Wert (Zahl, Text, ja/nein) wird ein private Attribut in der Klasse, für die der Text ihn nennt, so hoch wie möglich.', 'A single value (number, text, yes/no) becomes a private attribute in the class the text names it for, as high as possible.'),
+  arr: M('„Beliebig viele“ Objekte einer anderen Klasse werden ein Array-Attribut, dazu ein benutzt-Pfeil. Das ist eine hat-Beziehung, keine Vererbung.', '“Any number of” objects of another class become an array attribute, plus a uses arrow. That is a has relation, not inheritance.')
+};
+function khDailyS(seed) {
+  const R = tRng(seed), tag = rPick(R, KH_TAGS);
+  const q = rPick(R, KH_SC.flatMap(sc => sc.text.map(([m, t]) => ({ m, t }))).filter(x => x.t === tag));
+  return {
+    topic: 'khs', link: '#kh-words', kind: 'mc', answer: KH_TAGS.indexOf(tag),
+    opts: KH_TAGS.map(t => M(KHT.de['tag_' + t], KHT.en['tag_' + t])),
+    body() { return `<p>${esc(lang === 'de' ? 'Welche Entscheidung im Klassendiagramm verlangt dieser Satz aus einem Aufgabentext vor allem?' : 'Which decision in the class diagram does this sentence from a task text call for above all?')}</p><blockquote class="dl-khq">${esc(tx(q.m))}</blockquote>`; },
+    check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const got = KH_TAGS[+v.a]; return { ok: got === tag, tip: got !== tag ? { m: KH_TAGTIP[tag + '>' + got] || KH_TAGWHY[tag] } : null }; },
+    solution() { return `<p><b>${esc(kt('tag_' + tag))}.</b> ${esc(tx(KH_TAGWHY[tag]))}</p>`; }
+  };
+}
+function khDailyH(seed) {
+  const I = khDef('k3').gen(tRng(seed)), sc = khSc(I.sc), isIf = khItem(sc, I.n).k === 'interface';
+  return {
+    topic: 'khh', link: '#kh-code', kind: 'mc', mono: true, answer: I.o1.findIndex(o => o[0] === 0),
+    opts: I.o1.map(o => o[1]),
+    body() { return `<p>${esc(kt(isIf ? 'h_qi' : 'h_q', { n: I.n }))} ${esc(lang === 'de' ? `(Szenario „${tx(sc.title)}“, der markierte Kasten)` : `(scenario “${tx(sc.title)}”, the marked box)`)}</p>${khSVG(khModel(sc, { only: [I.n, ...khItem(sc, I.n).up, ...khKids(sc, I.n)] }), { sel: I.n })}`; },
+    check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const o = I.o1[+v.a]; return { ok: o[0] === 0, tip: o[0] !== 0 && o[2] ? { m: o[2] } : null }; },
+    solution() { return `<p>${esc(lang === 'de' ? 'Pfeil zu einer Klasse: extends (nur eine). Pfeile zu Interfaces: implements. «abstract» wird abstract.' : 'Arrow to a class: extends (only one). Arrows to interfaces: implements. «abstract» becomes abstract.')}</p><pre class="code">${esc(khJava(sc, I.n))}</pre>`; }
+  };
 }
