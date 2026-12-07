@@ -74,9 +74,16 @@ const GLOSS = [
   ['AVL-Baum', 'AVL tree', 'tree', 'Suchbaum, in dem sich an jedem Knoten die Höhen der beiden Teilbäume höchstens um 1 unterscheiden.', 'A search tree in which, at every node, the heights of the two subtrees differ by at most 1.', '#trees-avl'],
   ['Rotation', 'rotation', 'tree', 'Umbau eines Suchbaums, bei dem ein Kind nach oben steigt; die Inorder-Reihenfolge bleibt gleich.', 'Restructuring of a search tree in which a child moves up; the in-order sequence stays the same.', '#trees-avl'],
   ['Rot-Schwarz-Baum', 'red-black tree', 'tree', 'Suchbaum mit gefärbten Knoten; die Farbregeln halten die Höhe bei höchstens 2 · log₂(n + 1).', 'A search tree with coloured nodes; the colour rules keep the height at most 2 · log₂(n + 1).', '#trees-ex'],
-  ['Heap', 'heap', 'tree', 'Fast vollständiger Binärbaum, in dem jeder Knoten größer (Max-Heap) als seine Kinder ist; meist als Array gespeichert.', 'An almost complete binary tree in which every node is larger (max-heap) than its children; usually stored as an array.', '#trees-heap']
+  ['Heap', 'heap', 'tree', 'Fast vollständiger Binärbaum, in dem jeder Knoten größer (Max-Heap) als seine Kinder ist; meist als Array gespeichert.', 'An almost complete binary tree in which every node is larger (max-heap) than its children; usually stored as an array.', '#trees-heap'],
+  ['Klassenhierarchie', 'class hierarchy', 'classes', 'Klassen und Interfaces, verbunden durch Vererbung: oben das Allgemeine, unten das Spezielle. Eigene Klausuraufgabe in Programmierung.', 'Classes and interfaces connected by inheritance: the general at the top, the specific at the bottom. A task of its own in the Programmierung exam.', '#classes'],
+  ['Klassendiagramm', 'class diagram', 'classes', 'Zeichnung der Klassen als Kästen (Name, Attribute, Methoden) mit Pfeilen für Vererbung und Benutzung, angelehnt an UML.', 'A drawing of classes as boxes (name, attributes, methods) with arrows for inheritance and use, based on UML.', '#kh-note'],
+  ['Oberklasse', 'superclass', 'classes', 'Die allgemeinere Klasse, von der eine Unterklasse mit extends erbt. Eine Java-Klasse hat genau eine direkte Oberklasse (sonst Object).', 'The more general class that a subclass inherits from with extends. A Java class has exactly one direct superclass (otherwise Object).', '#kh-words'],
+  ['Unterklasse', 'subclass', 'classes', 'Eine speziellere Klasse („ist ein“): Sie erbt Attribute und Methoden der Oberklasse und kann Neues hinzufügen.', 'A more specific class (“is a”): it inherits the attributes and methods of the superclass and can add new ones.', '#kh-words'],
+  ['benutzt-Beziehung', 'uses relation', 'classes', 'Eine Klasse hat ein Attribut, dessen Typ eine andere Klasse ist („hat ein“, „hat beliebig viele“). Eigener Pfeil, keine Vererbung.', 'A class has an attribute whose type is another class (“has a”, “has any number of”). An arrow of its own, not inheritance.', '#kh-words'],
+  ['Typumwandlung (Cast)', 'cast', 'classes', '(Typ) x behandelt x als Objekt des Typs, z. B. ((Ausleihbar) m).istVerfuegbar(). Passt der dynamische Typ nicht, gibt es eine ClassCastException.', '(Type) x treats x as an object of that type, e.g. ((Ausleihbar) m).istVerfuegbar(). If the dynamic type does not fit, a ClassCastException is thrown.', '#kh-code'],
+  ['instanceof', 'instanceof', 'classes', 'Operator, der prüft, ob ein Objekt zu einer Klasse oder einem Interface gehört: m instanceof Ausleihbar. Steht in Teil b fast immer vor dem Cast.', 'An operator that checks whether an object belongs to a class or interface: m instanceof Ausleihbar. In part b it almost always comes before the cast.', '#kh-code']
 ];
-const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog'], ['tree', { de: 'Bäume', en: 'Trees' }]];
+const GLOSS_TOPICS = [['all', { de: 'Alle', en: 'All' }], ['gen', { de: 'Allgemein', en: 'General' }], ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog'], ['tree', { de: 'Bäume', en: 'Trees' }], ['classes', { de: 'Klassenhierarchie', en: 'Class hierarchy' }]];
 let GL = { q: '', topic: 'all' };
 function glNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function renderGlossary() {
@@ -90,7 +97,7 @@ function renderGlossary() {
   const gk = k => k === 'tree' ? 'trees' : k;
   const chip = ([k, n]) => `<button type="button" class="gl-chip ${SUBJ[gk(k)] ? 's s-' + gk(k) : ''} ${GL.topic === k ? 'on' : ''}" data-gt="${k}" aria-pressed="${GL.topic === k}">${skHTML(gk(k))}${esc(L2(n))}</button>`;
   const T = k => GLOSS_TOPICS.find(t => t[0] === k);
-  const chips = [['all', 'gen'], ['java', 'haskell', 'prolog'], ['hoare', 'tree']].map(g => `<span class="gl-chip-g">${g.map(k => chip(T(k))).join('')}</span>`).join('');
+  const chips = [['all', 'gen'], ['java', 'haskell', 'prolog'], ['hoare', 'tree', 'classes']].map(g => `<span class="gl-chip-g">${g.map(k => chip(T(k))).join('')}</span>`).join('');
   const cur = root.querySelector('#gl-q');
   if (!cur) {
     root.innerHTML = `<div class="gl-bar"><label class="gl-search"><span class="sr-only">${lang === 'de' ? 'Suchen' : 'Search'}</span><input id="gl-q" type="search" autocomplete="off" spellcheck="false"></label><div class="gl-chips" role="group"></div></div><p class="gl-count small muted" aria-live="polite"></p><div class="gl-list" role="list"></div>`;

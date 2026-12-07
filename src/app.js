@@ -145,11 +145,11 @@ const T = {
 };
 let lang = 'de';
 /* subjects: colour key and group — languages (round mark) and topics (diamond mark) */
-const SUBJ = { java: 'l', haskell: 'l', prolog: 'l', hoare: 't', trees: 't' };
-const SUBJ_ORDER = ['java', 'haskell', 'prolog', 'hoare', 'trees'];
+const SUBJ = { java: 'l', haskell: 'l', prolog: 'l', hoare: 't', trees: 't', classes: 't' };
+const SUBJ_ORDER = ['java', 'haskell', 'prolog', 'hoare', 'trees', 'classes'];
 const skHTML = k => SUBJ[k] ? `<i class="sk${SUBJ[k] === 't' ? ' t' : ''} s-${k}" aria-hidden="true"></i>` : '';
 function grpHead(g, tag = 'h3') {
-  const keys = g === 'l' ? ['java', 'haskell', 'prolog'] : ['hoare', 'trees'];
+  const keys = g === 'l' ? ['java', 'haskell', 'prolog'] : ['hoare', 'trees', 'classes'];
   const t = g === 'l' ? (lang === 'de' ? 'Programmiersprachen' : 'Programming languages') : (lang === 'de' ? 'Themen quer durch die Sprachen' : 'Topics across the languages');
   return `<${tag} class="grp-h"><span class="grp-keys" aria-hidden="true">${keys.map(skHTML).join('')}</span>${t}</${tag}>`;
 }
@@ -606,11 +606,11 @@ function renderTracer() {
 }
 
 /* ---- view routing & language ---- */
-const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'trees', 'homework', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
+const VIEWS = ['plan', 'daily', 'prog', 'weeks', 'resources', 'glossary', 'progress', 'print', 'mock', 'java', 'haskell', 'prolog', 'trees', 'classes', 'homework', 'hoare', 'practice', 'exam', 'exam-java', 'exam-haskell', 'exam-prolog', 'exam-hoare'];
 const PROG_VIEWS = VIEWS.filter(v => v !== 'plan' && v !== 'daily');
-const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', trees: 'prog', homework: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
+const TOP_OF = { weeks: 'prog', resources: 'prog', glossary: 'prog', progress: 'prog', print: 'exam', mock: 'exam', java: 'prog', haskell: 'prog', prolog: 'prog', trees: 'prog', classes: 'prog', homework: 'prog', hoare: 'prog', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
 const SUB_OF = { print: 'exam', mock: 'exam', 'exam-java': 'exam', 'exam-haskell': 'exam', 'exam-prolog': 'exam', 'exam-hoare': 'exam' };
-const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', trees: 'Bäume · Hoare Lab', homework: 'Hausaufgaben · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
+const TITLES = { plan: 'Hoare Lab', daily: 'Täglich · Hoare Lab', weeks: 'Wochenplan · Hoare Lab', resources: 'Weiterlernen · Hoare Lab', glossary: 'Glossar · Hoare Lab', progress: 'Meine Schwächen · Hoare Lab', mock: 'Probeklausur · Hoare Lab', print: 'Probeklausur drucken · Hoare Lab', prog: 'Programmierung · Hoare Lab', java: 'Java · Hoare Lab', haskell: 'Haskell · Hoare Lab', prolog: 'Prolog · Hoare Lab', trees: 'Bäume · Hoare Lab', classes: 'Klassenhierarchie · Hoare Lab', homework: 'Hausaufgaben · Hoare Lab', hoare: 'Hoare-Kalkül · Hoare Lab', practice: 'Übungen · Hoare Lab', exam: 'Klausur · Hoare Lab', 'exam-java': 'Klausur Java · Hoare Lab', 'exam-haskell': 'Klausur Haskell · Hoare Lab', 'exam-prolog': 'Klausur Prolog · Hoare Lab', 'exam-hoare': 'Klausur Hoare-Kalkül · Hoare Lab' };
 
 /* section bar (Java/Haskell/Prolog): jump, scrollspy, progress */
 function hdrH() { const h = document.querySelector('header.top'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; }
@@ -678,6 +678,7 @@ function showView(v, scroll) {
   if (v === 'mock') renderMock();
   if (v === 'prolog') renderSLD();
   if (v === 'trees') renderTrees();
+  if (v === 'classes') renderClasses();
   if (v === 'homework') renderHW();
   if (v === 'haskell') renderHS();
   if (v === 'print') renderPrint();
@@ -705,6 +706,7 @@ function setLang(l) {
   if (ST.view === 'mock') renderMock();
   if (ST.view === 'prolog') renderSLD();
   if (ST.view === 'trees') renderTrees();
+  if (ST.view === 'classes') renderClasses();
   if (ST.view === 'homework') renderHW();
   if (ST.view === 'haskell') renderHS();
   if (ST.view === 'print') renderPrint();
@@ -733,6 +735,7 @@ function start(data) {
   initMock();
   initSLD();
   initTrees();
+  initClasses();
   initNewMarks();
   initHW();
   initHS();

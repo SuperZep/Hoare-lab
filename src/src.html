@@ -17,7 +17,7 @@
   --code-bg:#E9EBF0;
   --brick:#B4442C; --ok:#1B7445; --ok-soft:rgba(27,116,69,.10); --bad:#B3341B; --bad-soft:rgba(179,52,27,.09); --warn:#8E610B;
   /* subjects: languages (round mark) and topics (diamond mark); tools stay neutral */
-  --c-java:#B4442C; --c-haskell:#7A4BC2; --c-prolog:#1B7445; --c-hoare:#2C40CF; --c-trees:#1F7A8C; --c-rev:#5B6B80;
+  --c-java:#B4442C; --c-haskell:#7A4BC2; --c-prolog:#1B7445; --c-hoare:#2C40CF; --c-trees:#1F7A8C; --c-classes:#A3346E; --c-rev:#5B6B80;
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
@@ -29,7 +29,7 @@
     --accent:#8E9CFF; --accent-soft:rgba(142,156,255,.12); --accent-ink:#0E1016;
     --code-bg:#1A1E29;
     --brick:#E8826A; --ok:#5DC88D; --ok-soft:rgba(93,200,141,.12); --bad:#FF8B6F; --bad-soft:rgba(255,139,111,.12); --warn:#E1B04B;
-    --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-rev:#9AAAC0;
+    --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-classes:#EE8FC0; --c-rev:#9AAAC0;
     color-scheme:dark;
   }
 }
@@ -38,7 +38,7 @@
   --accent:#8E9CFF; --accent-soft:rgba(142,156,255,.12); --accent-ink:#0E1016;
   --code-bg:#1A1E29;
   --brick:#E8826A; --ok:#5DC88D; --ok-soft:rgba(93,200,141,.12); --bad:#FF8B6F; --bad-soft:rgba(255,139,111,.12); --warn:#E1B04B;
-  --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-rev:#9AAAC0;
+  --c-java:#E8826A; --c-haskell:#B99BF0; --c-prolog:#5DC88D; --c-hoare:#8E9CFF; --c-trees:#5EC3D3; --c-classes:#EE8FC0; --c-rev:#9AAAC0;
   color-scheme:dark;
 }
 
@@ -423,7 +423,7 @@ body.touring{overflow:hidden}
 .cal-leg{display:inline-flex;gap:6px;align-items:center;font-family:var(--display);font-size:13px;color:var(--muted)}
 .cal-leg i{width:12px;height:12px;border-radius:3px;background:var(--tc);display:block}
 .cal-leg.k-pause i{background:transparent;border:1.5px dashed var(--muted)}
-.k-java{--tc:var(--c-java)}.k-hoare{--tc:var(--c-hoare)}.k-haskell{--tc:var(--c-haskell)}.k-prolog{--tc:var(--c-prolog)}.k-tree{--tc:var(--c-trees)}.k-pause{--tc:var(--muted)}.k-exam{--tc:var(--warn)}.k-rev{--tc:var(--c-rev)}
+.k-java{--tc:var(--c-java)}.k-hoare{--tc:var(--c-hoare)}.k-haskell{--tc:var(--c-haskell)}.k-prolog{--tc:var(--c-prolog)}.k-tree{--tc:var(--c-trees)}.k-classes{--tc:var(--c-classes)}.k-pause{--tc:var(--muted)}.k-exam{--tc:var(--warn)}.k-rev{--tc:var(--c-rev)}
 .cal{display:grid;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
 .cal-row{display:grid;grid-template-columns:46px repeat(5,minmax(0,1fr));grid-template-rows:17px 21px;column-gap:0;row-gap:1px;padding:3px 0 4px;border-top:1px solid var(--rule);position:relative}
 .cal-row.cur{background:var(--accent-soft)}
@@ -1007,6 +1007,77 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .tex-sol{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:12px}.tex-sol>.lab{font-family:var(--display);font-weight:600}
 .tex .rep-link{margin-left:auto}
 
+/* ---- Klassenhierarchie: diagrams in the exam notation ---- */
+.khd-wrap{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:6px}
+.khd{display:block;font-family:var(--mono);font-size:12.5px;max-width:none}
+.khr{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.khhd{fill:color-mix(in srgb,var(--c-classes) 9%,transparent);stroke:none}
+.khb.k-interface .khhd{fill:color-mix(in srgb,var(--c-classes) 16%,transparent)}
+.khl{stroke:var(--ink);stroke-width:1}
+.kht{fill:var(--ink)}.kht.st,.kht.nm{text-anchor:middle}.kht.nm{font-weight:600}.kht.it{font-style:italic}.kht.st{font-size:11px;fill:var(--muted)}.kht.dots{fill:var(--muted)}
+.khb.k-none .khr{stroke-dasharray:4 3}
+.khe{fill:none;stroke:var(--ink);stroke-width:1.3}.khe.impl{stroke-dasharray:5 4}
+.khh{fill:var(--surface);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.khu,.khu-h{fill:none;stroke:var(--c-classes);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.khb.new .khr,.khb.sel .khr{stroke:var(--c-classes);stroke-width:2.4}
+.khb.new .khhd,.khb.sel .khhd{fill:color-mix(in srgb,var(--c-classes) 22%,transparent)}
+.khe.new,.khh.new{stroke:var(--c-classes);stroke-width:2.2}.khu.new,.khu-h.new{stroke-width:2.4}
+.kh-click .khb{cursor:pointer}.kh-click .khb:focus{outline:none}.kh-click .khb:focus-visible .khr{stroke:var(--accent);stroke-width:2.6}
+.kh-click .khb:hover .khr{stroke:var(--c-classes)}
+.kh-ico{width:60px;height:22px;vertical-align:middle}
+.kh-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;align-items:start}
+.kh-fig{margin:0;display:grid;gap:6px;min-width:0}
+.kh-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:8px 18px;max-width:980px}
+.kh-legend>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15.5px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.kh-legend b{font-family:var(--display);font-weight:600}
+.kh-note{display:grid;gap:10px;max-width:980px;margin-top:14px}
+.kh-code-h{font-family:var(--display)}
+.kh-tbl{border-collapse:collapse;width:100%;font-size:15.5px}
+.kh-tbl th{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.kh-tbl td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.kh-tbl tr:last-child td{border-bottom:0}
+.kh-tbl td:first-child{font-style:italic}.kh-cmp td:first-child{font-style:normal;font-family:var(--display);font-size:14px;color:var(--muted)}
+.kh-q3{margin:16px 0}.kh-q3 .card{border-top:3px solid var(--c-classes)}
+.kh-text{margin:0;padding-left:1.4em;display:grid;gap:4px;font-size:16px;max-width:72ch}
+.kh-text li{padding:2px 6px;border-radius:6px}
+.kh-text li.on{background:color-mix(in srgb,var(--c-classes) 13%,transparent);box-shadow:inset 3px 0 0 var(--c-classes)}
+.kh-recipe{max-width:980px}
+.kh-recipe .tst,.tex-sol .tst{gap:12px}
+.kh-sol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.kh-sol .muted{display:block;font-size:15px}
+.kh-det summary{cursor:pointer;font-family:var(--display);font-size:14.5px;color:var(--accent)}
+.kh-det[open] summary{margin-bottom:8px}
+.kh-build{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1100px){.kh-big{max-width:none}.kh-build{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.kh-live{position:sticky;top:calc(var(--hdr,0px) + 12px)}}
+.kh-build h4{font-family:var(--display);font-size:15px;margin:6px 0 4px}
+.kh-form{display:grid;gap:8px;min-width:0}
+.kh-row{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.kh-rh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.kh-rh b{min-width:9ch}
+.kh-up{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kh-chip{font-size:13px;padding:4px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.kh-chip[aria-pressed="true"]{background:var(--c-classes);border-color:var(--c-classes);color:#fff}
+:root[data-theme="dark"] .kh-chip[aria-pressed="true"]{color:#0E1016}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kh-chip[aria-pressed="true"]{color:#0E1016}}
+.kh-mrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--rule)}
+.kh-mrow .dg,.kh-mrow .lxexp{flex-basis:100%}
+.kh-mn{font-size:14px;min-width:min(26ch,100%)}
+.kh-form select,.kh-gap{font:inherit;font-size:14.5px;padding:5px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink);max-width:100%}
+.kh-ok{color:var(--ok);font-weight:700}.kh-no{color:var(--bad);font-weight:700}
+.kh-okt{color:var(--ok);margin-left:auto}.kh-not{color:var(--bad);margin-left:auto}
+.kh-chk.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.kh-live{display:grid;gap:6px;min-width:0}
+.kh-open{margin:4px 0 0}
+.kh-cloze{line-height:2.1;white-space:pre;overflow-x:auto}
+.kh-cloze .kh-gap{font-family:var(--mono);font-size:13px;padding:2px 4px}
+.kh-gw{border-radius:7px;padding:1px}.kh-gw.ok{box-shadow:0 0 0 2px var(--ok)}.kh-gw.no{box-shadow:0 0 0 2px var(--bad)}
+.kh-cfb{display:grid;gap:10px}
+.kh-live,.kh-form,.kh-fig,.kh-note,.kh-cfb,.kh-recipe .tst,.tex-sol .tst{grid-template-columns:minmax(0,1fr)}.kh-live>*,.kh-form>*,.kh-fig>*,.kh-note>*{min-width:0}
+.kh-codeopts{grid-template-columns:minmax(0,1fr)}.kh-codeopts .mono{font-size:13.5px;word-break:break-word}
+.kh-self{gap:6px;padding:10px 0;border-bottom:1px dashed var(--rule);grid-template-columns:minmax(0,1fr)}.kh-self .row{flex-wrap:nowrap;min-width:0}.kh-self select{min-width:0;flex:1 1 auto;width:100%}.kh-q{font-style:italic;font-size:16px}.kh-self select{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink);max-width:100%}
+.kh-c4{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.kh-open .mono{font-size:13px}.tst-x .kh-st-t{font-family:var(--display);font-weight:600}
+
 .cmb{display:grid;gap:6px;min-width:0}
 .cmsw{display:inline-flex;align-items:center;gap:8px;justify-self:start;cursor:pointer;font-family:var(--display);font-size:14px;color:var(--muted);min-height:32px;user-select:none}
 .cmsw input{position:absolute;opacity:0;width:1px;height:1px}
@@ -1027,7 +1098,7 @@ pre.cmc .cl-c{display:none}
 @media (prefers-reduced-motion:reduce){.cmsw .sw,.cmsw .sw::after{transition:none}}
 
 /* ===== subjects: grouped and colour-keyed (languages ● · topics ◆ · tools neutral) ===== */
-.s-java{--sc:var(--c-java)}.s-haskell{--sc:var(--c-haskell)}.s-prolog{--sc:var(--c-prolog)}.s-hoare{--sc:var(--c-hoare)}.s-trees{--sc:var(--c-trees)}
+.s-java{--sc:var(--c-java)}.s-haskell{--sc:var(--c-haskell)}.s-prolog{--sc:var(--c-prolog)}.s-hoare{--sc:var(--c-hoare)}.s-trees{--sc:var(--c-trees)}.s-classes{--sc:var(--c-classes)}
 .sk{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc,var(--muted));vertical-align:.08em}
 .sk.t{width:7px;height:7px;border-radius:1.5px;transform:rotate(45deg)}
 .grp{display:grid;gap:10px}
@@ -1383,6 +1454,7 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
       <span class="sn-g sub" role="group" aria-label="Themen · Topics">
         <a class="s s-hoare" href="#hoare" data-view="hoare"><i class="sk t" aria-hidden="true"></i><span class="de">Hoare-Kalkül</span><span class="en">Hoare logic</span></a>
         <a class="s s-trees" href="#trees" data-view="trees" data-new="2026-12-02"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a>
+        <a class="s s-classes" href="#classes" data-view="classes" data-new="2026-12-07"><i class="sk t" aria-hidden="true"></i><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></a>
       </span>
       <span class="sn-g" role="group" aria-label="Üben und Werkzeuge · Practice and tools">
         <a href="#practice" data-view="practice"><span class="de">Übungen</span><span class="en">Exercises</span></a>
@@ -1414,7 +1486,7 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
       <div class="mod live">
         <div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
         <p><span class="de">Drei Paradigmen und die Einführung in die Programmverifikation. Für jede Sprache gibt es eine eigene Seite, für den Hoare-Kalkül Lektion, Übungen und Klausur-Simulation.</span><span class="en">Three paradigms plus an introduction to program verification. Each language has its own page; Hoare logic has a lesson, exercises and an exam simulation.</span></p>
-        <div class="chips"><span class="chip-g"><a class="chip s s-java" href="#java"><i class="sk" aria-hidden="true"></i>Java</a><a class="chip s s-haskell" href="#haskell"><i class="sk" aria-hidden="true"></i>Haskell</a><a class="chip s s-prolog" href="#prolog"><i class="sk" aria-hidden="true"></i>Prolog</a></span><span class="chip-g"><a class="chip s s-hoare" href="#hoare"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</a><a class="chip s s-trees" href="#trees" data-new="2026-12-02"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a></span><span class="chip-g"><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#homework" data-new="2026-12-02"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></span></div>
+        <div class="chips"><span class="chip-g"><a class="chip s s-java" href="#java"><i class="sk" aria-hidden="true"></i>Java</a><a class="chip s s-haskell" href="#haskell"><i class="sk" aria-hidden="true"></i>Haskell</a><a class="chip s s-prolog" href="#prolog"><i class="sk" aria-hidden="true"></i>Prolog</a></span><span class="chip-g"><a class="chip s s-hoare" href="#hoare"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</a><a class="chip s s-trees" href="#trees" data-new="2026-12-02"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></a><a class="chip s s-classes" href="#classes" data-new="2026-12-07"><i class="sk t" aria-hidden="true"></i><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></a></span><span class="chip-g"><a class="chip" href="#practice"><span class="de">Übungen</span><span class="en">Exercises</span></a><a class="chip" href="#homework" data-new="2026-12-02"><span class="de">Hausaufgaben</span><span class="en">Homework</span></a><a class="chip" href="#exam"><span class="de">Klausur</span><span class="en">Exam</span></a></span></div>
         <div class="mod-cards">
           <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-XXZ5FLM" target="_blank" rel="noopener">
             <span class="mono-avatar" aria-hidden="true">JG</span>
@@ -1628,10 +1700,11 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
       <a class="part-card s s-haskell" href="#haskell"><span class="pn">III</span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">Funktionale Programmierung: Deklarationen, Muster, Typen, Funktionen höherer Ordnung.</span><span class="en">Functional programming: declarations, patterns, types, higher-order functions.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
       <a class="part-card s s-prolog" href="#prolog"><span class="pn">IV</span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">Logische Programmierung: Fakten, Regeln, Anfragen, Unifikation und Resolution.</span><span class="en">Logic programming: facts, rules, queries, unification and resolution.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
     </div></div>
-    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i><i class="sk t s-classes"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
     <div class="parts">
       <a class="part-card s s-hoare accent" href="#hoare"><span class="pn">II.1.4</span><span class="pt"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</span><span class="pd"><span class="de">Verifikation: Zusicherungen, Schleifeninvarianten, Terminierung. Teil des Java-Kapitels.</span><span class="en">Verification: assertions, loop invariants, termination. Part of the Java chapter.</span></span><span class="go"><span class="de">Lektion, Übungen, Klausur →</span><span class="en">Lesson, exercises, exam →</span></span></a>
       <a class="part-card s s-trees" href="#trees"><span class="pn">II.3 · III · IV</span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Querschnittsthema: rekursive Datenstrukturen in allen drei Sprachen, dazu Suchbäume und Heaps für DSAL.</span><span class="en">Cross-cutting topic: recursive data structures in all three languages, plus search trees and heaps for DSAL.</span></span><span class="go"><span class="de">Zur Seite →</span><span class="en">Open →</span></span></a>
+      <a class="part-card s s-classes" href="#classes"><span class="pn">II.2 · II.4</span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></span><span class="pd"><span class="de">Die Klausuraufgabe zu Vererbung: Klassendiagramm aus einem Text entwerfen, dann eine Methode mit instanceof. Teil des Java-Kapitels.</span><span class="en">The exam task on inheritance: design a class diagram from a text, then a method with instanceof. Part of the Java chapter.</span></span><span class="go"><span class="de">Notation, Rezept, Übungen →</span><span class="en">Notation, recipe, exercises →</span></span></a>
     </div></div>
     <p class="small muted"><span class="de">Teil I der Vorlesung führt in die Grundlagen von Programmiersprachen ein. Die Kapitelnummern folgen den öffentlich zugänglichen Vorlesungsfolien des Lehrstuhls; die aktuelle Fassung steht im Moodle-Kurs.</span><span class="en">Part I of the lecture introduces the foundations of programming languages. Chapter numbers follow the chair’s publicly available lecture slides; the current version is in the Moodle course.</span></p>
   </section>
@@ -2079,6 +2152,137 @@ Oma = renate.</pre>
 </section>
 
 
+<!-- ================= KLASSENHIERARCHIE ================= -->
+<section class="view lang-page" id="view-classes" aria-labelledby="classes-title">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#plan"><span class="de">Erstes Jahr</span><span class="en">First year</span></a><span>›</span><a href="#prog">Programmierung</a><span>›</span><span><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></span></nav>
+  <div class="page-h">
+    <div class="kicker"><span class="de">Java · Kapitel II.2 und II.4 · Klausuraufgabe</span><span class="en">Java · chapters II.2 and II.4 · exam task</span></div>
+    <h1 id="classes-title"><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></h1>
+    <p class="lede"><span class="de">In jeder Klausur Programmierung der letzten Jahre gibt es eine eigene Aufgabe „Klassenhierarchie“: Aus einem kurzen Text entwirfst du Klassen, Interfaces und Pfeile, danach schreibst du eine Java-Methode, die die Hierarchie benutzt. Hier lernst du die Notation, ein Rezept, das immer funktioniert, und übst mit eigenen Aufgaben.</span><span class="en">Every Programmierung exam of recent years has a task of its own called “Klassenhierarchie” (class hierarchy): from a short text you design classes, interfaces and arrows, then you write a Java method that uses the hierarchy. Here you learn the notation, a recipe that always works, and practise with tasks of your own.</span></p>
+    <div class="facts">
+      <span class="fact s-classes"><b><i class="sk t" aria-hidden="true"></i> <span class="de">Klausur</span><span class="en">Exam</span></b><span><span class="de">eigene Aufgabe, 14 bis 19 Punkte</span><span class="en">a task of its own, 14 to 19 points</span></span></span>
+      <span class="fact"><b><span class="de">Teil a</span><span class="en">Part a</span></b><span><span class="de">Klassendiagramm entwerfen</span><span class="en">design the class diagram</span></span></span>
+      <span class="fact"><b><span class="de">Teil b</span><span class="en">Part b</span></b><span><span class="de">Methode mit instanceof und Cast</span><span class="en">a method with instanceof and casts</span></span></span>
+      <span class="fact s-java"><b><i class="sk" aria-hidden="true"></i> Java</b><span><span class="de">II.2 Klassen, II.4 Vererbung, Interfaces</span><span class="en">II.2 classes, II.4 inheritance, interfaces</span></span></span>
+    </div>
+  </div>
+
+  <nav class="secbar" aria-label="Abschnitte · Sections">
+    <div class="secbar-in"><span class="secbar-l"><span class="de">Auf dieser Seite</span><span class="en">On this page</span></span><div class="secbar-chips"><button type="button" data-jump="kh-why"><span class="n">01</span><span class="de">Warum</span><span class="en">Why</span></button><button type="button" data-jump="kh-note"><span class="n">02</span><span class="de">Notation</span><span class="en">Notation</span></button><button type="button" data-jump="kh-words"><span class="n">03</span><span class="de">Signalwörter</span><span class="en">Signal words</span></button><button type="button" data-jump="kh-recipe"><span class="n">04</span><span class="de">Rezept</span><span class="en">Recipe</span></button><button type="button" data-jump="kh-code"><span class="n">05</span><span class="de">Java und Teil b</span><span class="en">Java and part b</span></button><button type="button" data-jump="kh-ex"><span class="n">06</span><span class="de">Übungen</span><span class="en">Exercises</span></button></div></div>
+    <div class="secbar-prog" aria-hidden="true"><span></span></div>
+  </nav>
+
+  <section class="sec" id="kh-why">
+    <div class="sec-h"><span class="num">01</span><h2><span class="de">Warum Klassenhierarchien?</span><span class="en">Why class hierarchies?</span></h2></div>
+    <div class="prose">
+      <p class="de">Bücher, DVDs und Zeitschriften haben alle einen Titel und ein Erscheinungsjahr. Schreibt man drei unabhängige Klassen, steht dasselbe dreimal da, und eine Methode, die mit „irgendeinem Medium“ arbeiten soll, gibt es nicht. Eine <strong>Oberklasse</strong> sammelt das Gemeinsame an einer Stelle; die <strong>Unterklassen</strong> erben es und fügen nur ihr Eigenes hinzu.</p>
+      <p class="en">Books, DVDs and magazines all have a title and a year. If you write three independent classes, the same thing appears three times, and there is no method that could work with “any medium”. A <strong>superclass</strong> collects what they share in one place; the <strong>subclasses</strong> inherit it and add only what is their own.</p>
+    </div>
+    <div class="kh-two" id="kh-dup"></div>
+    <div class="cards kh-c4">
+      <div class="card"><span class="tag"><span class="de">ist ein</span><span class="en">is a</span></span><h3><span class="de">Vererbung</span><span class="en">Inheritance</span></h3><p><span class="de">„Ein Buch ist ein Medium.“ Die Unterklasse bekommt alle Attribute und Methoden der Oberklasse. In Java: <code>extends</code>, genau eine Oberklasse.</span><span class="en">“A book is a medium.” The subclass gets all attributes and methods of the superclass. In Java: <code>extends</code>, exactly one superclass.</span></p></div>
+      <div class="card"><span class="tag">abstract</span><h3><span class="de">Abstrakte Klassen</span><span class="en">Abstract classes</span></h3><p><span class="de">Gibt es kein Objekt, das „nur Medium“ ist, wird <code>Medium</code> abstract: Sie ordnet, aber man kann kein <code>new Medium()</code> schreiben.</span><span class="en">If there is no object that is “just a medium”, <code>Medium</code> becomes abstract: it organises, but you cannot write <code>new Medium()</code>.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">kann</span><span class="en">can</span></span><h3><span class="de">Interfaces</span><span class="en">Interfaces</span></h3><p><span class="de">Eine Fähigkeit, die Klassen aus verschiedenen Zweigen teilen („kann ausgeliehen werden“). Eine Klasse kann beliebig viele Interfaces implementieren.</span><span class="en">An ability shared by classes from different branches (“can be borrowed”). A class can implement any number of interfaces.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">ein Typ für alle</span><span class="en">one type for all</span></span><h3><span class="de">Polymorphie</span><span class="en">Polymorphism</span></h3><p><span class="de">Ein <code>Medium[]</code> kann Bücher, DVDs und Zeitschriften enthalten. Teil b der Klausur nutzt genau das: eine Methode für alle, mit <code>instanceof</code> für das Besondere.</span><span class="en">A <code>Medium[]</code> can hold books, DVDs and magazines. Part b of the exam uses exactly this: one method for all, with <code>instanceof</code> for the special cases.</span></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kh-note">
+    <div class="sec-h"><span class="num">02</span><h2><span class="de">Die Notation der Klausur</span><span class="en">The notation of the exam</span></h2></div>
+    <div class="prose">
+      <p class="de">Die Klausur gibt die Notation jedes Mal vor, und sie ist immer fast gleich, angelehnt an UML-Klassendiagramme. Wenn du sie einmal sicher kannst, verlierst du keine Zeit mit dem Lesen der Legende.</p>
+      <p class="en">The exam states the notation every time, and it is almost always the same, based on UML class diagrams. Once you know it well, you lose no time reading the legend.</p>
+    </div>
+    <div class="kh-legend">
+      <div><b><span class="de">Kasten</span><span class="en">Box</span></b><span><span class="de">oben der Name, darunter die Attribute, ganz unten die Methoden, jeweils in einem eigenen Abschnitt.</span><span class="en">the name at the top, then the attributes, the methods at the bottom, each in a section of its own.</span></span></div>
+      <div><b>«abstract»</b><span><span class="de">abstrakte Klasse (in manchen Jahren steht <code>abstract</code> vor dem Namen). Hier zusätzlich kursiv.</span><span class="en">abstract class (some years write <code>abstract</code> before the name). Shown in italics here as well.</span></span></div>
+      <div><b>«interface»</b><span><span class="de">Interface: hat nur Methoden, keine Attribute.</span><span class="en">interface: has only methods, no attributes.</span></span></div>
+      <div><b class="mono">−  +</b><span><span class="de"><code>−</code> heißt private, <code>+</code> jede andere Sichtbarkeit. Datenkapselung: Attribute −, Methoden +.</span><span class="en"><code>−</code> means private, <code>+</code> any other visibility. Encapsulation: attributes −, methods +.</span></span></div>
+      <div><b><svg class="kh-ico" viewBox="0 0 60 22" aria-hidden="true"><path class="khe" d="M4 11 H44"/><path class="khh" d="M56 11 L44 4 L44 18 Z"/></svg></b><span><span class="de">Pfeil von B nach A: A ist die Oberklasse von B (<code>extends</code>) oder ein Interface, das B implementiert (<code>implements</code>). In der Klausur ist es ein einziger Pfeiltyp; hier ist der Pfeil zum Interface zur Unterscheidung gestrichelt.</span><span class="en">Arrow from B to A: A is the superclass of B (<code>extends</code>) or an interface that B implements (<code>implements</code>). In the exam it is one single arrow type; here the arrow to an interface is dashed so you can tell them apart.</span></span></div>
+      <div><b><svg class="kh-ico" viewBox="0 0 60 22" aria-hidden="true"><path class="khu" d="M4 11 H54"/><path class="khu-h" d="M46 5 L55 11 L46 17"/></svg></b><span><span class="de">Anderer Pfeil von B nach A: B benutzt Objekte vom Typ A, meist als Attribut (<code>A[] liste</code>). Keine Vererbung.</span><span class="en">Other arrow from B to A: B uses objects of type A, usually as an attribute (<code>A[] list</code>). Not inheritance.</span></span></div>
+      <div><b class="mono">+ …</b><span><span class="de">Methoden, die eine Klasse nur aus einem Interface implementiert, darf man mit „…“ abkürzen.</span><span class="en">Methods a class merely implements from an interface may be abbreviated as “…”.</span></span></div>
+      <div><b><span class="de">weglassen</span><span class="en">leave out</span></b><span><span class="de">Konstruktoren, Selektoren (get/set) und Kästen für vordefinierte Klassen wie <code>String</code>.</span><span class="en">constructors, selectors (get/set) and boxes for predefined classes such as <code>String</code>.</span></span></div>
+    </div>
+    <div id="kh-note-d" class="kh-note"></div>
+  </section>
+
+  <section class="sec" id="kh-words">
+    <div class="sec-h"><span class="num">03</span><h2><span class="de">Signalwörter im Aufgabentext</span><span class="en">Signal words in the task text</span></h2></div>
+    <div class="prose">
+      <p class="de">Der Aufgabentext ist so geschrieben, dass jeder Satz genau eine Entscheidung verlangt. Diese Formulierungen kommen immer wieder:</p>
+      <p class="en">The task text is written so that each sentence calls for exactly one decision. These phrasings come up again and again:</p>
+    </div>
+    <div class="tblwrap"><table class="kh-tbl">
+      <thead><tr><th><span class="de">Im Text</span><span class="en">In the text</span></th><th><span class="de">Im Diagramm</span><span class="en">In the diagram</span></th><th>Java</th></tr></thead>
+      <tbody>
+        <tr><td><span class="de">„Jedes X ist ein A, ein B oder ein C.“</span><span class="en">“Every X is an A, a B or a C.”</span></td><td><span class="de">X wird «abstract»; Pfeile von A, B, C zu X</span><span class="en">X becomes «abstract»; arrows from A, B, C to X</span></td><td><code>abstract class X</code>, <code>class A extends X</code></td></tr>
+        <tr><td><span class="de">„A sind spezielle X.“</span><span class="en">“A are special X.”</span></td><td><span class="de">Pfeil von A zu X</span><span class="en">arrow from A to X</span></td><td><code>class A extends X</code></td></tr>
+        <tr><td><span class="de">„Es gibt auch X, die keine A sind.“</span><span class="en">“There are also X that are not A.”</span></td><td><span class="de">X bleibt eine normale Klasse</span><span class="en">X stays an ordinary class</span></td><td><code>class X</code></td></tr>
+        <tr><td><span class="de">„A und B können … Sie haben die Methoden …“ (A und B in verschiedenen Zweigen)</span><span class="en">“A and B can … They have the methods …” (A and B in different branches)</span></td><td><span class="de">«interface» mit diesen Methoden; Pfeile von A und B dorthin</span><span class="en">an «interface» with these methods; arrows from A and B to it</span></td><td><code>interface I</code>, <code>class A … implements I</code></td></tr>
+        <tr><td><span class="de">„Jedes X hat einen Namen / ein Alter / ob …“</span><span class="en">“Every X has a name / an age / whether …”</span></td><td><span class="de">Attribut in X, so hoch wie möglich, so tief wie nötig</span><span class="en">attribute in X, as high as possible, as low as necessary</span></td><td><code>private String name;</code></td></tr>
+        <tr><td><span class="de">„X hat/enthält beliebig viele Y.“</span><span class="en">“X has/holds any number of Y.”</span></td><td><span class="de">Attribut <code>Y[]</code> in X und benutzt-Pfeil, kein Vererbungspfeil</span><span class="en">attribute <code>Y[]</code> in X and a uses arrow, no inheritance arrow</span></td><td><code>private Y[] ys;</code></td></tr>
+        <tr><td><span class="de">„Kommazahl“, „ganze Zahl“, „ob“, „Text“</span><span class="en">“decimal number”, “whole number”, “whether”, “text”</span></td><td><span class="de">der Typ des Attributs</span><span class="en">the type of the attribute</span></td><td><code>double</code>, <code>int</code>, <code>boolean</code>, <code>String</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cards kh-q3">
+      <div class="card"><span class="tag">1</span><h3><span class="de">ist ein oder hat ein?</span><span class="en">is a or has a?</span></h3><p><span class="de">„Ein Regal ist ein Medium“ klingt falsch, also kein Pfeil. Ein Regal <em>hat</em> Medien: Attribut und benutzt-Pfeil.</span><span class="en">“A shelf is a medium” sounds wrong, so no arrow. A shelf <em>has</em> media: an attribute and a uses arrow.</span></p></div>
+      <div class="card"><span class="tag">2</span><h3><span class="de">Gibt es Objekte nur von X?</span><span class="en">Are there objects of just X?</span></h3><p><span class="de">Nein → abstract. Ja („es gibt auch …“) → normale Klasse. Dass X Unterklassen hat, entscheidet das nicht.</span><span class="en">No → abstract. Yes (“there are also …”) → ordinary class. Having subclasses does not decide it.</span></p></div>
+      <div class="card"><span class="tag">3</span><h3><span class="de">Bräuchte eine Klasse zwei Oberklassen?</span><span class="en">Would a class need two superclasses?</span></h3><p><span class="de">Java erlaubt nur eine. Was quer durch die Zweige geht, wird ein Interface: Ein Tutor ist ein Student und unterrichtet wie ein Professor.</span><span class="en">Java allows only one. Whatever cuts across the branches becomes an interface: a tutor is a student and teaches like a professor.</span></p></div>
+    </div>
+    <div class="tblwrap"><table class="kh-tbl kh-cmp">
+      <thead><tr><th></th><th><span class="de">abstrakte Klasse</span><span class="en">abstract class</span></th><th>Interface</th></tr></thead>
+      <tbody>
+        <tr><td><span class="de">Attribute</span><span class="en">attributes</span></td><td><span class="de">ja</span><span class="en">yes</span></td><td><span class="de">nein (nur Konstanten)</span><span class="en">no (constants only)</span></td></tr>
+        <tr><td><span class="de">Methoden mit Rumpf</span><span class="en">methods with a body</span></td><td><span class="de">ja, und abstrakte ohne Rumpf</span><span class="en">yes, and abstract ones without a body</span></td><td><span class="de">nur Köpfe (bis auf <code>default</code>)</span><span class="en">headers only (except <code>default</code>)</span></td></tr>
+        <tr><td><span class="de">wie viele pro Klasse</span><span class="en">how many per class</span></td><td><span class="de">eine (<code>extends</code>)</span><span class="en">one (<code>extends</code>)</span></td><td><span class="de">beliebig viele (<code>implements</code>)</span><span class="en">any number (<code>implements</code>)</span></td></tr>
+        <tr><td><span class="de">Objekte erzeugen</span><span class="en">create objects</span></td><td><span class="de">nein</span><span class="en">no</span></td><td><span class="de">nein</span><span class="en">no</span></td></tr>
+        <tr><td><span class="de">im Text</span><span class="en">in the text</span></td><td><span class="de">„jedes X ist ein …“</span><span class="en">“every X is a …”</span></td><td><span class="de">„… können …“, Fähigkeit mit Methoden</span><span class="en">“… can …”, an ability with methods</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="kh-recipe">
+    <div class="sec-h"><span class="num">04</span><h2><span class="de">Das Rezept Schritt für Schritt</span><span class="en">The recipe step by step</span></h2></div>
+    <div class="prose">
+      <p class="de">Sieben Schritte, immer in derselben Reihenfolge. Das Beispiel ist ein Streamingdienst. Die Sätze, die im jeweiligen Schritt zählen, sind markiert; das Diagramm wächst mit.</p>
+      <p class="en">Seven steps, always in the same order. The example is a streaming service. The sentences that matter in each step are marked; the diagram grows with them.</p>
+    </div>
+    <div id="kh-recipe-d" class="kh-recipe"></div>
+  </section>
+
+  <section class="sec" id="kh-code">
+    <div class="sec-h"><span class="num">05</span><h2><span class="de">Vom Diagramm zu Java, und Teil b</span><span class="en">From the diagram to Java, and part b</span></h2></div>
+    <div class="prose">
+      <p class="de">Jeder Kasten wird eine Klasse oder ein Interface. Ein Pfeil zu einer Klasse wird <code>extends</code>, Pfeile zu Interfaces werden <code>implements</code>, «abstract» wird <code>abstract</code>, <code>−</code> wird <code>private</code>. So sieht das Beispiel aus Abschnitt 04 als Code aus (die Rümpfe sind nur Platzhalter):</p>
+      <p class="en">Every box becomes a class or an interface. An arrow to a class becomes <code>extends</code>, arrows to interfaces become <code>implements</code>, «abstract» becomes <code>abstract</code>, <code>−</code> becomes <code>private</code>. This is the example from section 04 as code (the bodies are only placeholders):</p>
+    </div>
+    <div id="kh-code-d"></div>
+    <div class="prose">
+      <h3><span class="de">Teil b: eine Methode für alle, instanceof für das Besondere</span><span class="en">Part b: one method for all, instanceof for the special cases</span></h3>
+      <p class="de">Teil b verlangt fast immer eine <code>static</code>-Methode, die ein Array vom Typ der Oberklasse durchläuft und nur bestimmte Objekte behandelt. Das Muster ist immer gleich: mit <code>instanceof</code> den <strong>dynamischen Typ</strong> prüfen, dann mit einem <strong>Cast</strong> den statischen Typ ändern, damit der Compiler die Methode sieht. Die Selektoren darf man voraussetzen, auf private Attribute darf man nicht zugreifen.</p>
+      <p class="en">Part b almost always asks for a <code>static</code> method that walks through an array of the superclass type and handles only certain objects. The pattern is always the same: check the <strong>dynamic type</strong> with <code>instanceof</code>, then change the static type with a <strong>cast</strong> so that the compiler sees the method. You may assume the selectors exist; you may not access private attributes.</p>
+      <p class="de"><b>Aufgabe zum Beispiel:</b> Wie viel Speicher brauchen alle herunterladbaren Inhalte? Bei einer Serie zählen alle Episoden.</p>
+      <p class="en"><b>Task for the example:</b> how much storage do all downloadable items need? For a series, all its episodes count.</p>
+    </div>
+    <div id="kh-b-d"></div>
+    <div class="cards kh-c4">
+      <div class="card"><span class="tag"><span class="de">Fehler 1</span><span class="en">mistake 1</span></span><h3><span class="de">Cast vergessen</span><span class="en">Forgetting the cast</span></h3><p><span class="de"><code>i.getGroesse()</code> übersetzt nicht: Der statische Typ von <code>i</code> ist <code>Inhalt</code>, und dort gibt es die Methode nicht.</span><span class="en"><code>i.getGroesse()</code> does not compile: the static type of <code>i</code> is <code>Inhalt</code>, and the method does not exist there.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Fehler 2</span><span class="en">mistake 2</span></span><h3><span class="de">Klammern am Cast</span><span class="en">Brackets around the cast</span></h3><p><span class="de"><code>(Herunterladbar) i.getGroesse()</code> castet das Ergebnis, nicht <code>i</code>. Richtig: <code>((Herunterladbar) i).getGroesse()</code>.</span><span class="en"><code>(Herunterladbar) i.getGroesse()</code> casts the result, not <code>i</code>. Correct: <code>((Herunterladbar) i).getGroesse()</code>.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Fehler 3</span><span class="en">mistake 3</span></span><h3><span class="de">Auf eine Klasse statt aufs Interface prüfen</span><span class="en">Checking a class instead of the interface</span></h3><p><span class="de"><code>instanceof Film</code> vergisst alle anderen herunterladbaren Klassen, auch spätere. Die Klausur sagt oft ausdrücklich, dass es weitere geben kann.</span><span class="en"><code>instanceof Film</code> forgets all other downloadable classes, including later ones. The exam often says explicitly that there may be more.</span></p></div>
+      <div class="card"><span class="tag"><span class="de">Fehler 4</span><span class="en">mistake 4</span></span><h3><span class="de">private Attribut von außen</span><span class="en">A private attribute from outside</span></h3><p><span class="de"><code>((Serie) i).episoden</code> verletzt die Datenkapselung und übersetzt nicht. Nimm den Selektor <code>getEpisoden()</code>.</span><span class="en"><code>((Serie) i).episoden</code> violates encapsulation and does not compile. Use the selector <code>getEpisoden()</code>.</span></p></div>
+    </div>
+    <p class="small muted"><span class="de">Der gesamte Java-Code auf dieser Seite, auch die Musterlösungen der Übungen, wird mit javac übersetzt und geprüft.</span><span class="en">All Java code on this page, including the model solutions of the exercises, is compiled and checked with javac.</span></p>
+  </section>
+
+  <section class="sec" id="kh-ex">
+    <div class="sec-h"><span class="num">06</span><h2><span class="de">Übungen: von den Signalwörtern zur ganzen Aufgabe</span><span class="en">Exercises: from signal words to the whole task</span></h2></div>
+    <p class="prose"><span class="de">6.2 ist die Klausuraufgabe Teil a zum Ausfüllen: Du wählst für jeden Kasten die Art und die Pfeile, ordnest Attribute und Methoden zu, und das Diagramm wird dabei gezeichnet. 6.4 übt Teil b. Alle Aufgaben werden sofort geprüft und erklären typische Fehler.</span><span class="en">6.2 is part a of the exam task to fill in: you choose the kind and the arrows for every box, place the attributes and methods, and the diagram is drawn as you go. 6.4 practises part b. Every task is checked immediately and explains typical mistakes.</span></p>
+    <div id="kh-ex-d"></div>
+    <p class="small muted"><span class="de">Aufgabentyp und Notation nach den öffentlich zugänglichen Klausuren Programmierung (Prof. Giesl, verify.rwth-aachen.de), etwa 2012, 2015 und 2019. Die Szenarien hier sind eigene Aufgaben.</span><span class="en">Task type and notation follow the publicly available Programmierung exams (Prof. Giesl, verify.rwth-aachen.de), for example 2012, 2015 and 2019. The scenarios here are original tasks.</span></p>
+    <div class="pager"><a class="btn" href="#trees">← <span class="de">Bäume</span><span class="en">Trees</span></a><a class="btn" href="#exam-java"><span class="de">Klausur-Training Java</span><span class="en">Java exam training</span></a><a class="btn primary" href="#exam"><span class="de">Zur Klausur-Übersicht →</span><span class="en">To the exam overview →</span></a></div>
+  </section>
+</section>
+
 <!-- ================= HOMEWORK (Blatt 6) ================= -->
 <section class="view lang-page" id="view-homework" aria-labelledby="hw-title">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#plan"><span class="de">Erstes Jahr</span><span class="en">First year</span></a><span>›</span><a href="#prog">Programmierung</a><span>›</span><span><span class="de">Hausaufgaben</span><span class="en">Homework</span></span></nav>
@@ -2463,10 +2667,11 @@ Oma = renate.</pre>
       <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 18 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">6 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Funktionen auf Bäumen.</span><span class="en">6 tasks: determining types, evaluation, pattern matching, lazy evaluation, functions on trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
       <a class="part-card s s-prolog" href="#exam-prolog"><span class="pn">IV · 23 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">6 Aufgaben: Unifikation, Anfragen mit Backtracking, drei Prädikate programmieren, dazu eine Prolog-Spielwiese.</span><span class="en">6 tasks: unification, queries with backtracking, programming three predicates, plus a Prolog playground.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
     </div></div>
-    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
+    <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i><i class="sk t s-classes"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
     <div class="parts">
       <a class="part-card s s-hoare accent" href="#exam-hoare"><span class="pn">II.1.4 · <span class="de">mit Zeitlimit</span><span class="en">timed</span></span><span class="pt"><i class="sk t" aria-hidden="true"></i>Hoare-Kalkül</span><span class="pd"><span class="de">Klausur-Simulation: alle Zusicherungen, Invariante und Variante selbst eintragen, 13 Programme.</span><span class="en">Exam simulation: fill in every assertion, the invariant and the variant yourself, 13 programs.</span></span><span class="go"><span class="de">Simulation starten →</span><span class="en">Start simulation →</span></span></a>
       <a class="part-card s s-trees" href="#trees-ex"><span class="pn">14 <span class="de">Aufgaben · 4 Stufen</span><span class="en">tasks · 4 levels</span></span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Bäume</span><span class="en">Trees</span></span><span class="pd"><span class="de">Durchläufe, Suchbäume, AVL, Heaps und Rekursion auf Bäumen in Java, Haskell und Prolog. Sofort geprüft, mit Lösung Schritt für Schritt.</span><span class="en">Traversals, search trees, AVL, heaps and recursion on trees in Java, Haskell and Prolog. Checked at once, with a step-by-step solution.</span></span><span class="go"><span class="de">Zu den Übungen →</span><span class="en">To the exercises →</span></span></a>
+      <a class="part-card s s-classes" href="#kh-ex"><span class="pn">5 <span class="de">Aufgaben · Teil a und b</span><span class="en">tasks · parts a and b</span></span><span class="pt"><i class="sk t" aria-hidden="true"></i><span class="de">Klassenhierarchie</span><span class="en">Class hierarchy</span></span><span class="pd"><span class="de">Wie die Klausuraufgabe: Hierarchie aus einem Text entwerfen (das Diagramm zeichnet sich mit), Java-Köpfe, Methode mit instanceof, Fehler finden.</span><span class="en">Like the exam task: design the hierarchy from a text (the diagram draws itself), Java headers, a method with instanceof, finding mistakes.</span></span><span class="go"><span class="de">Zu den Übungen →</span><span class="en">To the exercises →</span></span></a>
     </div></div>
     <a class="print-card" href="#print"><span class="pc-i" aria-hidden="true">🖶</span><span><b><span class="de">Probeklausur auf Papier</span><span class="en">Practice exam on paper</span></b><span class="muted"><span class="de">Alle Teile als Druckversion oder PDF, Lösungen auf eigenen Seiten.</span><span class="en">All parts as a printable version or PDF, solutions on separate pages.</span></span></span><span class="pc-go"><span class="de">Zur Druckversion →</span><span class="en">To the print version →</span></span></a>
     <a class="print-card" href="#progress"><span class="pc-i" aria-hidden="true">◔</span><span><b><span class="de">Meine Schwächen</span><span class="en">My weak spots</span></b><span class="muted"><span class="de">Sicherheit pro Thema und deine häufigsten Fehler, mit gezieltem Training.</span><span class="en">Confidence per topic and your most frequent mistakes, with targeted practice.</span></span></span><span class="pc-go"><span class="de">Ansehen →</span><span class="en">View →</span></span></a>

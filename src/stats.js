@@ -12,7 +12,8 @@ const ST_TOPICS = [
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
   ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
   ['tree-struct', { de: 'Bäume: Durchläufe, Suchbäume, AVL, Heaps', en: 'Trees: traversals, search trees, AVL, heaps' }, { href: '#trees-ex' }, '#trees'],
-  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { gen: 'jtree' }, '#trees']
+  ['tree-prog', { de: 'Bäume programmieren (Java, Haskell, Prolog)', en: 'Programming with trees (Java, Haskell, Prolog)' }, { gen: 'jtree' }, '#trees'],
+  ['oo-design', { de: 'Klassenhierarchie entwerfen', en: 'Designing class hierarchies' }, { href: '#kh-ex' }, '#classes']
 ];
 const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
@@ -68,7 +69,7 @@ function renderProgress() {
   const L2 = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
   const all = Object.values(STS.t).reduce((a, T) => ({ n: a.n + T.n, ok: a.ok + T.ok }), { n: 0, ok: 0 });
   if (!all.n) { root.innerHTML = `<div class="fb info">${esc(stt('empty'))}</div><div class="row"><a class="btn primary" href="#daily">Täglich →</a><a class="btn" href="#mock">${esc(stt('mock'))}</a></div>`; return; }
-  const subjOf = k => ({ hoare: 'hoare', java: 'java', hs: 'haskell', pl: 'prolog', tree: 'trees' })[k.split('-')[0]];
+  const subjOf = k => ({ hoare: 'hoare', java: 'java', hs: 'haskell', pl: 'prolog', tree: 'trees', oo: 'classes' })[k.split('-')[0]];
   const row = ([k, name, act, href]) => {
     const T = STS.t[k], acc = stAcc(k), rec = stRecent(k);
     const lvl = rec === null ? '' : rec >= 0.85 ? 'strong' : rec >= 0.6 ? 'mid' : 'weak';
