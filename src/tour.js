@@ -106,6 +106,10 @@ function tourGo(i) {
   TOUR.i = i; const root = tourBuild(), card = root.querySelector('.tour-card');
   card.innerHTML = tourCardHTML(i);
   root.classList.add('on');
+  { // on a phone the menu scrolls sideways: bring the item of this step into view first
+    const sel = TOUR_TARGETS[i], el = sel && document.querySelector(sel), nav = el && el.closest('nav.views');
+    if (nav && nav.scrollWidth > nav.clientWidth) { const r = el.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (r.left < b.left + 8 || r.right > b.right - 8) { nav.scrollLeft += r.left - b.left - (b.width - r.width) / 2; hscrollEdge(nav); } }
+  }
   tourPlace();
   const p = card.querySelector('.btn.primary'); if (p) p.focus({ preventScroll: true });
 }

@@ -268,7 +268,7 @@ a.chip{color:var(--accent);text-decoration:none;font-weight:600}
 .ln .kmark{margin-left:auto;padding-left:14px}
 .ln.kexp .tx{color:var(--bad);font-size:13.5px;white-space:normal}
 .ln input.fx:disabled,.kpaper input:disabled{opacity:1;color:var(--ink);background:transparent;border-style:dashed}
-.kbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:62px;z-index:5;background:var(--paper);padding:8px 0}
+.kbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:var(--hdr,62px);z-index:5;background:var(--paper);padding:8px 0}
 .kclock{font-family:var(--mono);font-size:15px}
 .kclock .warn,#k-clock.warn{color:var(--bad);font-weight:600}
 .kscore{display:grid;gap:10px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px}
@@ -806,7 +806,7 @@ pre.code{font-family:var(--mono);font-size:14.5px;line-height:1.6;background:var
 /* language exam training */
 .lx{display:grid;gap:22px;padding-bottom:10px}
 .lx .page-h{border-bottom:0;padding-bottom:0}
-.lxsum{position:sticky;top:110px;z-index:4;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:14px;padding:12px 18px;max-width:980px}
+.lxsum{position:sticky;top:calc(var(--hdr,108px) + 2px);z-index:4;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:14px;padding:12px 18px;max-width:980px}
 .lxsum .big{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
 .lxsum .bar{height:8px;border-radius:999px;background:var(--code-bg);overflow:hidden}
 .lxsum .bar span{display:block;height:100%;background:var(--accent)}
@@ -1128,7 +1128,7 @@ pre.cmc .cl-c{display:none}
 .tt-kid.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}.tt-kid.best{border-color:var(--ok)}
 .tt-kl{display:flex;gap:5px;align-items:baseline;font-size:12px}.tt-ks{font:700 13px var(--mono)}.tt-ks.p{color:var(--ok)}.tt-ks.m{color:var(--bad)}.tt-ks.q{color:var(--muted)}
 .tt-star{position:absolute;top:-8px;right:-6px;color:var(--ok);font-size:15px}
-@media (max-width:900px){.tt-game.with-code{grid-template-columns:minmax(0,1fr)}.tt-game.with-code .tt-left{width:auto}#hw-tt-struct{position:sticky;top:62px;z-index:2}.tt-struct{box-shadow:0 4px 12px rgba(0,0,0,.10)}.tt-mob{display:flex;order:2;flex:none}.tt-mob>span{display:none}.tt-mob .tt{grid-template-columns:repeat(3,18px);grid-auto-rows:18px}.tt-struct{padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.tt-struct>b{display:none}.tt-struct li>span{display:none}.tt-struct ul,.tt-struct ul ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;border:0}.tt-struct li{display:flex}.tt-struct li>code{font-size:11.5px}.tt-kids{gap:6px}.tt-kid{padding:4px}.tt-kid .tt{grid-template-columns:repeat(3,17px);grid-auto-rows:17px}.tt-code{border-left:0;padding-left:0;border-top:3px solid var(--c-java);padding-top:12px}}
+@media (max-width:900px){.tt-game.with-code{grid-template-columns:minmax(0,1fr)}.tt-game.with-code .tt-left{width:auto}#hw-tt-struct{position:sticky;top:var(--hdr,62px);z-index:2}.tt-struct{box-shadow:0 4px 12px rgba(0,0,0,.10)}.tt-mob{display:flex;order:2;flex:none}.tt-mob>span{display:none}.tt-mob .tt{grid-template-columns:repeat(3,18px);grid-auto-rows:18px}.tt-struct{padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.tt-struct>b{display:none}.tt-struct li>span{display:none}.tt-struct ul,.tt-struct ul ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;border:0}.tt-struct li{display:flex}.tt-struct li>code{font-size:11.5px}.tt-kids{gap:6px}.tt-kid{padding:4px}.tt-kid .tt{grid-template-columns:repeat(3,17px);grid-auto-rows:17px}.tt-code{border-left:0;padding-left:0;border-top:3px solid var(--c-java);padding-top:12px}}
 .tt-tree{display:grid;gap:18px;justify-items:center;padding:6px 0}
 .tt-lv{display:flex;gap:28px;justify-content:center}.tt-lv.two{width:min(100%,360px);justify-content:space-between}
 .tt-n{display:grid;justify-items:center;gap:4px;min-width:120px;position:relative}
@@ -1304,6 +1304,53 @@ pre.rz-code{font-size:12.5px;line-height:1.75;overflow-x:auto;margin:0}
   .tt-code .tp-side{grid-template-columns:minmax(0,1fr)}
   .tt-code .tt-idle{column-count:1}
 }}
+
+/* ---------- phone, tablet and touch (07/12/2026) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,.btn,label,summary,select{touch-action:manipulation}
+/* horizontal scrollers show a soft edge where more items hide */
+.hscroll-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px);mask-image:linear-gradient(to right,transparent,#000 28px)}
+.hscroll-r{-webkit-mask-image:linear-gradient(to left,transparent,#000 28px);mask-image:linear-gradient(to left,transparent,#000 28px)}
+.hscroll-l.hscroll-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+@media (max-width:900px){
+  /* header in two rows: brand + tools, then the whole menu as one swipeable line */
+  .top-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px 6px;padding:8px 14px 0}
+  .top-in>.brand{font-size:19px;min-width:0}
+  .top-in>.cal-btn,.top-in>#tour-btn{margin:0}
+  .top-in>.lang{margin:0 0 0 4px}
+  .lang button{min-height:38px;padding:6px 13px}
+  nav.views{grid-column:1/-1;order:9;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 8px;gap:2px;scroll-padding:0 14px}
+  nav.views::-webkit-scrollbar,.subnav::-webkit-scrollbar{display:none}
+  nav.views a,nav.views a[data-view="practice"],nav.views a[data-view="exam"]{display:inline-flex;flex:none;white-space:nowrap;padding:9px 13px;min-height:40px}
+  .subnav{padding:4px 14px;scroll-padding:0 14px}
+  .subnav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px}
+}
+@media (max-width:720px){
+  .secbar-chips button{min-height:38px}
+  main,.wrap{overflow-wrap:break-word}
+  .crumbs{padding-top:16px}
+  .hw-t .hw-in{width:5.2em}
+  .hw-t th,.hw-t td{padding:6px 6px}
+}
+@media (max-width:420px){
+  .top-in>.brand{font-size:18px}
+  .top-in{gap:6px 4px}
+  .lang button{padding:6px 11px}
+}
+/* fingers instead of a mouse: bigger targets, and no automatic zoom when an input gets focus (iOS zooms below 16px) */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:max(16px,1em)}
+  .btn{min-height:40px}
+  .kcheck{min-height:40px}
+  .kcheck input{width:20px;height:20px}
+  .rep-link{display:inline-flex;align-items:center;min-height:34px;padding:0 4px}
+  select{min-height:40px}
+  .crumbs a{display:inline-block;padding:6px 0}
+}
+.xt-h .lxbadge + .rep-link{margin-left:0}
+@media (hover:none){.cal-btn .tip{display:none}}
+/* phone held sideways: little height, so the header scrolls away with the page */
+@media (max-height:500px) and (max-width:1000px){header.top{position:static}.kbar{top:0}.lxsum{position:static}#hw-tt-struct{top:0}}
 </style>
 </head>
 <body data-lang="de">

@@ -638,7 +638,15 @@ function secbarSpy() {
   const p = Math.min(1, Math.max(0, (scrollY - first) / Math.max(1, last - first)));
   bar.querySelector('.secbar-prog span').style.width = (p * 100).toFixed(1) + '%';
 }
+/* soft edge on horizontal scrollers (menus, section chips) where more items are hidden */
+function hscrollEdge(el) { const max = el.scrollWidth - el.clientWidth; el.classList.toggle('hscroll-l', max > 2 && el.scrollLeft > 2); el.classList.toggle('hscroll-r', max > 2 && el.scrollLeft < max - 2); }
+function initHscroll() {
+  const els = () => document.querySelectorAll('nav.views, nav.subnav, .secbar-chips');
+  els().forEach(el => { el.addEventListener('scroll', () => hscrollEdge(el), { passive: true }); hscrollEdge(el); });
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => els().forEach(hscrollEdge), 120); });
+}
 function initSecbar() {
+  initHscroll();
   setHdrVar();
   try { new ResizeObserver(() => { setHdrVar(); secbarSpy(); }).observe(document.querySelector('header.top')); } catch (e) { addEventListener('resize', setHdrVar); }
   document.querySelectorAll('.secbar [data-jump]').forEach(b => b.addEventListener('click', () => {
@@ -661,7 +669,7 @@ function showView(v, scroll) {
   document.querySelectorAll('nav.views a').forEach(a => { if (a.dataset.view === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const sub = SUB_OF[v] || v;
   document.querySelectorAll('nav.subnav a').forEach(a => { if (a.dataset.view === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  { const nav = document.querySelector('nav.subnav'), cur = nav && nav.querySelector('a[aria-current="page"]'); if (nav && cur && nav.scrollWidth > nav.clientWidth) { const r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.left < n.left + 8 || r.right > n.right - 8) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2; } }
+  ['nav.views', 'nav.subnav'].forEach(sel => { const nav = document.querySelector(sel), cur = nav && nav.querySelector('a[aria-current="page"]'); if (nav && cur && nav.scrollWidth > nav.clientWidth) { const r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.left < n.left + 8 || r.right > n.right - 8) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2; } if (nav) hscrollEdge(nav); }); requestAnimationFrame(() => document.querySelectorAll('section.view.on .secbar-chips').forEach(hscrollEdge));
   try { document.title = TITLES[v] || 'Hoare Lab'; } catch (e) {}
   if (v === 'daily') renderDaily();
   if (v === 'weeks') renderWeeks();
