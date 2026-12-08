@@ -17,6 +17,7 @@ const WT = {
     m_start: 'Vorlesungsbeginn', m_end: 'Vorlesungsende', m_resume: 'Vorlesungen wieder', today_l: 'heute', wd5: ['Mo', 'Di', 'Mi', 'Do', 'Fr'],
     ics_ext: 'Kalenderdatei auf der öffentlichen Seite ↗', ics_ext_note: 'In dieser Vorschau sind Kalender-Downloads gesperrt. Auf der öffentlichen Seite funktioniert der Knopf „In den Kalender übernehmen“; die Datei dann in Google Kalender, Apple Kalender oder Outlook importieren.',
     ics_desc: 'Orientierungsplan aus dem Hoare Lab (keine offizielle Zeitplanung der RWTH). Verbindlich sind Moodle und die Übungsblätter.',
+    pos_l: 'Die Vorlesung ist gerade bei', pos_plan: 'wie im Plan', pos_note: 'Nur auf diesem Gerät (geht mit dem Übertragungscode aus Täglich mit). Wochenplan, „Diese Woche“ und die Themen in Täglich richten sich danach; Weihnachtspause und Klausurphase bleiben fest.', pos_own: 'Eigene Einstellung: {d}', pos_behind: '{n} hinter dem Plan', pos_ahead: '{n} vor dem Plan', w1: '1 Woche', wn: '{n} Wochen', pos_reset: 'Zurück zum Plan', pos_btn: 'Woche anpassen',
     fits: 'Passt zu', lang_en: 'Englisch', free: 'kostenlos', open: 'Öffnen ↗', how: 'So nutzt du es', used_in: 'Im Wochenplan: {w}'
   },
   en: {
@@ -34,6 +35,7 @@ const WT = {
     m_start: 'Lectures start', m_end: 'Lectures end', m_resume: 'Lectures resume', today_l: 'today', wd5: ['Mo', 'Tu', 'We', 'Th', 'Fr'],
     ics_ext: 'Calendar file on the public site ↗', ics_ext_note: 'Calendar downloads are blocked in this preview. On the public site the “Add to your calendar” button works; then import the file into Google Calendar, Apple Calendar or Outlook.',
     ics_desc: 'Orientation plan from Hoare Lab (not an official RWTH schedule). Moodle and the exercise sheets are what counts.',
+    pos_l: 'The lecture is currently at', pos_plan: 'as in the plan', pos_note: 'On this device only (travels with the transfer code from Daily). The week plan, “This week” and the topics in Daily follow it; the Christmas break and the exam period stay fixed.', pos_own: 'Your own setting: {d}', pos_behind: '{n} behind the plan', pos_ahead: '{n} ahead of the plan', w1: '1 week', wn: '{n} weeks', pos_reset: 'Back to the plan', pos_btn: 'Adjust the week',
     fits: 'Fits', lang_en: 'English', free: 'free', open: 'Open ↗', how: 'How to use it', used_in: 'In the week plan: {w}'
   }
 };
@@ -139,12 +141,48 @@ let WDONE = (() => { try { const a = JSON.parse(localStorage.getItem(WKEY)); ret
 function wSave() { try { localStorage.setItem(WKEY, JSON.stringify([...WDONE])); } catch (e) {} }
 const wL = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
 function wDate(iso, plus = 0) { const n = dNum(iso) + plus; const t = new Date(n * 864e5); return t.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
-function wCurrent() {
-  const t = dNum(dToday());
+/* plan position on a day (fixed dates) */
+function wPlanAt(t) {
   let cur = -1;
   WEEKS.forEach((w, i) => { if (dNum(w.d) <= t) cur = i; });
-  if (cur === WEEKS.length - 1 && t > dNum(WEEKS[cur].d) + 41) return { i: -2 };
-  return { i: cur };
+  if (cur === WEEKS.length - 1 && t > dNum(WEEKS[cur].d) + 41) return -2;
+  return cur;
+}
+/* the student can say where the lecture really is: { n: week number, at: day it was set }.
+   It becomes a shift along the lecture weeks (teaching weeks and review); break and exam period stay on their dates. */
+const WPKEY = 'hoarelab-weekpos';
+let WPOS = (() => { try { const j = JSON.parse(localStorage.getItem(WPKEY)); if (j && Number.isInteger(j.n) && typeof j.at === 'string') return j; } catch (e) {} return null; })();
+function wpSave() { try { if (WPOS) localStorage.setItem(WPKEY, JSON.stringify(WPOS)); else localStorage.removeItem(WPKEY); } catch (e) {} }
+const wSeq = () => WEEKS.map((w, i) => [w, i]).filter(([w]) => !w.pause && !w.exam).map(([, i]) => i);
+function wSeqPos(i) { const Q = wSeq(); let p = Q.indexOf(i); if (p >= 0) return p; p = Q.findIndex(q => q > i); return p < 0 ? Q.length - 1 : p; }
+function wShift() {
+  if (!WPOS) return 0;
+  const want = WEEKS.findIndex(w => w.n === WPOS.n); if (want < 0) return 0;
+  const at = wPlanAt(dNum(WPOS.at)); if (at < 0) return 0;
+  return wSeqPos(want) - wSeqPos(at);
+}
+function wCurrent() {
+  const t = dNum(dToday()), cur = wPlanAt(t);
+  const k = wShift();
+  if (!k || cur < 0 || WEEKS[cur].pause || WEEKS[cur].exam) return { i: cur, plan: cur, k };
+  const Q = wSeq(), p = Math.max(0, Math.min(Q.length - 1, wSeqPos(cur) + k));
+  return { i: Q[p], plan: cur, k };
+}
+function wPosHTML(compact) {
+  const c = wCurrent(); if (c.plan < 0 && !WPOS) return '';
+  const opts = WEEKS.filter(w => w.n).map(w => `<option value="${w.n}" ${WEEKS[c.i] && WEEKS[c.i].n === w.n ? 'selected' : ''}>${esc(wt('week', { n: w.n }))} · ${esc(wL(w.s))}</option>`).join('');
+  const k = c.k, own = WPOS && k ? wt('pos_own', { d: wt(k < 0 ? 'pos_behind' : 'pos_ahead', { n: Math.abs(k) === 1 ? wt('w1') : wt('wn', { n: Math.abs(k) }) }) }) : '';
+  const fixed = c.i >= 0 && (WEEKS[c.i].pause || WEEKS[c.i].exam);
+  return `<div class="wk-pos">${fixed ? '' : `<label class="wk-pos-l"><span>${esc(wt('pos_l'))}</span><select data-wpos="1">${!WEEKS[c.i] || !WEEKS[c.i].n ? `<option value="" selected>${esc(wHead(WEEKS[c.i] || WEEKS[0]))}</option>` : ''}${opts}</select></label>`}
+    ${own ? `<span class="wk-pos-own">${esc(own)} <button type="button" class="linkbtn" data-wposreset="1">${esc(wt('pos_reset'))}</button></span>` : `<span class="small muted">${esc(wt('pos_plan'))}</span>`}
+    ${compact ? '' : `<p class="small muted">${esc(wt('pos_note'))}</p>`}</div>`;
+}
+function wSetPos(n) {
+  const t = dToday(), plan = wPlanAt(dNum(t));
+  WPOS = Number.isInteger(n) ? { n, at: t } : null;
+  if (WPOS && plan >= 0 && WEEKS[plan].n === n) WPOS = null;
+  wpSave();
+  try { renderWeeks(); renderThisWeek(); renderCalDlg(); if (typeof dFilterSession === 'function' && DS && DS.sess && dFilterSession(DS.sess)) dSave(); if (ST.view === 'daily') renderDaily(); } catch (e) {}
 }
 const wSym = w => w.pause ? '❄' : w.rev ? '↻' : '★';
 const wHead = w => w.pause ? wt('break') : w.exam ? wt('exam') : w.rev ? wt('rev') : wt('week', { n: w.n });
@@ -292,6 +330,7 @@ function renderWeeks() {
       ${cur >= 0 ? `<button type="button" class="btn" data-wjump="${cur}">${esc(wt('jump'))}</button>` : ''}
     </div>
     ${status ? `<div class="fb info">${esc(status)}</div>` : ''}
+    ${wPosHTML()}
     ${calHTML(cur)}
     <h2 class="wk-list-h">${esc(wt('list_h'))}</h2>
     <ol class="wk-list">${WEEKS.map((w, j) => wCard(w, j, cur)).join('')}</ol>`;
@@ -303,7 +342,7 @@ function renderThisWeek() {
   el.innerHTML = `<a class="thisweek" href="#weeks">
     <span class="tw-k">${esc(wt('thisweek'))} · ${esc(wHead(w))}</span>
     <b>${esc(wL(w.t))}</b>
-    <span class="tw-go">${esc(wt('open_plan'))}</span></a>`;
+    <span class="tw-go">${esc(wt('open_plan'))}</span></a>${wPosHTML(true)}`;
 }
 function renderResources() {
   const root = document.getElementById('resources'); if (!root) return;
@@ -319,12 +358,17 @@ function renderResources() {
 }
 function initWeeks() {
   const root = document.getElementById('weeks'); if (!root) return;
+  const onPos = e => { const sel = e.target.closest('[data-wpos]'); if (sel && e.type === 'change') { wSetPos(+sel.value); return true; } if (e.type === 'click' && e.target.closest('[data-wposreset]')) { wSetPos(null); return true; } return false; };
+  const tw = document.getElementById('prog-thisweek');
+  if (tw) { tw.addEventListener('change', onPos); tw.addEventListener('click', onPos); }
   root.addEventListener('change', e => {
+    if (onPos(e)) return;
     const c = e.target.closest('[data-wk]'); if (!c) return;
     const n = +c.dataset.wk; if (c.checked) WDONE.add(n); else WDONE.delete(n); wSave(); renderWeeks();
     const el = document.querySelector(`#weeks [data-wk="${n}"]`); if (el) el.focus({ preventScroll: true });
   });
   root.addEventListener('click', e => {
+    if (onPos(e)) return;
     if (e.target.closest('[data-ics]')) { downloadICS(); return; }
     const b = e.target.closest('[data-wjump]'); if (!b) return;
     const el = document.getElementById('wk-' + b.dataset.wjump); if (el) el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });

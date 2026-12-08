@@ -731,7 +731,7 @@ function khFormHTML(def, I, s) {
   const mem = sc.attrs.map(([t, a], i) => { const r = R('a:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(t)} ${esc(a)}</span><select data-kha="${i}" aria-label="${esc(a)}: ${esc(kt('where'))}">${opt((V.a || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('')
     + sc.meths.map(([sg], i) => { const r = R('m:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(sg)}</span><select data-khm="${i}" aria-label="${esc(sg)}: ${esc(kt('where'))}">${opt((V.m || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('');
   const rv = R('vis');
-  const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
+  const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis-${s.nm || def.id}" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
   return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
 }
 function khLiveHTML(sc, V) {

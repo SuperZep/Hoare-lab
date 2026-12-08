@@ -586,6 +586,10 @@ body.touring{overflow:hidden}
 .pr-task{padding:14px 0 16px;border-top:1px solid #ccc}
 .pr-code{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;padding:8px 10px;margin:6px 0 10px;white-space:pre-wrap;color:#111}
 .pr-blank{display:grid;gap:0;margin:6px 0}
+.pr-box{height:125mm;max-height:70vh;border:1px solid #999;border-radius:4px;margin:8px 0}
+.pr-ah{font-family:var(--display);font-size:19px;margin:22px 0 0;padding-top:10px;border-top:2px solid #333;display:flex;gap:12px;align-items:baseline}.pr-ah em{margin-left:auto;font-style:normal;font-size:14px}
+.pr-aufgabe>.pr-task:first-of-type{border-top:0}.pr-kh-text{margin:6px 0 10px;padding-left:1.2em;display:grid;gap:3px}
+.pr-task .khd-wrap{border:0;padding:0;background:none}
 .pr-blank i{display:block;height:28px;border-bottom:1px solid #999}
 .pr-blank.inline{flex:1;margin:0 0 0 10px}
 .pr-blank.inline i{height:22px}
@@ -609,6 +613,7 @@ body.touring{overflow:hidden}
   .pr{padding:0}
   .pr-sheet{border:0;box-shadow:none;padding:0;max-width:none;font-size:11.5pt}
   .pr-task{break-inside:avoid}
+  .pr-box{max-height:none}.pr-ah{break-after:avoid}.pr-task.pr-free{break-inside:auto}.pr-ah + .pr-task{break-before:avoid}.pr-aufgabe{break-before:page}.pr-aufgabe:first-of-type{break-before:auto}
   .pr-solpart{break-before:page;border-top:0;margin-top:0}
   .pr-code{background:#f5f5f5}
 }
@@ -681,6 +686,9 @@ body.touring{overflow:hidden}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
 .dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}.dl-topic.t-khs,.dl-topic.t-khh{--tc:var(--c-classes)}
+.wk-pos{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);max-width:980px}.wk-pos p{flex-basis:100%;margin:0}
+.wk-pos-l{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--display);font-size:15px}.wk-pos select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%}
+.wk-pos-own{font-family:var(--display);font-size:14px;color:var(--warn)}#prog-thisweek .wk-pos{margin-top:8px}
 .dl-swap{display:grid;gap:8px;padding:12px 14px;border:1px dashed var(--rule);border-radius:12px;background:var(--paper)}.dl-swap p{margin:0}
 .dl-swap-b{font-size:13.5px;margin-left:auto}.dl-card-h .dl-swap-b + .rep-link{margin-left:0}
 .dl-khq{margin:0;padding:10px 14px;border-left:3px solid var(--c-classes);background:color-mix(in srgb,var(--c-classes) 7%,transparent);border-radius:0 8px 8px 0;font-style:italic;font-size:18px}
@@ -908,12 +916,12 @@ footer a{color:var(--muted)}
 .mk-pass{font-family:var(--display);font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}.mk-pass.ok{background:var(--ok-soft);color:var(--ok)}.mk-pass.bad{background:var(--bad-soft);color:var(--bad)}
 .mk-res-sc{display:grid;gap:4px;flex:1 1 260px;font-family:var(--display);font-size:18px}
 .mk-bars{display:grid;gap:8px}
-.mk-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;font-family:var(--display);font-size:14.5px}
+.mk-bar{display:grid;grid-template-columns:210px minmax(0,1fr) 84px;gap:12px;align-items:center;font-family:var(--display);font-size:14.5px}
 .mk-bar i{height:10px;border-radius:99px;background:var(--rule);overflow:hidden}.mk-bar i b{display:block;height:100%;background:var(--accent);border-radius:99px}
-.mk-bar em{font-style:normal;text-align:right;font-family:var(--mono);font-size:13px}
+.mk-bar em{white-space:nowrap;font-style:normal;text-align:right;font-family:var(--mono);font-size:13px}
 .mk-errs{display:grid;gap:8px}.mk-errs h3{font-size:17px}
 .mk-review{font-size:22px;font-weight:600;margin-top:6px}
-@media (max-width:600px){.mk-bar{grid-template-columns:80px minmax(0,1fr) 56px}.mk-bar-top{top:0}.mk-jump{display:none}.mk-task,.mk-result,.mk-start{padding:14px}.mk-grade{font-size:44px}}
+@media (max-width:600px){.mk-bar{grid-template-columns:minmax(0,1fr) 72px}.mk-bar>span{grid-column:1/-1}.mk-bar>i{grid-column:1}.mk-bar-top{top:0}.mk-jump{display:none}.mk-task,.mk-result,.mk-start{padding:14px}.mk-grade{font-size:44px}}
 
 /* ---- Suchbaum / Schritt für Schritt ---- */
 .sld{display:grid;gap:14px;margin-top:8px;min-width:0}
@@ -1077,7 +1085,8 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .kh-gw{border-radius:7px;padding:1px}.kh-gw.ok{box-shadow:0 0 0 2px var(--ok)}.kh-gw.no{box-shadow:0 0 0 2px var(--bad)}
 .kh-cfb{display:grid;gap:10px}
 .kh-live,.kh-form,.kh-fig,.kh-note,.kh-cfb,.kh-recipe .tst,.tex-sol .tst{grid-template-columns:minmax(0,1fr)}.kh-live>*,.kh-form>*,.kh-fig>*,.kh-note>*{min-width:0}
-.kh-codeopts{grid-template-columns:minmax(0,1fr)}.kh-codeopts .mono{font-size:13.5px;word-break:break-word}
+.kh-codeopts{grid-template-columns:minmax(0,1fr)}
+.mk-kh .kh-build{margin-top:8px}.mk-task,.mk-kh{min-width:0;max-width:100%}.mk-task>*,.mk-kh>*{min-width:0}.mk-kh .kh-cloze{max-width:100%}@media (max-width:760px){.mk-jn{display:none}}.kh-codeopts .mono{font-size:13.5px;word-break:break-word}
 .kh-self{gap:6px;padding:10px 0;border-bottom:1px dashed var(--rule);grid-template-columns:minmax(0,1fr)}.kh-self .row{flex-wrap:nowrap;min-width:0}.kh-self select{min-width:0;flex:1 1 auto;width:100%}.kh-q{font-style:italic;font-size:16px}.kh-self select{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink);max-width:100%}
 .kh-c4{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
 .kh-open .mono{font-size:13px}.tst-x .kh-st-t{font-family:var(--display);font-weight:600}
@@ -2664,7 +2673,7 @@ Oma = renate.</pre>
     <p class="lede"><span class="de">Für jeden Teil der Vorlesung gibt es ein eigenes Klausur-Training mit Punkten. Die Aufgaben werden sofort ausgewertet; Programmieraufgaben in Prolog testet ein eingebautes Mini-Prolog.</span><span class="en">Each part of the lecture has its own exam training with points. Tasks are graded immediately; Prolog programming tasks are tested by a built-in mini Prolog.</span></p>
   </div>
   <section class="sec">
-    <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">Neu · alle Teile · mit Zeitlimit</span><span class="en">New · all parts · timed</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Hoare-Kalkül, Java, Haskell und Prolog in einem Durchgang, jedes Mal neu zusammengestellt. Am Ende Punkte pro Teil, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Hoare logic, Java, Haskell and Prolog in one go, put together anew every time. At the end: points per part, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
+    <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">wie die echte Klausur · 6 Aufgaben · 120 Punkte</span><span class="en">like the real exam · 6 tasks · 120 points</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog mit den Punkten der echten Klausur, jedes Mal neu zusammengestellt. Am Ende Punkte pro Aufgabe, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog with the points of the real exam, put together anew every time. At the end: points per task, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
       <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
@@ -2688,7 +2697,7 @@ Oma = renate.</pre>
   <div class="page-h">
     <div class="kicker"><span class="de">Klausur · alle Teile</span><span class="en">Exam · all parts</span></div>
     <h1 id="mock-title"><span class="de">Probeklausur</span><span class="en">Practice exam</span></h1>
-    <p class="lede"><span class="de">Eine komplette Klausur aus allen vier Teilen: Hoare-Kalkül, Java, Haskell und Prolog. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.</span><span class="en">A complete exam from all four parts: Hoare logic, Java, Haskell and Prolog. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.</span></p>
+    <p class="lede"><span class="de">Eine komplette Klausur mit den sechs Aufgaben der echten Klausur: Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog, zusammen 120 Punkte. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.</span><span class="en">A complete exam with the six tasks of the real exam: program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog, 120 points in total. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.</span></p>
   </div>
   <div id="mock"></div>
 </section>

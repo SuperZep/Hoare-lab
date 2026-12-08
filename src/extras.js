@@ -1,15 +1,15 @@
 /* ================= quick extras: report a task, installable app, printable exam ================= */
 const XT = {
   de: { report: 'Aufgabe melden', report_t: 'Fehler oder Unklarheit in dieser Aufgabe melden (öffnet GitHub)', install: 'Als App installieren', install_ios: 'Auf dem iPhone: Teilen-Symbol, dann „Zum Home-Bildschirm“.', installed: 'Als App installiert · funktioniert auch offline', offline: 'Offline: Die Seite läuft aus dem Speicher.',
-        pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Alle Klausur-Trainings als eine Probeklausur zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
+        pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Eine Probeklausur mit den sechs Aufgaben der echten Klausur (120 Punkte) zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
         pr_parts: 'Teile', pr_hoare: 'Programm für den Hoare-Kalkül', pr_sol: 'Lösungen anhängen', pr_print: 'Drucken oder als PDF speichern', pr_note: 'Tipp: Im Druckdialog „Als PDF speichern“ wählen. Kopf- und Fußzeilen des Browsers am besten ausschalten.',
         pr_head: 'Probeklausur Programmierung', pr_sub: 'Übungsklausur aus dem Hoare Lab, keine Originalklausur der RWTH', pr_name: 'Name', pr_time: 'Bearbeitungszeit: {m} Minuten', pr_pts: 'Punkte', pr_sum: 'Summe', pr_task: 'Aufgabe', pr_sols: 'Lösungen',
-        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗' },
+        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode' },
   en: { report: 'Report this task', report_t: 'Report a mistake or something unclear in this task (opens GitHub)', install: 'Install as an app', install_ios: 'On iPhone: tap Share, then “Add to Home Screen”.', installed: 'Installed as an app · works offline too', offline: 'Offline: the page is running from storage.',
-        pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'All exam trainings as one practice exam to print or save as PDF. The solutions come on separate pages at the end.',
+        pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'A practice exam with the six tasks of the real exam (120 points) to print or save as PDF. The solutions come on separate pages at the end.',
         pr_parts: 'Parts', pr_hoare: 'Program for Hoare logic', pr_sol: 'Append solutions', pr_print: 'Print or save as PDF', pr_note: 'Tip: choose “Save as PDF” in the print dialog. It is best to switch off the browser’s headers and footers.',
         pr_head: 'Practice exam Programmierung', pr_sub: 'Practice exam from Hoare Lab, not an original RWTH exam', pr_name: 'Name', pr_time: 'Working time: {m} minutes', pr_pts: 'Points', pr_sum: 'Total', pr_task: 'Task', pr_sols: 'Solutions',
-        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗' }
+        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method' }
 };
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
@@ -62,10 +62,10 @@ function renderInstall() {
 }
 
 /* ---------- printable practice exam ---------- */
-let PR = { parts: { hoare: true, java: true, haskell: true, prolog: true }, hoare: 'k1', sol: true };
+let PR = { parts: { ana: true, hoare: true, kh: true, prog: true, haskell: true, prolog: true }, hoare: 'k1', sol: true, v: 1 };
 const blank = (n = 1, cls = '') => `<div class="pr-blank ${cls}">${'<i></i>'.repeat(n)}</div>`;
-function prTask(l, t, no) {
-  const pts = taskMax(t);
+function prTask(l, t, no, pts) {
+  pts = pts ?? taskMax(t);
   let body = '';
   const code = t.code ? `<pre class="pr-code">${esc(t.code)}</pre>` : '';
   switch (t.type) {
@@ -77,7 +77,7 @@ function prTask(l, t, no) {
     case 'pprog': body = blank(6); break;
     case 'self': body = blank(10); break;
   }
-  return `<section class="pr-task"><h3><span>${esc(xt('pr_task'))} ${no}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
+  return `<section class="pr-task"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
 }
 function prSol(l, t, no) {
   let a = '';
@@ -89,38 +89,60 @@ function prSol(l, t, no) {
     case 'pquery': a = t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span> <b class="mono">${esc((expectedAnswers(t.program, q) || []).join(' ; '))}</b></div>`).join(''); break;
     case 'pprog': case 'self': a = `<pre class="pr-code">${esc(t.model)}</pre>`; break;
   }
-  return `<section class="pr-task sol"><h3><span>${esc(xt('pr_task'))} ${no}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
+  return `<section class="pr-task sol"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
 }
-function prHoare(ex, no, sol) {
+function prHoare(ex, no, sol, pts) {
   const b = kBlankLines(ex), c = compile(ex);
   const line = (l, i, blankIt) => l.k === 'a'
     ? `<div class="pr-ln a" style="--ind:${l.ind || 0}">${blankIt ? '⟨<span class="pr-gap"></span>⟩' : '⟨' + esc(l.s) + '⟩'}</div>`
     : `<div class="pr-ln" style="--ind:${l.ind || 0}">${esc(l.s)}</div>`;
   const A = b.A.map((l, i) => line(l, i, !sol && b.aIdx.includes(i))).join('');
   const V = b.V.map((l, i) => line(l, i, !sol && b.vIdx.includes(i))).join('');
-  const pts = kTotal(ex);
-  return `<section class="pr-task ${sol ? 'sol' : ''}"><h3><span>${esc(xt('pr_task'))} ${no}</span> Hoare-Kalkül: ${esc(xL(ex.title))}${sol ? '' : `<em>${pts} ${esc(xt('pr_pts'))}</em>`}</h3>
+  pts = pts ?? kTotal(ex);
+  return `<section class="pr-task ${sol ? 'sol' : ''}"><h3><span>${esc(no)}</span> Hoare-Kalkül: ${esc(xL(ex.title))}${sol ? '' : `<em>${pts} ${esc(xt('pr_pts'))}</em>`}</h3>
     ${sol ? '' : `<p>${esc(xt('pr_fill'))}</p>`}
     <div class="pr-prog">${A}</div>
     <div class="pr-f"><span>${esc(xt('pr_inv'))}:</span>${sol ? ` <b class="mono">⟨${esc(pr(c.inv))}⟩</b>` : blank(1, 'inline')}</div>
     <div class="pr-f"><span>${esc(xt('pr_var'))}:</span>${sol ? ` <b class="mono">V = ${esc(pr(c.variant))}</b>` : blank(1, 'inline')}</div>
     <h4>${esc(xt('pr_term'))}</h4><div class="pr-prog">${V}</div></section>`;
 }
+/* the same six tasks as the practice exam; subtask points are the task's points split by size */
+function prCompose() {
+  const r = dRng(PR.v * 7919 + 13), pick = (arr, n) => dShuffle(arr, r).slice(0, n);
+  const sc = KH_POOL[(PR.v - 1) % KH_POOL.length];
+  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
+}
+function prSplit(total, raws) { const sum = raws.reduce((a, b) => a + b, 0) || 1; const out = raws.map(x => Math.max(1, Math.round(x / sum * total))); out[out.length - 1] += total - out.reduce((a, b) => a + b, 0); return out; }
+function prKh(sc, sol) {
+  const b = sc.b, txt = `<ul class="pr-kh-text">${sc.text.map(([m]) => `<li>${esc(xL(m))}</li>`).join('')}</ul>`;
+  if (!sol) return `<section class="pr-task pr-free"><p>${esc(xL(sc.title))}.</p>${txt}<h3><span>a)</span> ${esc(xt('pr_kh_t'))}<em>${MK_KH.a} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xt('pr_kh_a'))}</p><p class="small">${esc(xt('pr_kh_note'))}</p><p class="small">${esc(lang === 'de' ? 'Verwenden Sie die Namen: ' : 'Use the names: ')}<span class="mono">${sc.items.map(i => esc(i.n)).join(', ')}</span></p><div class="pr-box"></div></section>
+    <section class="pr-task"><h3><span>b)</span> ${esc(xt('pr_kh_tb'))}<em>${MK_KH.b} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(b.task))} ${esc(xt('pr_kh_b'))}</p><pre class="pr-code">${esc(b.sig)} { … }</pre>${blank(12)}</section>`;
+  const code = b.code.map(l => l.replace(/\{(\d)\}/g, (_, j) => b.gaps[+j][0])).join('\n');
+  return `<section class="pr-task sol"><h3><span>a)</span> ${esc(xt('pr_kh_t'))}</h3>${khSVG(khModel(sc))}</section><section class="pr-task sol"><h3><span>b)</span> ${esc(xt('pr_kh_tb'))}</h3><pre class="pr-code">${esc(code)}</pre></section>`;
+}
 function renderPrint() {
   const root = document.getElementById('printexam'); if (!root) return;
-  const parts = [];
-  let no = 0; const sheet = [], sols = [], ptsRows = [];
-  if (PR.parts.hoare) { const ex = EXAM.find(e => e.id === PR.hoare) || EXAM[0]; no++; sheet.push(prHoare(ex, no, false)); sols.push(prHoare(ex, no, true)); ptsRows.push([no, 'Hoare-Kalkül', kTotal(ex)]); }
-  for (const l of ['java', 'haskell', 'prolog']) {
-    if (!PR.parts[l]) continue;
-    LX[l].tasks.forEach(t => { no++; sheet.push(prTask(l, t, no)); sols.push(prSol(l, t, no)); ptsRows.push([no, `${LX[l].title}: ${xL(t.title)}`, taskMax(t)]); });
-  }
-  const total = ptsRows.reduce((s, r) => s + r[2], 0), minutes = Math.max(30, Math.round(total * 1.2 / 5) * 5);
-  const cover = `<header class="pr-cover"><div><h2>${esc(xt('pr_head'))}</h2><p>${esc(xt('pr_sub'))} · ${esc(xt('pr_time', { m: minutes }))}</p></div><div class="pr-name">${esc(xt('pr_name'))}: <span></span></div></header>
+  const C = prCompose(), sheet = [], sols = [], ptsRows = [];
+  const T = id => mkTask(id);
+  MK_PARTS.forEach(([p, name, w], pi) => {
+    if (!PR.parts[p]) return;
+    const no = pi + 1, head = `<h2 class="pr-ah">${esc(xt('pr_task'))} ${no} · ${esc(mkN(name))}<em>${w} ${esc(xt('pr_pts'))}</em></h2>`;
+    const S = [head], L2 = [head];
+    if (p === 'hoare') { const ex = EXAM.find(e => e.id === PR.hoare) || EXAM[0]; S.push(prHoare(ex, '', false, w)); L2.push(prHoare(ex, '', true)); }
+    else if (p === 'kh') { const sc = khSc(C.kh); S.push(prKh(sc, false)); L2.push(prKh(sc, true)); }
+    else {
+      const ts = C[p].map(T).filter(x => x[1]), pts = prSplit(w, ts.map(([, t]) => taskMax(t)));
+      ts.forEach(([l, t], i) => { S.push(prTask(l, t, 'abcdefg'[i] + ')', pts[i])); L2.push(prSol(l, t, 'abcdefg'[i] + ')')); });
+    }
+    sheet.push(`<div class="pr-aufgabe">${S.join('')}</div>`); sols.push(`<div class="pr-aufgabe">${L2.join('')}</div>`); ptsRows.push([no, mkN(name), w]);
+  });
+  const total = ptsRows.reduce((s, r) => s + r[2], 0), minutes = total;
+  const cover = `<header class="pr-cover"><div><h2>${esc(xt('pr_head'))}</h2><p>${esc(xt('pr_sub'))} · ${esc(xt('pr_variant', { n: PR.v }))} · ${esc(xt('pr_time', { m: minutes }))}</p></div><div class="pr-name">${esc(xt('pr_name'))}: <span></span></div></header>
     <table class="pr-pts"><thead><tr><th>${esc(xt('pr_task'))}</th><th></th><th>${esc(xt('pr_pts'))}</th><th>✓</th></tr></thead><tbody>${ptsRows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td><td></td></tr>`).join('')}<tr class="sum"><td></td><td>${esc(xt('pr_sum'))}</td><td>${total}</td><td></td></tr></tbody></table>`;
   const ctrl = `<div class="pr-ctrl">
-      <fieldset><legend>${esc(xt('pr_parts'))}</legend>${[['hoare', 'Hoare-Kalkül'], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog']].map(([k, n]) => `<label class="kcheck"><input type="checkbox" data-pp="${k}" ${PR.parts[k] ? 'checked' : ''}> ${n}</label>`).join('')}</fieldset>
+      <fieldset><legend>${esc(xt('pr_tasks'))}</legend>${MK_PARTS.map(([k, n], i) => `<label class="kcheck"><input type="checkbox" data-pp="${k}" ${PR.parts[k] ? 'checked' : ''}> ${i + 1} · ${esc(mkN(n))}</label>`).join('')}</fieldset>
       <label class="f"><span>${esc(xt('pr_hoare'))}</span><select data-ph="1">${EXAM.map(e => `<option value="${e.id}" ${PR.hoare === e.id ? 'selected' : ''}>${esc(xL(e.title))}</option>`).join('')}</select></label>
+      <button type="button" class="btn" data-pother="1">${esc(xt('pr_other'))}</button>
       <label class="kcheck"><input type="checkbox" data-ps="1" ${PR.sol ? 'checked' : ''}> ${esc(xt('pr_sol'))}</label>
       ${inPreview() ? `<p class="small">${esc(xt('pr_blocked'))} <a href="${PUBLIC_URL}#print" target="_blank" rel="noopener">${esc(xt('pr_open'))}</a></p>` : `<button type="button" class="btn primary" data-pprint="1">🖶 ${esc(xt('pr_print'))}</button>`}
       <p class="small muted">${esc(xt('pr_note'))}</p></div>`;
@@ -134,7 +156,7 @@ function initPrint() {
     if (e.target.closest('[data-ps]')) PR.sol = e.target.checked;
     renderPrint();
   });
-  root.addEventListener('click', e => { if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
+  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
 }
 
 /* ---- anonymous visit counter (GoatCounter: no cookies, no personal data) ----

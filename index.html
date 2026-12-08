@@ -586,6 +586,10 @@ body.touring{overflow:hidden}
 .pr-task{padding:14px 0 16px;border-top:1px solid #ccc}
 .pr-code{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;padding:8px 10px;margin:6px 0 10px;white-space:pre-wrap;color:#111}
 .pr-blank{display:grid;gap:0;margin:6px 0}
+.pr-box{height:125mm;max-height:70vh;border:1px solid #999;border-radius:4px;margin:8px 0}
+.pr-ah{font-family:var(--display);font-size:19px;margin:22px 0 0;padding-top:10px;border-top:2px solid #333;display:flex;gap:12px;align-items:baseline}.pr-ah em{margin-left:auto;font-style:normal;font-size:14px}
+.pr-aufgabe>.pr-task:first-of-type{border-top:0}.pr-kh-text{margin:6px 0 10px;padding-left:1.2em;display:grid;gap:3px}
+.pr-task .khd-wrap{border:0;padding:0;background:none}
 .pr-blank i{display:block;height:28px;border-bottom:1px solid #999}
 .pr-blank.inline{flex:1;margin:0 0 0 10px}
 .pr-blank.inline i{height:22px}
@@ -609,6 +613,7 @@ body.touring{overflow:hidden}
   .pr{padding:0}
   .pr-sheet{border:0;box-shadow:none;padding:0;max-width:none;font-size:11.5pt}
   .pr-task{break-inside:avoid}
+  .pr-box{max-height:none}.pr-ah{break-after:avoid}.pr-task.pr-free{break-inside:auto}.pr-ah + .pr-task{break-before:avoid}.pr-aufgabe{break-before:page}.pr-aufgabe:first-of-type{break-before:auto}
   .pr-solpart{break-before:page;border-top:0;margin-top:0}
   .pr-code{background:#f5f5f5}
 }
@@ -681,6 +686,9 @@ body.touring{overflow:hidden}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
 .dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}.dl-topic.t-khs,.dl-topic.t-khh{--tc:var(--c-classes)}
+.wk-pos{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);max-width:980px}.wk-pos p{flex-basis:100%;margin:0}
+.wk-pos-l{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--display);font-size:15px}.wk-pos select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%}
+.wk-pos-own{font-family:var(--display);font-size:14px;color:var(--warn)}#prog-thisweek .wk-pos{margin-top:8px}
 .dl-swap{display:grid;gap:8px;padding:12px 14px;border:1px dashed var(--rule);border-radius:12px;background:var(--paper)}.dl-swap p{margin:0}
 .dl-swap-b{font-size:13.5px;margin-left:auto}.dl-card-h .dl-swap-b + .rep-link{margin-left:0}
 .dl-khq{margin:0;padding:10px 14px;border-left:3px solid var(--c-classes);background:color-mix(in srgb,var(--c-classes) 7%,transparent);border-radius:0 8px 8px 0;font-style:italic;font-size:18px}
@@ -908,12 +916,12 @@ footer a{color:var(--muted)}
 .mk-pass{font-family:var(--display);font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}.mk-pass.ok{background:var(--ok-soft);color:var(--ok)}.mk-pass.bad{background:var(--bad-soft);color:var(--bad)}
 .mk-res-sc{display:grid;gap:4px;flex:1 1 260px;font-family:var(--display);font-size:18px}
 .mk-bars{display:grid;gap:8px}
-.mk-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;font-family:var(--display);font-size:14.5px}
+.mk-bar{display:grid;grid-template-columns:210px minmax(0,1fr) 84px;gap:12px;align-items:center;font-family:var(--display);font-size:14.5px}
 .mk-bar i{height:10px;border-radius:99px;background:var(--rule);overflow:hidden}.mk-bar i b{display:block;height:100%;background:var(--accent);border-radius:99px}
-.mk-bar em{font-style:normal;text-align:right;font-family:var(--mono);font-size:13px}
+.mk-bar em{white-space:nowrap;font-style:normal;text-align:right;font-family:var(--mono);font-size:13px}
 .mk-errs{display:grid;gap:8px}.mk-errs h3{font-size:17px}
 .mk-review{font-size:22px;font-weight:600;margin-top:6px}
-@media (max-width:600px){.mk-bar{grid-template-columns:80px minmax(0,1fr) 56px}.mk-bar-top{top:0}.mk-jump{display:none}.mk-task,.mk-result,.mk-start{padding:14px}.mk-grade{font-size:44px}}
+@media (max-width:600px){.mk-bar{grid-template-columns:minmax(0,1fr) 72px}.mk-bar>span{grid-column:1/-1}.mk-bar>i{grid-column:1}.mk-bar-top{top:0}.mk-jump{display:none}.mk-task,.mk-result,.mk-start{padding:14px}.mk-grade{font-size:44px}}
 
 /* ---- Suchbaum / Schritt für Schritt ---- */
 .sld{display:grid;gap:14px;margin-top:8px;min-width:0}
@@ -1077,7 +1085,8 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .kh-gw{border-radius:7px;padding:1px}.kh-gw.ok{box-shadow:0 0 0 2px var(--ok)}.kh-gw.no{box-shadow:0 0 0 2px var(--bad)}
 .kh-cfb{display:grid;gap:10px}
 .kh-live,.kh-form,.kh-fig,.kh-note,.kh-cfb,.kh-recipe .tst,.tex-sol .tst{grid-template-columns:minmax(0,1fr)}.kh-live>*,.kh-form>*,.kh-fig>*,.kh-note>*{min-width:0}
-.kh-codeopts{grid-template-columns:minmax(0,1fr)}.kh-codeopts .mono{font-size:13.5px;word-break:break-word}
+.kh-codeopts{grid-template-columns:minmax(0,1fr)}
+.mk-kh .kh-build{margin-top:8px}.mk-task,.mk-kh{min-width:0;max-width:100%}.mk-task>*,.mk-kh>*{min-width:0}.mk-kh .kh-cloze{max-width:100%}@media (max-width:760px){.mk-jn{display:none}}.kh-codeopts .mono{font-size:13.5px;word-break:break-word}
 .kh-self{gap:6px;padding:10px 0;border-bottom:1px dashed var(--rule);grid-template-columns:minmax(0,1fr)}.kh-self .row{flex-wrap:nowrap;min-width:0}.kh-self select{min-width:0;flex:1 1 auto;width:100%}.kh-q{font-style:italic;font-size:16px}.kh-self select{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink);max-width:100%}
 .kh-c4{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
 .kh-open .mono{font-size:13px}.tst-x .kh-st-t{font-family:var(--display);font-weight:600}
@@ -2664,7 +2673,7 @@ Oma = renate.</pre>
     <p class="lede"><span class="de">Für jeden Teil der Vorlesung gibt es ein eigenes Klausur-Training mit Punkten. Die Aufgaben werden sofort ausgewertet; Programmieraufgaben in Prolog testet ein eingebautes Mini-Prolog.</span><span class="en">Each part of the lecture has its own exam training with points. Tasks are graded immediately; Prolog programming tasks are tested by a built-in mini Prolog.</span></p>
   </div>
   <section class="sec">
-    <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">Neu · alle Teile · mit Zeitlimit</span><span class="en">New · all parts · timed</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Hoare-Kalkül, Java, Haskell und Prolog in einem Durchgang, jedes Mal neu zusammengestellt. Am Ende Punkte pro Teil, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Hoare logic, Java, Haskell and Prolog in one go, put together anew every time. At the end: points per part, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
+    <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">wie die echte Klausur · 6 Aufgaben · 120 Punkte</span><span class="en">like the real exam · 6 tasks · 120 points</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog mit den Punkten der echten Klausur, jedes Mal neu zusammengestellt. Am Ende Punkte pro Aufgabe, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog with the points of the real exam, put together anew every time. At the end: points per task, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
       <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
@@ -2688,7 +2697,7 @@ Oma = renate.</pre>
   <div class="page-h">
     <div class="kicker"><span class="de">Klausur · alle Teile</span><span class="en">Exam · all parts</span></div>
     <h1 id="mock-title"><span class="de">Probeklausur</span><span class="en">Practice exam</span></h1>
-    <p class="lede"><span class="de">Eine komplette Klausur aus allen vier Teilen: Hoare-Kalkül, Java, Haskell und Prolog. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.</span><span class="en">A complete exam from all four parts: Hoare logic, Java, Haskell and Prolog. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.</span></p>
+    <p class="lede"><span class="de">Eine komplette Klausur mit den sechs Aufgaben der echten Klausur: Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog, zusammen 120 Punkte. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.</span><span class="en">A complete exam with the six tasks of the real exam: program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog, 120 points in total. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.</span></p>
   </div>
   <div id="mock"></div>
 </section>
@@ -8024,6 +8033,7 @@ function dPack() {
   const o = { t, s: DS.streak, b: DS.best, l: DS.last ? dNum(DS.last) - t : null, d: DS.days.map(x => dNum(x) - t).filter(x => x > -60),
     n: DS.stats.n, k: DS.stats.ok, x: Object.entries(DS.box).map(([key, v]) => { const [g, sd] = key.split(':'); return [gi(g), (+sd).toString(36), v.b, v.d - t]; }) };
   try { if (WDONE.size) o.w = [...WDONE]; } catch (e) {}
+  try { if (WPOS) o.wp = [WPOS.n, WPOS.at]; } catch (e) {}
   const S = DS.sess;
   if (S && S.date === dToday()) o.q = [S.round, S.idx, S.done ? 1 : 0, S.items.map(i => [gi(i.g), i.s.toString(36), (i.rev ? 1 : 0) | (i.own ? 2 : 0)]), S.res.map(r => r ? (r.ok ? 1 : 0) : -1)];
   return o;
@@ -8033,7 +8043,7 @@ function dUnpack(o) {
   if (!ok) throw new Error('form');
   const g = i => { if (!DTOPICS[i]) throw new Error('topic'); return DTOPICS[i]; };
   const R = { streak: +o.s || 0, best: +o.b || 0, last: o.l === null || o.l === undefined ? null : dStr(o.t + o.l), days: o.d.map(x => dStr(o.t + x)),
-    stats: { n: +o.n || 0, ok: +o.k || 0 }, box: {}, sess: null, weeks: Array.isArray(o.w) ? o.w.filter(Number.isInteger) : [] };
+    stats: { n: +o.n || 0, ok: +o.k || 0 }, box: {}, sess: null, weeks: Array.isArray(o.w) ? o.w.filter(Number.isInteger) : [], wpos: Array.isArray(o.wp) && Number.isInteger(o.wp[0]) && /^\d{4}-\d\d-\d\d$/.test(o.wp[1] || '') ? { n: o.wp[0], at: o.wp[1] } : null };
   for (const [i, sd, b, d] of o.x) R.box[g(i) + ':' + parseInt(sd, 36)] = { b: Math.min(4, Math.max(1, +b)), d: o.t + d };
   if (o.q && dStr(o.t) === dToday()) {
     const [round, idx, done, items, res] = o.q;
@@ -8058,6 +8068,7 @@ function dMerge(R) {
   if (R.stats.n > DS.stats.n) DS.stats = R.stats;
   if (R.sess) { const L = DS.sess, cnt = S => S ? S.res.filter(Boolean).length + (S.done ? 99 : 0) + S.round * 100 : -1; if (!L || L.date !== R.sess.date || cnt(R.sess) > cnt(L)) DS.sess = R.sess; }
   try { if (R.weeks.length) { R.weeks.forEach(n => WDONE.add(n)); wSave(); } } catch (e) {}
+  try { if (R.wpos && (!WPOS || R.wpos.at >= WPOS.at)) { WPOS = R.wpos; wpSave(); } } catch (e) {}
   dSave(); DC = { v: {}, fb: null, shown: false };
 }
 async function dApplyCode(txt, fromLink) {
@@ -8335,6 +8346,7 @@ const WT = {
     m_start: 'Vorlesungsbeginn', m_end: 'Vorlesungsende', m_resume: 'Vorlesungen wieder', today_l: 'heute', wd5: ['Mo', 'Di', 'Mi', 'Do', 'Fr'],
     ics_ext: 'Kalenderdatei auf der öffentlichen Seite ↗', ics_ext_note: 'In dieser Vorschau sind Kalender-Downloads gesperrt. Auf der öffentlichen Seite funktioniert der Knopf „In den Kalender übernehmen“; die Datei dann in Google Kalender, Apple Kalender oder Outlook importieren.',
     ics_desc: 'Orientierungsplan aus dem Hoare Lab (keine offizielle Zeitplanung der RWTH). Verbindlich sind Moodle und die Übungsblätter.',
+    pos_l: 'Die Vorlesung ist gerade bei', pos_plan: 'wie im Plan', pos_note: 'Nur auf diesem Gerät (geht mit dem Übertragungscode aus Täglich mit). Wochenplan, „Diese Woche“ und die Themen in Täglich richten sich danach; Weihnachtspause und Klausurphase bleiben fest.', pos_own: 'Eigene Einstellung: {d}', pos_behind: '{n} hinter dem Plan', pos_ahead: '{n} vor dem Plan', w1: '1 Woche', wn: '{n} Wochen', pos_reset: 'Zurück zum Plan', pos_btn: 'Woche anpassen',
     fits: 'Passt zu', lang_en: 'Englisch', free: 'kostenlos', open: 'Öffnen ↗', how: 'So nutzt du es', used_in: 'Im Wochenplan: {w}'
   },
   en: {
@@ -8352,6 +8364,7 @@ const WT = {
     m_start: 'Lectures start', m_end: 'Lectures end', m_resume: 'Lectures resume', today_l: 'today', wd5: ['Mo', 'Tu', 'We', 'Th', 'Fr'],
     ics_ext: 'Calendar file on the public site ↗', ics_ext_note: 'Calendar downloads are blocked in this preview. On the public site the “Add to your calendar” button works; then import the file into Google Calendar, Apple Calendar or Outlook.',
     ics_desc: 'Orientation plan from Hoare Lab (not an official RWTH schedule). Moodle and the exercise sheets are what counts.',
+    pos_l: 'The lecture is currently at', pos_plan: 'as in the plan', pos_note: 'On this device only (travels with the transfer code from Daily). The week plan, “This week” and the topics in Daily follow it; the Christmas break and the exam period stay fixed.', pos_own: 'Your own setting: {d}', pos_behind: '{n} behind the plan', pos_ahead: '{n} ahead of the plan', w1: '1 week', wn: '{n} weeks', pos_reset: 'Back to the plan', pos_btn: 'Adjust the week',
     fits: 'Fits', lang_en: 'English', free: 'free', open: 'Open ↗', how: 'How to use it', used_in: 'In the week plan: {w}'
   }
 };
@@ -8457,12 +8470,48 @@ let WDONE = (() => { try { const a = JSON.parse(localStorage.getItem(WKEY)); ret
 function wSave() { try { localStorage.setItem(WKEY, JSON.stringify([...WDONE])); } catch (e) {} }
 const wL = o => (o && typeof o === 'object') ? (o[lang] ?? o.de) : o;
 function wDate(iso, plus = 0) { const n = dNum(iso) + plus; const t = new Date(n * 864e5); return t.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
-function wCurrent() {
-  const t = dNum(dToday());
+/* plan position on a day (fixed dates) */
+function wPlanAt(t) {
   let cur = -1;
   WEEKS.forEach((w, i) => { if (dNum(w.d) <= t) cur = i; });
-  if (cur === WEEKS.length - 1 && t > dNum(WEEKS[cur].d) + 41) return { i: -2 };
-  return { i: cur };
+  if (cur === WEEKS.length - 1 && t > dNum(WEEKS[cur].d) + 41) return -2;
+  return cur;
+}
+/* the student can say where the lecture really is: { n: week number, at: day it was set }.
+   It becomes a shift along the lecture weeks (teaching weeks and review); break and exam period stay on their dates. */
+const WPKEY = 'hoarelab-weekpos';
+let WPOS = (() => { try { const j = JSON.parse(localStorage.getItem(WPKEY)); if (j && Number.isInteger(j.n) && typeof j.at === 'string') return j; } catch (e) {} return null; })();
+function wpSave() { try { if (WPOS) localStorage.setItem(WPKEY, JSON.stringify(WPOS)); else localStorage.removeItem(WPKEY); } catch (e) {} }
+const wSeq = () => WEEKS.map((w, i) => [w, i]).filter(([w]) => !w.pause && !w.exam).map(([, i]) => i);
+function wSeqPos(i) { const Q = wSeq(); let p = Q.indexOf(i); if (p >= 0) return p; p = Q.findIndex(q => q > i); return p < 0 ? Q.length - 1 : p; }
+function wShift() {
+  if (!WPOS) return 0;
+  const want = WEEKS.findIndex(w => w.n === WPOS.n); if (want < 0) return 0;
+  const at = wPlanAt(dNum(WPOS.at)); if (at < 0) return 0;
+  return wSeqPos(want) - wSeqPos(at);
+}
+function wCurrent() {
+  const t = dNum(dToday()), cur = wPlanAt(t);
+  const k = wShift();
+  if (!k || cur < 0 || WEEKS[cur].pause || WEEKS[cur].exam) return { i: cur, plan: cur, k };
+  const Q = wSeq(), p = Math.max(0, Math.min(Q.length - 1, wSeqPos(cur) + k));
+  return { i: Q[p], plan: cur, k };
+}
+function wPosHTML(compact) {
+  const c = wCurrent(); if (c.plan < 0 && !WPOS) return '';
+  const opts = WEEKS.filter(w => w.n).map(w => `<option value="${w.n}" ${WEEKS[c.i] && WEEKS[c.i].n === w.n ? 'selected' : ''}>${esc(wt('week', { n: w.n }))} · ${esc(wL(w.s))}</option>`).join('');
+  const k = c.k, own = WPOS && k ? wt('pos_own', { d: wt(k < 0 ? 'pos_behind' : 'pos_ahead', { n: Math.abs(k) === 1 ? wt('w1') : wt('wn', { n: Math.abs(k) }) }) }) : '';
+  const fixed = c.i >= 0 && (WEEKS[c.i].pause || WEEKS[c.i].exam);
+  return `<div class="wk-pos">${fixed ? '' : `<label class="wk-pos-l"><span>${esc(wt('pos_l'))}</span><select data-wpos="1">${!WEEKS[c.i] || !WEEKS[c.i].n ? `<option value="" selected>${esc(wHead(WEEKS[c.i] || WEEKS[0]))}</option>` : ''}${opts}</select></label>`}
+    ${own ? `<span class="wk-pos-own">${esc(own)} <button type="button" class="linkbtn" data-wposreset="1">${esc(wt('pos_reset'))}</button></span>` : `<span class="small muted">${esc(wt('pos_plan'))}</span>`}
+    ${compact ? '' : `<p class="small muted">${esc(wt('pos_note'))}</p>`}</div>`;
+}
+function wSetPos(n) {
+  const t = dToday(), plan = wPlanAt(dNum(t));
+  WPOS = Number.isInteger(n) ? { n, at: t } : null;
+  if (WPOS && plan >= 0 && WEEKS[plan].n === n) WPOS = null;
+  wpSave();
+  try { renderWeeks(); renderThisWeek(); renderCalDlg(); if (typeof dFilterSession === 'function' && DS && DS.sess && dFilterSession(DS.sess)) dSave(); if (ST.view === 'daily') renderDaily(); } catch (e) {}
 }
 const wSym = w => w.pause ? '❄' : w.rev ? '↻' : '★';
 const wHead = w => w.pause ? wt('break') : w.exam ? wt('exam') : w.rev ? wt('rev') : wt('week', { n: w.n });
@@ -8610,6 +8659,7 @@ function renderWeeks() {
       ${cur >= 0 ? `<button type="button" class="btn" data-wjump="${cur}">${esc(wt('jump'))}</button>` : ''}
     </div>
     ${status ? `<div class="fb info">${esc(status)}</div>` : ''}
+    ${wPosHTML()}
     ${calHTML(cur)}
     <h2 class="wk-list-h">${esc(wt('list_h'))}</h2>
     <ol class="wk-list">${WEEKS.map((w, j) => wCard(w, j, cur)).join('')}</ol>`;
@@ -8621,7 +8671,7 @@ function renderThisWeek() {
   el.innerHTML = `<a class="thisweek" href="#weeks">
     <span class="tw-k">${esc(wt('thisweek'))} · ${esc(wHead(w))}</span>
     <b>${esc(wL(w.t))}</b>
-    <span class="tw-go">${esc(wt('open_plan'))}</span></a>`;
+    <span class="tw-go">${esc(wt('open_plan'))}</span></a>${wPosHTML(true)}`;
 }
 function renderResources() {
   const root = document.getElementById('resources'); if (!root) return;
@@ -8637,12 +8687,17 @@ function renderResources() {
 }
 function initWeeks() {
   const root = document.getElementById('weeks'); if (!root) return;
+  const onPos = e => { const sel = e.target.closest('[data-wpos]'); if (sel && e.type === 'change') { wSetPos(+sel.value); return true; } if (e.type === 'click' && e.target.closest('[data-wposreset]')) { wSetPos(null); return true; } return false; };
+  const tw = document.getElementById('prog-thisweek');
+  if (tw) { tw.addEventListener('change', onPos); tw.addEventListener('click', onPos); }
   root.addEventListener('change', e => {
+    if (onPos(e)) return;
     const c = e.target.closest('[data-wk]'); if (!c) return;
     const n = +c.dataset.wk; if (c.checked) WDONE.add(n); else WDONE.delete(n); wSave(); renderWeeks();
     const el = document.querySelector(`#weeks [data-wk="${n}"]`); if (el) el.focus({ preventScroll: true });
   });
   root.addEventListener('click', e => {
+    if (onPos(e)) return;
     if (e.target.closest('[data-ics]')) { downloadICS(); return; }
     const b = e.target.closest('[data-wjump]'); if (!b) return;
     const el = document.getElementById('wk-' + b.dataset.wjump); if (el) el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
@@ -8931,15 +8986,15 @@ function initGlossary() {
 /* ================= quick extras: report a task, installable app, printable exam ================= */
 const XT = {
   de: { report: 'Aufgabe melden', report_t: 'Fehler oder Unklarheit in dieser Aufgabe melden (öffnet GitHub)', install: 'Als App installieren', install_ios: 'Auf dem iPhone: Teilen-Symbol, dann „Zum Home-Bildschirm“.', installed: 'Als App installiert · funktioniert auch offline', offline: 'Offline: Die Seite läuft aus dem Speicher.',
-        pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Alle Klausur-Trainings als eine Probeklausur zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
+        pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Eine Probeklausur mit den sechs Aufgaben der echten Klausur (120 Punkte) zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
         pr_parts: 'Teile', pr_hoare: 'Programm für den Hoare-Kalkül', pr_sol: 'Lösungen anhängen', pr_print: 'Drucken oder als PDF speichern', pr_note: 'Tipp: Im Druckdialog „Als PDF speichern“ wählen. Kopf- und Fußzeilen des Browsers am besten ausschalten.',
         pr_head: 'Probeklausur Programmierung', pr_sub: 'Übungsklausur aus dem Hoare Lab, keine Originalklausur der RWTH', pr_name: 'Name', pr_time: 'Bearbeitungszeit: {m} Minuten', pr_pts: 'Punkte', pr_sum: 'Summe', pr_task: 'Aufgabe', pr_sols: 'Lösungen',
-        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗' },
+        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode' },
   en: { report: 'Report this task', report_t: 'Report a mistake or something unclear in this task (opens GitHub)', install: 'Install as an app', install_ios: 'On iPhone: tap Share, then “Add to Home Screen”.', installed: 'Installed as an app · works offline too', offline: 'Offline: the page is running from storage.',
-        pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'All exam trainings as one practice exam to print or save as PDF. The solutions come on separate pages at the end.',
+        pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'A practice exam with the six tasks of the real exam (120 points) to print or save as PDF. The solutions come on separate pages at the end.',
         pr_parts: 'Parts', pr_hoare: 'Program for Hoare logic', pr_sol: 'Append solutions', pr_print: 'Print or save as PDF', pr_note: 'Tip: choose “Save as PDF” in the print dialog. It is best to switch off the browser’s headers and footers.',
         pr_head: 'Practice exam Programmierung', pr_sub: 'Practice exam from Hoare Lab, not an original RWTH exam', pr_name: 'Name', pr_time: 'Working time: {m} minutes', pr_pts: 'Points', pr_sum: 'Total', pr_task: 'Task', pr_sols: 'Solutions',
-        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗' }
+        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method' }
 };
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
@@ -8992,10 +9047,10 @@ function renderInstall() {
 }
 
 /* ---------- printable practice exam ---------- */
-let PR = { parts: { hoare: true, java: true, haskell: true, prolog: true }, hoare: 'k1', sol: true };
+let PR = { parts: { ana: true, hoare: true, kh: true, prog: true, haskell: true, prolog: true }, hoare: 'k1', sol: true, v: 1 };
 const blank = (n = 1, cls = '') => `<div class="pr-blank ${cls}">${'<i></i>'.repeat(n)}</div>`;
-function prTask(l, t, no) {
-  const pts = taskMax(t);
+function prTask(l, t, no, pts) {
+  pts = pts ?? taskMax(t);
   let body = '';
   const code = t.code ? `<pre class="pr-code">${esc(t.code)}</pre>` : '';
   switch (t.type) {
@@ -9007,7 +9062,7 @@ function prTask(l, t, no) {
     case 'pprog': body = blank(6); break;
     case 'self': body = blank(10); break;
   }
-  return `<section class="pr-task"><h3><span>${esc(xt('pr_task'))} ${no}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
+  return `<section class="pr-task"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
 }
 function prSol(l, t, no) {
   let a = '';
@@ -9019,38 +9074,60 @@ function prSol(l, t, no) {
     case 'pquery': a = t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span> <b class="mono">${esc((expectedAnswers(t.program, q) || []).join(' ; '))}</b></div>`).join(''); break;
     case 'pprog': case 'self': a = `<pre class="pr-code">${esc(t.model)}</pre>`; break;
   }
-  return `<section class="pr-task sol"><h3><span>${esc(xt('pr_task'))} ${no}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
+  return `<section class="pr-task sol"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
 }
-function prHoare(ex, no, sol) {
+function prHoare(ex, no, sol, pts) {
   const b = kBlankLines(ex), c = compile(ex);
   const line = (l, i, blankIt) => l.k === 'a'
     ? `<div class="pr-ln a" style="--ind:${l.ind || 0}">${blankIt ? '⟨<span class="pr-gap"></span>⟩' : '⟨' + esc(l.s) + '⟩'}</div>`
     : `<div class="pr-ln" style="--ind:${l.ind || 0}">${esc(l.s)}</div>`;
   const A = b.A.map((l, i) => line(l, i, !sol && b.aIdx.includes(i))).join('');
   const V = b.V.map((l, i) => line(l, i, !sol && b.vIdx.includes(i))).join('');
-  const pts = kTotal(ex);
-  return `<section class="pr-task ${sol ? 'sol' : ''}"><h3><span>${esc(xt('pr_task'))} ${no}</span> Hoare-Kalkül: ${esc(xL(ex.title))}${sol ? '' : `<em>${pts} ${esc(xt('pr_pts'))}</em>`}</h3>
+  pts = pts ?? kTotal(ex);
+  return `<section class="pr-task ${sol ? 'sol' : ''}"><h3><span>${esc(no)}</span> Hoare-Kalkül: ${esc(xL(ex.title))}${sol ? '' : `<em>${pts} ${esc(xt('pr_pts'))}</em>`}</h3>
     ${sol ? '' : `<p>${esc(xt('pr_fill'))}</p>`}
     <div class="pr-prog">${A}</div>
     <div class="pr-f"><span>${esc(xt('pr_inv'))}:</span>${sol ? ` <b class="mono">⟨${esc(pr(c.inv))}⟩</b>` : blank(1, 'inline')}</div>
     <div class="pr-f"><span>${esc(xt('pr_var'))}:</span>${sol ? ` <b class="mono">V = ${esc(pr(c.variant))}</b>` : blank(1, 'inline')}</div>
     <h4>${esc(xt('pr_term'))}</h4><div class="pr-prog">${V}</div></section>`;
 }
+/* the same six tasks as the practice exam; subtask points are the task's points split by size */
+function prCompose() {
+  const r = dRng(PR.v * 7919 + 13), pick = (arr, n) => dShuffle(arr, r).slice(0, n);
+  const sc = KH_POOL[(PR.v - 1) % KH_POOL.length];
+  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
+}
+function prSplit(total, raws) { const sum = raws.reduce((a, b) => a + b, 0) || 1; const out = raws.map(x => Math.max(1, Math.round(x / sum * total))); out[out.length - 1] += total - out.reduce((a, b) => a + b, 0); return out; }
+function prKh(sc, sol) {
+  const b = sc.b, txt = `<ul class="pr-kh-text">${sc.text.map(([m]) => `<li>${esc(xL(m))}</li>`).join('')}</ul>`;
+  if (!sol) return `<section class="pr-task pr-free"><p>${esc(xL(sc.title))}.</p>${txt}<h3><span>a)</span> ${esc(xt('pr_kh_t'))}<em>${MK_KH.a} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xt('pr_kh_a'))}</p><p class="small">${esc(xt('pr_kh_note'))}</p><p class="small">${esc(lang === 'de' ? 'Verwenden Sie die Namen: ' : 'Use the names: ')}<span class="mono">${sc.items.map(i => esc(i.n)).join(', ')}</span></p><div class="pr-box"></div></section>
+    <section class="pr-task"><h3><span>b)</span> ${esc(xt('pr_kh_tb'))}<em>${MK_KH.b} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(b.task))} ${esc(xt('pr_kh_b'))}</p><pre class="pr-code">${esc(b.sig)} { … }</pre>${blank(12)}</section>`;
+  const code = b.code.map(l => l.replace(/\{(\d)\}/g, (_, j) => b.gaps[+j][0])).join('\n');
+  return `<section class="pr-task sol"><h3><span>a)</span> ${esc(xt('pr_kh_t'))}</h3>${khSVG(khModel(sc))}</section><section class="pr-task sol"><h3><span>b)</span> ${esc(xt('pr_kh_tb'))}</h3><pre class="pr-code">${esc(code)}</pre></section>`;
+}
 function renderPrint() {
   const root = document.getElementById('printexam'); if (!root) return;
-  const parts = [];
-  let no = 0; const sheet = [], sols = [], ptsRows = [];
-  if (PR.parts.hoare) { const ex = EXAM.find(e => e.id === PR.hoare) || EXAM[0]; no++; sheet.push(prHoare(ex, no, false)); sols.push(prHoare(ex, no, true)); ptsRows.push([no, 'Hoare-Kalkül', kTotal(ex)]); }
-  for (const l of ['java', 'haskell', 'prolog']) {
-    if (!PR.parts[l]) continue;
-    LX[l].tasks.forEach(t => { no++; sheet.push(prTask(l, t, no)); sols.push(prSol(l, t, no)); ptsRows.push([no, `${LX[l].title}: ${xL(t.title)}`, taskMax(t)]); });
-  }
-  const total = ptsRows.reduce((s, r) => s + r[2], 0), minutes = Math.max(30, Math.round(total * 1.2 / 5) * 5);
-  const cover = `<header class="pr-cover"><div><h2>${esc(xt('pr_head'))}</h2><p>${esc(xt('pr_sub'))} · ${esc(xt('pr_time', { m: minutes }))}</p></div><div class="pr-name">${esc(xt('pr_name'))}: <span></span></div></header>
+  const C = prCompose(), sheet = [], sols = [], ptsRows = [];
+  const T = id => mkTask(id);
+  MK_PARTS.forEach(([p, name, w], pi) => {
+    if (!PR.parts[p]) return;
+    const no = pi + 1, head = `<h2 class="pr-ah">${esc(xt('pr_task'))} ${no} · ${esc(mkN(name))}<em>${w} ${esc(xt('pr_pts'))}</em></h2>`;
+    const S = [head], L2 = [head];
+    if (p === 'hoare') { const ex = EXAM.find(e => e.id === PR.hoare) || EXAM[0]; S.push(prHoare(ex, '', false, w)); L2.push(prHoare(ex, '', true)); }
+    else if (p === 'kh') { const sc = khSc(C.kh); S.push(prKh(sc, false)); L2.push(prKh(sc, true)); }
+    else {
+      const ts = C[p].map(T).filter(x => x[1]), pts = prSplit(w, ts.map(([, t]) => taskMax(t)));
+      ts.forEach(([l, t], i) => { S.push(prTask(l, t, 'abcdefg'[i] + ')', pts[i])); L2.push(prSol(l, t, 'abcdefg'[i] + ')')); });
+    }
+    sheet.push(`<div class="pr-aufgabe">${S.join('')}</div>`); sols.push(`<div class="pr-aufgabe">${L2.join('')}</div>`); ptsRows.push([no, mkN(name), w]);
+  });
+  const total = ptsRows.reduce((s, r) => s + r[2], 0), minutes = total;
+  const cover = `<header class="pr-cover"><div><h2>${esc(xt('pr_head'))}</h2><p>${esc(xt('pr_sub'))} · ${esc(xt('pr_variant', { n: PR.v }))} · ${esc(xt('pr_time', { m: minutes }))}</p></div><div class="pr-name">${esc(xt('pr_name'))}: <span></span></div></header>
     <table class="pr-pts"><thead><tr><th>${esc(xt('pr_task'))}</th><th></th><th>${esc(xt('pr_pts'))}</th><th>✓</th></tr></thead><tbody>${ptsRows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td><td></td></tr>`).join('')}<tr class="sum"><td></td><td>${esc(xt('pr_sum'))}</td><td>${total}</td><td></td></tr></tbody></table>`;
   const ctrl = `<div class="pr-ctrl">
-      <fieldset><legend>${esc(xt('pr_parts'))}</legend>${[['hoare', 'Hoare-Kalkül'], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog']].map(([k, n]) => `<label class="kcheck"><input type="checkbox" data-pp="${k}" ${PR.parts[k] ? 'checked' : ''}> ${n}</label>`).join('')}</fieldset>
+      <fieldset><legend>${esc(xt('pr_tasks'))}</legend>${MK_PARTS.map(([k, n], i) => `<label class="kcheck"><input type="checkbox" data-pp="${k}" ${PR.parts[k] ? 'checked' : ''}> ${i + 1} · ${esc(mkN(n))}</label>`).join('')}</fieldset>
       <label class="f"><span>${esc(xt('pr_hoare'))}</span><select data-ph="1">${EXAM.map(e => `<option value="${e.id}" ${PR.hoare === e.id ? 'selected' : ''}>${esc(xL(e.title))}</option>`).join('')}</select></label>
+      <button type="button" class="btn" data-pother="1">${esc(xt('pr_other'))}</button>
       <label class="kcheck"><input type="checkbox" data-ps="1" ${PR.sol ? 'checked' : ''}> ${esc(xt('pr_sol'))}</label>
       ${inPreview() ? `<p class="small">${esc(xt('pr_blocked'))} <a href="${PUBLIC_URL}#print" target="_blank" rel="noopener">${esc(xt('pr_open'))}</a></p>` : `<button type="button" class="btn primary" data-pprint="1">🖶 ${esc(xt('pr_print'))}</button>`}
       <p class="small muted">${esc(xt('pr_note'))}</p></div>`;
@@ -9064,7 +9141,7 @@ function initPrint() {
     if (e.target.closest('[data-ps]')) PR.sol = e.target.checked;
     renderPrint();
   });
-  root.addEventListener('click', e => { if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
+  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
 }
 
 /* ---- anonymous visit counter (GoatCounter: no cookies, no personal data) ----
@@ -9089,51 +9166,70 @@ function initCounter() {
 }
 /* ================= Probeklausur: mixed full exam ================= */
 const MKT = {
-  de: { kicker: 'Klausur · alle Teile', title: 'Probeklausur', lede: 'Eine komplette Klausur aus allen vier Teilen: Hoare-Kalkül, Java, Haskell und Prolog. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.',
+  de: { kicker: 'Klausur · alle Teile', title: 'Probeklausur', lede: 'Eine komplette Klausur mit den sechs Aufgaben der echten Klausur: Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog, 120 Punkte. Jede Probeklausur wird neu zusammengestellt; ausgewertet wird erst beim Abgeben, wie in der echten Klausur.',
         start: 'Probeklausur starten', timed: 'Mit Zeitlimit ({m} Minuten)', rules: 'Während der Bearbeitung gibt es keine Rückmeldung. Nach dem Abgeben siehst du Punkte pro Teil, eine geschätzte Note, alle Lösungen und deine typischen Fehler. Dein Stand wird im Browser gespeichert, du kannst die Seite also auch neu laden.',
         resume: 'Weiterschreiben', discard: 'Verwerfen und neu beginnen', running: 'Eine Probeklausur ist noch offen.', submit: 'Abgeben und auswerten', submit_q: 'Wirklich abgeben? Danach ist keine Änderung mehr möglich.', left: 'übrig', timeup: 'Die Zeit ist abgelaufen, die Klausur wurde automatisch abgegeben.',
         part: 'Teil {n}', pts: '{n} Punkte', pt1: '1 Punkt', task: 'Aufgabe {n}', total: 'Gesamt', grade: 'Geschätzte Note', grade_note: 'übliche Skala mit Bestehensgrenze 50 %; die echte Notenskala legt der Lehrstuhl fest.', passed: 'bestanden', failed: 'nicht bestanden',
         score: '{p} von {t} Punkten ({q} %)', new: 'Neue Probeklausur', weak: 'Meine Schwächen ansehen →', errs: 'Typische Fehler in dieser Klausur', errs_none: 'Kein typischer Fehler erkannt.', review: 'Durchsicht mit Lösungen',
-        unanswered: 'nicht beantwortet', compose: 'Zusammensetzung', hoare_prog: 'Programm verifizieren', items: '{n} Aufgaben', confirm: 'Abgeben', cancel: 'Weiterschreiben', ans_ph: 'Antwort' },
-  en: { kicker: 'Exam · all parts', title: 'Practice exam', lede: 'A complete exam from all four parts: Hoare logic, Java, Haskell and Prolog. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.',
+        unanswered: 'nicht beantwortet', compose: 'Zusammensetzung', hoare_prog: 'Programm verifizieren', items: '{n} Aufgaben', confirm: 'Abgeben', cancel: 'Weiterschreiben', ans_ph: 'Antwort', pts_h: '{n} Punkte', weights: 'Punkte wie in der Klausur vom 18.02.2019 (zusammen 120). Innerhalb einer Aufgabe zählen die Teilaufgaben nach ihrem Umfang; die Summe wird auf die Punkte der Aufgabe umgerechnet (auf halbe Punkte gerundet).', kh_a: 'Klassenhierarchie entwerfen', kh_b: 'Methode mit instanceof', model: 'Musterlösung', exam_task: 'Aufgabe {n}' },
+  en: { kicker: 'Exam · all parts', title: 'Practice exam', lede: 'A complete exam with the six tasks of the real exam: program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog, 120 points. Every practice exam is put together anew; grading happens only when you hand it in, as in the real exam.',
         start: 'Start the practice exam', timed: 'With time limit ({m} minutes)', rules: 'There is no feedback while you work. After handing in you see points per part, an estimated grade, all solutions and your typical mistakes. Your progress is saved in the browser, so you can reload the page.',
         resume: 'Continue', discard: 'Discard and start over', running: 'A practice exam is still open.', submit: 'Hand in and grade', submit_q: 'Really hand in? No changes are possible afterwards.', left: 'left', timeup: 'Time is up, the exam was handed in automatically.',
         part: 'Part {n}', pts: '{n} points', pt1: '1 point', task: 'Task {n}', total: 'Total', grade: 'Estimated grade', grade_note: 'usual German scale with a 50 % pass mark; the real scale is set by the chair.', passed: 'passed', failed: 'not passed',
         score: '{p} of {t} points ({q} %)', new: 'New practice exam', weak: 'See my weak spots →', errs: 'Typical mistakes in this exam', errs_none: 'No typical mistake detected.', review: 'Review with solutions',
-        unanswered: 'not answered', compose: 'Composition', hoare_prog: 'Verify a program', items: '{n} tasks', confirm: 'Hand in', cancel: 'Keep writing', ans_ph: 'answer' }
+        unanswered: 'not answered', compose: 'Composition', hoare_prog: 'Verify a program', items: '{n} tasks', confirm: 'Hand in', cancel: 'Keep writing', ans_ph: 'answer', pts_h: '{n} points', weights: 'Points as in the exam of 18 February 2019 (120 in total). Within a task the subtasks count by their size; the sum is converted to the points of the task (rounded to half points).', kh_a: 'Design the class hierarchy', kh_b: 'Method with instanceof', model: 'Model solution', exam_task: 'Task {n}' }
 };
 const mkt = (k, rep) => { let s = MKT[lang][k] ?? MKT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const MKEY = 'hoarelab-mock';
-const MK_PARTS = [['hoare', 'Hoare-Kalkül'], ['java', 'Java'], ['haskell', 'Haskell'], ['prolog', 'Prolog']];
-let MOCK = (() => { try { const j = JSON.parse(localStorage.getItem(MKEY)); if (j && j.v === 1) return j; } catch (e) {} return { v: 1, phase: 'start', timed: true }; })();
+/* the six tasks of the real exam with their points (Klausur 18.02.2019: 15/15/19/33/20/18 = 120; 16.03.2019: 16/15/19/32/20/18) */
+const MK_PARTS = [
+  ['ana', { de: 'Programmanalyse', en: 'Program analysis' }, 15, 'java'],
+  ['hoare', { de: 'Hoare-Kalkül', en: 'Hoare logic' }, 15, 'hoare'],
+  ['kh', { de: 'Klassenhierarchie', en: 'Class hierarchy' }, 19, 'classes'],
+  ['prog', { de: 'Programmierung in Java', en: 'Programming in Java' }, 33, 'java'],
+  ['haskell', { de: 'Haskell', en: 'Haskell' }, 20, 'haskell'],
+  ['prolog', { de: 'Prolog', en: 'Prolog' }, 18, 'prolog']];
+const MK_KH = { a: 11, b: 8 };
+const mkN = n => (n && typeof n === 'object') ? (n[lang] ?? n.de) : n;
+const mkHalf = x => Math.round(x * 2) / 2;
+const mkFmt = x => { const s = Number.isInteger(x) ? String(x) : x.toFixed(1); return lang === 'de' ? s.replace('.', ',') : s; };
+let MOCK = (() => { try { const j = JSON.parse(localStorage.getItem(MKEY)); if (j && j.v === 2) return j; if (j && j.v === 1) return { v: 2, phase: 'start', timed: j.timed !== false }; } catch (e) {} return { v: 2, phase: 'start', timed: true }; })();
 let mkTimer = null, mkConfirm = false;
 function mkSave() { try { localStorage.setItem(MKEY, JSON.stringify(MOCK)); } catch (e) {} }
 function mkGrade(p) { const s = [[.95, '1,0'], [.90, '1,3'], [.85, '1,7'], [.80, '2,0'], [.75, '2,3'], [.70, '2,7'], [.65, '3,0'], [.60, '3,3'], [.55, '3,7'], [.50, '4,0']]; for (const [x, g] of s) if (p >= x - 1e-9) return lang === 'de' ? g : g.replace(',', '.'); return lang === 'de' ? '5,0' : '5.0'; }
 function mkCompose() {
   const r = dRng(Date.now() >>> 0), pickN = (arr, n) => dShuffle(arr, r).slice(0, n), sd = () => Math.floor(r() * 4294967296) >>> 0;
   const pool = POOL();
-  const gens = [['hoare', 'hwp'], ['hoare', 'hwp'], ['hoare', 'hinv'], ['java', 'java'], ['java', 'java'], ['java', 'java'], ['haskell', 'htype'], ['haskell', 'htype'], ['prolog', 'unify'], ['prolog', 'unify']].map(([part, g]) => ({ part, g, s: sd() }));
-  const lx = [...pickN(['j1', 'j2', 'j3', 'j4', 'j5', 'j6', 'j7'], 2), ...pickN(['h1', 'h2', 'h3', 'h4', 'h5'], 2), ...pickN(['p1', 'p2', 'p3'], 1), ...pickN(['p4', 'p5', 'p6'], 1)];
-  return { hoare: pool[Math.floor(r() * pool.length)].id, gens, lx };
+  const gens = [['ana', 'java'], ['ana', 'java'], ['prog', 'jtree'], ['prog', 'jtree'], ['haskell', 'htype'], ['haskell', 'htype'], ['prolog', 'unify'], ['prolog', 'unify']].map(([part, g]) => ({ part, g, s: sd() }));
+  const lxp = {};
+  const add = (ids, p) => ids.forEach(id => { lxp[id] = p; });
+  add(pickN(['j1', 'j2', 'j3', 'j4', 'j7'], 2), 'ana');
+  add([...pickN(['j5', 'j6'], 1), 'j8'], 'prog');
+  add([...pickN(['h3', 'h4', 'h5'], 1), 'h6'], 'haskell');
+  add([...pickN(['p2', 'p3'], 1), ...pickN(['p4', 'p5', 'p6'], 1)], 'prolog');
+  const sc = KH_POOL[Math.floor(r() * KH_POOL.length)];
+  const kh = { sc: sc.id, o: sc.b.gaps.map(g => dShuffle([g[0], ...g.slice(1).map(x => x[0])], r)), va: {}, vb: {} };
+  return { hoare: pool[Math.floor(r() * pool.length)].id, gens, lx: Object.keys(lxp), lxp, kh };
 }
 const mkTask = id => { for (const l of ['java', 'haskell', 'prolog']) { const t = LX[l].tasks.find(x => x.id === id); if (t) return [l, t]; } return [null, null]; };
-function mkPartOf(id) { return id[0] === 'j' ? 'java' : id[0] === 'h' ? 'haskell' : 'prolog'; }
+function mkPartOf(id) { return (MOCK.lxp || {})[id] || (id[0] === 'j' ? 'prog' : id[0] === 'h' ? 'haskell' : 'prolog'); }
 function mkSetupLX() {
   LX.mock = { title: lang === 'de' ? 'Probeklausur' : 'Practice exam', tasks: (MOCK.lx || []).map(id => mkTask(id)[1]).filter(Boolean) };
   ST.LX = ST.LX || {}; MOCK.lxv = MOCK.lxv || {};
   ST.LX.mock = { v: MOCK.lxv, r: MOCK.lxr || {}, sol: MOCK.phase === 'done' ? Object.fromEntries(LX.mock.tasks.map(t => [t.id, true])) : {} };
 }
+/* raw points of the items in each task (before conversion) */
 function mkMax() {
-  let m = { hoare: kTotal(exById(MOCK.hoare)), java: 0, haskell: 0, prolog: 0 };
-  MOCK.gens.forEach(x => m[x.part] += 1);
+  const m = { ana: 0, hoare: kTotal(exById(MOCK.hoare)), kh: MK_KH.a + MK_KH.b, prog: 0, haskell: 0, prolog: 0 };
+  MOCK.gens.forEach(x => { m[x.part] += 1; });
   MOCK.lx.forEach(id => { const [, t] = mkTask(id); if (t) m[mkPartOf(id)] += taskMax(t); });
   return m;
 }
+const mkKhI = () => ({ sc: MOCK.kh.sc, o: MOCK.kh.o });
 function mkStart() {
   const c = mkCompose();
-  Object.assign(MOCK, { phase: 'run', created: Date.now(), hoare: c.hoare, gens: c.gens, lx: c.lx, hv: {}, gv: {}, lxv: {}, lxr: {}, res: null, timeup: false });
-  const max = Object.values(mkMax()).reduce((a, b) => a + b, 0);
-  MOCK.minutes = Math.min(120, Math.max(60, Math.round(max * 2 / 5) * 5));
+  Object.assign(MOCK, { v: 2, phase: 'run', created: Date.now(), hoare: c.hoare, gens: c.gens, lx: c.lx, lxp: c.lxp, kh: c.kh, hv: {}, gv: {}, lxv: {}, lxr: {}, res: null, timeup: false });
+  MOCK.minutes = 120;
   MOCK.ends = MOCK.timed ? Date.now() + MOCK.minutes * 60000 : 0;
   mkSave(); mkSetupLX(); renderMock(); window.scrollTo(0, 0); mkArm();
 }
@@ -9155,16 +9251,21 @@ function mkSubmit() {
   const S = ST.LX.mock;
   LX.mock.tasks.forEach(t => { S.r[t.id] = gradeTask('mock', t); S.sol[t.id] = true; });
   MOCK.lxr = S.r;
-  const pts = { hoare: H.pts, java: 0, haskell: 0, prolog: 0 };
+  const kha = khDef('k2').check(mkKhI(), MOCK.kh.va), khb = khDef('k4').check(mkKhI(), MOCK.kh.vb);
+  const khA = mkHalf(kha.filter(x => x.ok).length / kha.length * MK_KH.a), khB = mkHalf(khb.filter(x => x.ok).length / khb.length * MK_KH.b);
+  const pts = { ana: 0, hoare: H.pts, kh: khA + khB, prog: 0, haskell: 0, prolog: 0 };
   MOCK.gens.forEach((x, i) => { if (gres[i].ok) pts[x.part]++; });
-  LX.mock.tasks.forEach(t => pts[mkPartOf(t.id)] += S.r[t.id].pts);
+  LX.mock.tasks.forEach(t => { pts[mkPartOf(t.id)] += S.r[t.id].pts; });
   try {
     MOCK.gens.forEach((x, i) => { if (!gres[i].empty) stRecord(GEN_TOPIC[x.g], gres[i].ok, gres[i].tip); });
     if (Object.values(MOCK.hv).some(v => String(v).trim())) hoareRecord(H);
     LX.mock.tasks.forEach(t => { if (Object.entries(S.v).some(([k, v]) => k.startsWith(t.id + ':') && String(v).trim())) stRecordTask(t, S.r[t.id]); });
+    if (Object.keys(MOCK.kh.va).length || Object.keys(MOCK.kh.vb).length) [...kha, ...khb].forEach(x => stRecord('oo-design', x.ok, x.tip));
   } catch (e) {}
-  const max = mkMax(), P = Object.values(pts).reduce((a, b) => a + b, 0), M = Object.values(max).reduce((a, b) => a + b, 0);
-  MOCK.res = { gres, hoare: H, pts, max, P, M };
+  const max = mkMax();
+  const sp = Object.fromEntries(MK_PARTS.map(([p, , w]) => [p, p === 'kh' ? pts.kh : mkHalf(max[p] ? pts[p] / max[p] * w : 0)]));
+  const P = Object.values(sp).reduce((a, b) => a + b, 0), M = MK_PARTS.reduce((a, x) => a + x[2], 0);
+  MOCK.res = { gres, hoare: H, pts, max, sp, P, M, kha, khb, khA, khB };
   MOCK.phase = 'done'; mkSave(); renderMock(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 function mkGenHTML(i, done) {
@@ -9178,39 +9279,49 @@ function mkGenHTML(i, done) {
   const fb = done ? `<div class="fb ${r.ok ? 'ok' : 'bad'}"><span class="lab">${r.ok ? esc(dt('right')) : r.empty ? esc(mkt('unanswered')) : esc(dt('wrong'))}</span>${dgBox(r.tip)}${G.solution()}</div>` : '';
   return `<div class="mk-q">${G.body()}${input}${fb}</div>`;
 }
-function mkTaskHead(no, pts, mark) { return `<header class="mk-th"><span class="xt-n">${esc(mkt('task', { n: no }))}</span>${mark || ''}<span class="mk-pts">${pts === 1 ? esc(mkt('pt1')) : esc(mkt('pts', { n: pts }))}</span></header>`; }
+const MK_ABC = 'abcdefghij';
+function mkTaskHead(k, pts, mark) { return `<header class="mk-th"><span class="xt-n">${MK_ABC[k]})</span>${mark || ''}<span class="mk-pts">${pts === 1 ? esc(mkt('pt1')) : esc(mkt('pts', { n: mkFmt(pts) }))}</span></header>`; }
+function mkBadge(p, t) { return `<span class="lxbadge ${p >= t ? 'full' : p > 0 ? 'part' : 'zero'}">${mkFmt(p)} / ${mkFmt(t)}</span>`; }
+function mkKhHTML(done) {
+  const R = MOCK.res, I = mkKhI(), sc = khSc(I.sc), da = khDef('k2'), db = khDef('k4');
+  const sa = { vals: MOCK.kh.va, res: done ? R.kha : null, nm: 'mk' }, sb = { vals: MOCK.kh.vb, res: done ? R.khb : null };
+  const a = `<article class="mk-task">${mkTaskHead(0, MK_KH.a, done ? mkBadge(R.khA, MK_KH.a) : '')}<h3>${esc(mkt('kh_a'))}</h3>${da.body(I, sa)}<div class="mk-kh" data-mkkh="a">${khFormHTML(da, I, sa)}</div>${done ? `<div class="tex-sol"><span class="lab">${esc(mkt('model'))}</span>${khSVG(khModel(sc))}</div>` : ''}</article>`;
+  const bBody = db.body(I, sb).replace(/<details class="kh-det">[\s\S]*?<\/details>/, '');
+  const b = `<article class="mk-task">${mkTaskHead(1, MK_KH.b, done ? mkBadge(R.khB, MK_KH.b) : '')}<h3>${esc(mkt('kh_b'))}</h3><div class="mk-kh" data-mkkh="b">${bBody}</div>${done ? `${khClozeFb(db, sb)}<div class="tex-sol"><span class="lab">${esc(mkt('model'))}</span>${db.sol(I).html}</div>` : ''}</article>`;
+  return a + b;
+}
 function renderMock() {
   const root = document.getElementById('mock'); if (!root) return;
-  if (MOCK.phase !== 'start' && (!MOCK.gens || !exById(MOCK.hoare))) MOCK.phase = 'start';
+  if (MOCK.phase !== 'start' && (!MOCK.gens || !exById(MOCK.hoare) || !MOCK.kh || !khSc(MOCK.kh.sc))) MOCK.phase = 'start';
   if (MOCK.phase === 'run' && MOCK.ends && Date.now() > MOCK.ends) { MOCK.timeup = true; mkSetupLX(); mkSubmit(); return; }
+  const tasksDe = lang === 'de' ? 'Klausuraufgaben' : 'exam tasks';
   if (MOCK.phase === 'start') {
-    const est = 90;
+    const what = {
+      ana: `${dt('t_java')} (2) + 2 ${tasksDe}`, hoare: mkt('hoare_prog'), kh: `${mkt('kh_a')} + ${mkt('kh_b')}`,
+      prog: `${dt('t_jtree')} (2) + 2 ${tasksDe}`, haskell: `${dt('t_htype')} (2) + 2 ${tasksDe}`, prolog: `${dt('t_unify')} (2) + 2 ${tasksDe}` };
     root.innerHTML = `<div class="mk-start">
-      <div class="mk-compose"><h2>${esc(mkt('compose'))}</h2><ol>
-        <li><b>Hoare-Kalkül</b> · ${esc(mkt('hoare_prog'))} + ${esc(dt('t_hwp'))} + ${esc(dt('t_hinv'))}</li>
-        <li><b>Java</b> · ${esc(dt('t_java'))} + 2 ${esc(lang === 'de' ? 'Klausuraufgaben' : 'exam tasks')}</li>
-        <li><b>Haskell</b> · ${esc(dt('t_htype'))} + 2 ${esc(lang === 'de' ? 'Klausuraufgaben' : 'exam tasks')}</li>
-        <li><b>Prolog</b> · ${esc(dt('t_unify'))} + ${esc(lang === 'de' ? 'Anfragen oder Unifikation und ein Prädikat zum Schreiben' : 'queries or unification and a predicate to write')}</li></ol></div>
-      <label class="kcheck"><input type="checkbox" data-mtimed="1" ${MOCK.timed ? 'checked' : ''}> ${esc(mkt('timed', { m: '60–120' }))}</label>
+      <div class="mk-compose"><h2>${esc(mkt('compose'))}</h2><ol>${MK_PARTS.map(([p, n, w, sk]) => `<li>${skHTML(sk)} <b>${esc(mkN(n))}</b> · ${esc(mkt('pts_h', { n: w }))} · ${esc(what[p])}</li>`).join('')}</ol>
+      <p class="small muted">${esc(mkt('weights'))}</p></div>
+      <label class="kcheck"><input type="checkbox" data-mtimed="1" ${MOCK.timed ? 'checked' : ''}> ${esc(mkt('timed', { m: 120 }))}</label>
       <p class="small muted">${esc(mkt('rules'))}</p>
       <div class="row"><button type="button" class="btn primary" data-mact="start">${esc(mkt('start'))}</button></div></div>`;
     return;
   }
   const done = MOCK.phase === 'done', R = MOCK.res, max = mkMax();
-  let no = 0, html = '';
-  MK_PARTS.forEach(([p, name], pi) => {
-    let body = '';
+  let html = '';
+  MK_PARTS.forEach(([p, name, w, sk], pi) => {
+    let body = '', k = 0;
     if (p === 'hoare') {
-      no++;
       const ex = exById(MOCK.hoare), H = done ? R.hoare : null;
-      body += `<article class="mk-task">${mkTaskHead(no, kTotal(ex), done ? `<span class="lxbadge ${H.pts === H.total ? 'full' : H.pts ? 'part' : 'zero'}">${H.pts} / ${H.total}</span>` : '')}<h3>${esc(mkt('hoare_prog'))}: ${esc(L(ex.title))}</h3>${syntaxHTML(ex)}<div class="kpaper mk-kp">${hoarePaperHTML(ex, MOCK.hv, done, H)}</div></article>`;
+      body += `<article class="mk-task">${mkTaskHead(k++, kTotal(ex), done ? mkBadge(H.pts, H.total) : '')}<h3>${esc(mkt('hoare_prog'))}: ${esc(L(ex.title))}</h3>${syntaxHTML(ex)}<div class="kpaper mk-kp">${hoarePaperHTML(ex, MOCK.hv, done, H)}</div></article>`;
     }
-    MOCK.gens.forEach((x, i) => { if (x.part !== p) return; no++; const r = done ? R.gres[i] : null;
-      body += `<article class="mk-task">${mkTaskHead(no, 1, done ? `<span class="lxbadge ${r.ok ? 'full' : 'zero'}">${r.ok ? 1 : 0} / 1</span>` : '')}<h3>${esc(dt('t_' + x.g))}</h3>${mkGenHTML(i, done)}</article>`; });
-    LX.mock.tasks.forEach((t, k) => { if (mkPartOf(t.id) !== p) return; no++;
-      body += taskHTML('mock', t, no - 1).replace(/(id|for|name)="(xt|lx)-/g, '$1="mk$2-'); });
-    const pp = done ? `${R.pts[p]} / ${max[p]}` : mkt('pts', { n: max[p] });
-    html += `<section class="mk-part" id="mk-part-${p}"><h2><span>${esc(mkt('part', { n: pi + 1 }))}</span> ${skHTML(p)}${esc(name)}<em>${esc(pp)}</em></h2>${body}</section>`;
+    if (p === 'kh') body += mkKhHTML(done);
+    MOCK.gens.forEach((x, i) => { if (x.part !== p) return; const r = done ? R.gres[i] : null;
+      body += `<article class="mk-task">${mkTaskHead(k++, 1, done ? mkBadge(r.ok ? 1 : 0, 1) : '')}<h3>${esc(dt('t_' + x.g))}</h3>${mkGenHTML(i, done)}</article>`; });
+    LX.mock.tasks.forEach(t => { if (mkPartOf(t.id) !== p) return; const kk = k++;
+      body += taskHTML('mock', t, kk).replace(/(id|for|name)="(xt|lx)-/g, '$1="mk$2-').replace(/<span class="xt-n">[^<]*<\/span>/, `<span class="xt-n">${MK_ABC[kk]})</span>`); });
+    const pp = done ? `${mkFmt(R.sp[p])} / ${w}` : mkt('pts_h', { n: w });
+    html += `<section class="mk-part" id="mk-part-${p}"><h2><span>${esc(mkt('exam_task', { n: pi + 1 }))}</span> ${skHTML(sk)}${esc(mkN(name))}<em>${esc(pp)}</em></h2>${body}</section>`;
   });
   let head;
   if (done) {
@@ -9219,30 +9330,49 @@ function renderMock() {
     R.gres.forEach(r => r.tip && tips.push(r.tip));
     if (R.hoare.invTip) tips.push(R.hoare.invTip); if (R.hoare.varTip) tips.push(R.hoare.varTip);
     LX.mock.tasks.forEach(t => { const r = ST.LX.mock.r[t.id]; if (!r) return; if (r.tip) tips.push(r.tip); (r.items || []).forEach(it => it.tip && tips.push(it.tip)); });
-    const seen = new Set(), uniq = tips.filter(tp => { const k = stTipKey(tp); if (seen.has(k)) return false; seen.add(k); return true; });
+    [...(R.kha || []), ...(R.khb || [])].forEach(x => x.tip && tips.push(x.tip));
+    const seen = new Set(), uniq = tips.filter(tp => { const kk = stTipKey(tp); if (seen.has(kk)) return false; seen.add(kk); return true; });
     head = `<div class="mk-result">
       ${MOCK.timeup ? `<div class="fb info">${esc(mkt('timeup'))}</div>` : ''}
       <div class="mk-res-top"><div><span class="mk-gl">${esc(mkt('grade'))}</span><b class="mk-grade ${ok ? 'ok' : 'bad'}">${g}</b><span class="mk-pass ${ok ? 'ok' : 'bad'}">${esc(mkt(ok ? 'passed' : 'failed'))}</span></div>
-        <div class="mk-res-sc"><b>${esc(mkt('score', { p: R.P, t: R.M, q: Math.round(q * 100) }))}</b><span class="small muted">${esc(mkt('grade_note'))}</span></div></div>
-      <div class="mk-bars">${MK_PARTS.map(([p, name]) => `<div class="mk-bar"><span>${esc(name)}</span><i><b style="width:${max[p] ? Math.round(R.pts[p] / max[p] * 100) : 0}%"></b></i><em>${R.pts[p]} / ${max[p]}</em></div>`).join('')}</div>
-      <div class="mk-errs"><h3>${esc(mkt('errs'))}</h3>${uniq.length ? uniq.map(dgBox).join('') : `<p class="muted">${esc(mkt('errs_none'))}</p>`}</div>
+        <div class="mk-res-sc"><b>${esc(mkt('score', { p: mkFmt(R.P), t: R.M, q: Math.round(q * 100) }))}</b><span class="small muted">${esc(mkt('grade_note'))}</span></div></div>
+      <div class="mk-bars">${MK_PARTS.map(([p, name, w], i) => `<div class="mk-bar"><span>${i + 1} · ${esc(mkN(name))}</span><i><b style="width:${Math.round(R.sp[p] / w * 100)}%"></b></i><em>${mkFmt(R.sp[p])} / ${w}</em></div>`).join('')}</div>
+      <div class="mk-errs"><h3>${esc(mkt('errs'))}</h3>${uniq.length ? uniq.slice(0, 12).map(dgBox).join('') : `<p class="muted">${esc(mkt('errs_none'))}</p>`}</div>
       <div class="row"><button type="button" class="btn primary" data-mact="new">${esc(mkt('new'))}</button><a class="btn" href="#progress">${esc(mkt('weak'))}</a></div></div>
       <h2 class="mk-review">${esc(mkt('review'))}</h2>`;
   } else {
-    head = `<div class="mk-bar-top"><span class="badge">${esc(mkt('pts', { n: Object.values(max).reduce((a, b) => a + b, 0) }))}</span>${MOCK.ends ? `<span class="kclock"><span id="mk-clock">–</span> ${esc(mkt('left'))}</span>` : ''}
-      <span class="mk-jump">${MK_PARTS.map(([p, n], i) => `<a href="#mock" data-mjump="${p}">${skHTML(p)}${i + 1} · ${esc(n)}</a>`).join('')}</span>
+    head = `<div class="mk-bar-top"><span class="badge">${esc(mkt('pts', { n: MK_PARTS.reduce((a, x) => a + x[2], 0) }))}</span>${MOCK.ends ? `<span class="kclock"><span id="mk-clock">–</span> ${esc(mkt('left'))}</span>` : ''}
+      <span class="mk-jump">${MK_PARTS.map(([p, n, w, sk], i) => `<a href="#mock" data-mjump="${p}" title="${esc(mkN(n))}">${skHTML(sk)}${i + 1}<span class="mk-jn"> · ${esc(mkN(n))}</span></a>`).join('')}</span>
       <button type="button" class="btn primary" data-mact="submit">${esc(mkt('submit'))}</button></div>
       ${mkConfirm ? `<div class="fb info mk-confirm">${esc(mkt('submit_q'))} <span class="row"><button type="button" class="btn primary" data-mact="confirm">${esc(mkt('confirm'))}</button><button type="button" class="btn" data-mact="cancel">${esc(mkt('cancel'))}</button></span></div>` : ''}`;
   }
   root.innerHTML = `<div class="mk ${done ? 'mk-done' : 'mk-run'}">${head}${html}${done ? '' : `<div class="row mk-end"><button type="button" class="btn primary" data-mact="submit">${esc(mkt('submit'))}</button></div>`}</div>`;
-  if (done) root.querySelectorAll('input, textarea, select').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
+  if (done) root.querySelectorAll('input, textarea, select, .kh-chip').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
   else mkArm();
+}
+/* class hierarchy inside the practice exam: same form as on the page, no feedback before handing in */
+function mkKhEvent(e) {
+  const box = e.target.closest('[data-mkkh]'); if (!box || MOCK.phase !== 'run') return false;
+  const t = e.target, va = MOCK.kh.va;
+  if (box.dataset.mkkh === 'b') { const g = t.closest('[data-xf]'); if (!g || e.type === 'click') return !!g; MOCK.kh.vb[g.dataset.xf] = g.value; mkSave(); return true; }
+  const ub = t.closest('[data-khu]');
+  if (ub && e.type === 'click') { const U = va.u || (va.u = {}), n = ub.dataset.khu, p = ub.dataset.p, a = U[n] || (U[n] = []), i = a.indexOf(p); if (i >= 0) a.splice(i, 1); else a.push(p); ub.setAttribute('aria-pressed', String(i < 0)); }
+  else if (e.type === 'click') return false;
+  else if (t.dataset.khk) (va.k = va.k || {})[t.dataset.khk] = t.value;
+  else if (t.dataset.kha !== undefined) (va.a = va.a || {})[t.dataset.kha] = t.value;
+  else if (t.dataset.khm !== undefined) (va.m = va.m || {})[t.dataset.khm] = t.value;
+  else if (t.dataset.khv) va.vis = t.dataset.khv;
+  else return false;
+  mkSave();
+  const live = box.querySelector('[data-khlive]'); if (live) live.innerHTML = khLiveHTML(khSc(MOCK.kh.sc), va);
+  return true;
 }
 function initMock() {
   const root = document.getElementById('mock'); if (!root) return;
   root.addEventListener('click', e => {
+    if (mkKhEvent(e)) return;
     const o = e.target.closest('[data-mopt]');
-    if (o) { const [i, k] = o.dataset.mopt.split(':'); MOCK.gv[i] = { a: k }; mkSave(); root.querySelectorAll(`[data-mopt^="${i}:"]`).forEach(b => { const on = b.dataset.mopt === o.dataset.mopt; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); return; }
+    if (o) { if (MOCK.phase !== 'run') return; const [i, k] = o.dataset.mopt.split(':'); MOCK.gv[i] = { a: k }; mkSave(); root.querySelectorAll(`[data-mopt^="${i}:"]`).forEach(b => { const on = b.dataset.mopt === o.dataset.mopt; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); return; }
     const j = e.target.closest('[data-mjump]'); if (j) { e.preventDefault(); const el = document.getElementById('mk-part-' + j.dataset.mjump); if (el) el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); return; }
     const b = e.target.closest('[data-mact]');
     if (b) {
@@ -9251,12 +9381,13 @@ function initMock() {
       else if (a === 'submit') { mkConfirm = true; renderMock(); const c = root.querySelector('.mk-confirm'); if (c) { c.scrollIntoView({ block: 'center' }); const cb = c.querySelector('[data-mact="confirm"]'); if (cb) cb.focus({ preventScroll: true }); } }
       else if (a === 'confirm') mkSubmit();
       else if (a === 'cancel') { mkConfirm = false; renderMock(); }
-      else if (a === 'new') { MOCK = { v: 1, phase: 'start', timed: MOCK.timed }; mkSave(); renderMock(); window.scrollTo(0, 0); }
+      else if (a === 'new') { MOCK = { v: 2, phase: 'start', timed: MOCK.timed }; mkSave(); renderMock(); window.scrollTo(0, 0); }
       return;
     }
   });
-  root.addEventListener('change', e => { const tm = e.target.closest('[data-mtimed]'); if (tm) { MOCK.timed = tm.checked; mkSave(); } });
+  root.addEventListener('change', e => { if (mkKhEvent(e)) return; const tm = e.target.closest('[data-mtimed]'); if (tm) { MOCK.timed = tm.checked; mkSave(); } });
   const onInput = e => {
+    if (e.target.closest('[data-mkkh]')) return;
     const g = e.target.closest('[data-mg]'); if (g) { const i = g.dataset.mg; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { a: g.value }); mkSave(); return; }
     const n = e.target.closest('[data-mgn]'); if (n) { const i = n.dataset.mgn; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { n: n.checked ? '1' : '' }); const inp = root.querySelector(`[data-mg="${i}"]`); if (inp) inp.disabled = n.checked; mkSave(); return; }
     if (MOCK.phase !== 'run') return;
@@ -11811,7 +11942,7 @@ function khFormHTML(def, I, s) {
   const mem = sc.attrs.map(([t, a], i) => { const r = R('a:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(t)} ${esc(a)}</span><select data-kha="${i}" aria-label="${esc(a)}: ${esc(kt('where'))}">${opt((V.a || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('')
     + sc.meths.map(([sg], i) => { const r = R('m:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(sg)}</span><select data-khm="${i}" aria-label="${esc(sg)}: ${esc(kt('where'))}">${opt((V.m || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('');
   const rv = R('vis');
-  const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
+  const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis-${s.nm || def.id}" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
   return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
 }
 function khLiveHTML(sc, V) {

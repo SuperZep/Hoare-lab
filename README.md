@@ -16,6 +16,8 @@ Aufbau: **Erstes Jahr** (Startseite) → **Programmierung** (Modulübersicht) �
 - **Hoare-Kalkül:** Motivation, Geschichte, die sieben Regeln, Rückwärts-Rechner für die Zuweisungsregel, Invarianten-Tracer, Terminierung, Spickzettel.
 - **Übungen (11):** geführte Aufgaben mit gegebener oder selbst zu findender Schleifeninvariante, dazu if/else und Arrays. Ein Prüfer testet Invarianten automatisch und zeigt Gegenbeispiele.
 - **Klausur:** Übersicht mit vier Trainings: Hoare-Simulation (Zeitlimit, Punkte) sowie Klausur-Training für Java, Haskell und Prolog. Prolog-Programmieraufgaben testet ein eingebautes Mini-Prolog, Haskell-Typen werden bis auf Umbenennung der Typvariablen verglichen.
+- **Probeklausur:** aufgebaut wie die echte Klausur, mit sechs Aufgaben und 120 Punkten (Programmanalyse 15, Hoare-Kalkül 15, Klassenhierarchie 19, Programmierung in Java 33, Haskell 20, Prolog 18, wie in der Klausur vom 18.02.2019). Die Teilaufgaben werden auf die Punkte der Aufgabe umgerechnet; die Klassenhierarchie hat Teil a (Entwurf mit live gezeichnetem Diagramm) und Teil b (Methode) zum selben Szenario. Zeitlimit 120 Minuten. Die Version zum Ausdrucken hat dieselben sechs Aufgaben, mehrere Zusammenstellungen und Lösungen mit Musterdiagramm.
+- **Wochenplan:** Orientierungsplan Woche für Woche. Jede und jeder kann einstellen, bei welcher Woche die Vorlesung gerade ist (nur auf dem eigenen Gerät, geht mit dem Übertragungscode mit); Wochenplan, „Diese Woche“ und die Themen in Täglich verschieben sich dann, Weihnachtspause und Klausurphase bleiben fest.
 
 ## Aufbau / Structure
 
