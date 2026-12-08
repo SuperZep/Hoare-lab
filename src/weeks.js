@@ -181,7 +181,7 @@ function wSetPos(n) {
   const t = dToday(), plan = wPlanAt(dNum(t));
   WPOS = Number.isInteger(n) ? { n, at: t } : null;
   if (WPOS && plan >= 0 && WEEKS[plan].n === n) WPOS = null;
-  wpSave();
+  wpSave(); gcEvent(WPOS ? 'woche-angepasst' : 'woche-wie-plan');
   try { renderWeeks(); renderThisWeek(); renderCalDlg(); if (typeof dFilterSession === 'function' && DS && DS.sess && dFilterSession(DS.sess)) dSave(); if (ST.view === 'daily') renderDaily(); } catch (e) {}
 }
 const wSym = w => w.pause ? '❄' : w.rev ? '↻' : '★';

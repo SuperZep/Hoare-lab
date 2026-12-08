@@ -38,8 +38,8 @@ function mkCompose() {
   const lxp = {};
   const add = (ids, p) => ids.forEach(id => { lxp[id] = p; });
   add(pickN(['j1', 'j2', 'j3', 'j4', 'j7'], 2), 'ana');
-  add([...pickN(['j5', 'j6'], 1), 'j8'], 'prog');
-  add([...pickN(['h3', 'h4', 'h5'], 1), 'h6'], 'haskell');
+  add(['j9', ...pickN(['j10', 'j11'], 1), 'j8'], 'prog');
+  add([...pickN(['h3', 'h4', 'h5'], 1), ...pickN(['h7', 'h8', 'h9'], 1), 'h6'], 'haskell');
   add([...pickN(['p2', 'p3'], 1), ...pickN(['p4', 'p5', 'p6'], 1)], 'prolog');
   const sc = KH_POOL[Math.floor(r() * KH_POOL.length)];
   const kh = { sc: sc.id, o: sc.b.gaps.map(g => dShuffle([g[0], ...g.slice(1).map(x => x[0])], r)), va: {}, vb: {} };
@@ -65,7 +65,7 @@ function mkStart() {
   Object.assign(MOCK, { v: 2, phase: 'run', created: Date.now(), hoare: c.hoare, gens: c.gens, lx: c.lx, lxp: c.lxp, kh: c.kh, hv: {}, gv: {}, lxv: {}, lxr: {}, res: null, timeup: false });
   MOCK.minutes = 120;
   MOCK.ends = MOCK.timed ? Date.now() + MOCK.minutes * 60000 : 0;
-  mkSave(); mkSetupLX(); renderMock(); window.scrollTo(0, 0); mkArm();
+  mkSave(); mkSetupLX(); renderMock(); window.scrollTo(0, 0); mkArm(); gcEvent('probeklausur-begonnen');
 }
 function mkArm() {
   clearInterval(mkTimer); mkTimer = null;
@@ -100,7 +100,7 @@ function mkSubmit() {
   const sp = Object.fromEntries(MK_PARTS.map(([p, , w]) => [p, p === 'kh' ? pts.kh : mkHalf(max[p] ? pts[p] / max[p] * w : 0)]));
   const P = Object.values(sp).reduce((a, b) => a + b, 0), M = MK_PARTS.reduce((a, x) => a + x[2], 0);
   MOCK.res = { gres, hoare: H, pts, max, sp, P, M, kha, khb, khA, khB };
-  MOCK.phase = 'done'; mkSave(); renderMock(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  MOCK.phase = 'done'; mkSave(); gcEvent(MOCK.timeup ? 'probeklausur-zeit-abgelaufen' : 'probeklausur-abgegeben'); renderMock(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 function mkGenHTML(i, done) {
   const x = MOCK.gens[i], G = dItem(x), v = MOCK.gv[i] || {}, r = done ? MOCK.res.gres[i] : null;
@@ -132,7 +132,7 @@ function renderMock() {
   if (MOCK.phase === 'start') {
     const what = {
       ana: `${dt('t_java')} (2) + 2 ${tasksDe}`, hoare: mkt('hoare_prog'), kh: `${mkt('kh_a')} + ${mkt('kh_b')}`,
-      prog: `${dt('t_jtree')} (2) + 2 ${tasksDe}`, haskell: `${dt('t_htype')} (2) + 2 ${tasksDe}`, prolog: `${dt('t_unify')} (2) + 2 ${tasksDe}` };
+      prog: `${dt('t_jtree')} (2) + 3 ${tasksDe}`, haskell: `${dt('t_htype')} (2) + 3 ${tasksDe}`, prolog: `${dt('t_unify')} (2) + 2 ${tasksDe}` };
     root.innerHTML = `<div class="mk-start">
       <div class="mk-compose"><h2>${esc(mkt('compose'))}</h2><ol>${MK_PARTS.map(([p, n, w, sk]) => `<li>${skHTML(sk)} <b>${esc(mkN(n))}</b> · ${esc(mkt('pts_h', { n: w }))} · ${esc(what[p])}</li>`).join('')}</ol>
       <p class="small muted">${esc(mkt('weights'))}</p></div>
@@ -181,7 +181,7 @@ function renderMock() {
       ${mkConfirm ? `<div class="fb info mk-confirm">${esc(mkt('submit_q'))} <span class="row"><button type="button" class="btn primary" data-mact="confirm">${esc(mkt('confirm'))}</button><button type="button" class="btn" data-mact="cancel">${esc(mkt('cancel'))}</button></span></div>` : ''}`;
   }
   root.innerHTML = `<div class="mk ${done ? 'mk-done' : 'mk-run'}">${head}${html}${done ? '' : `<div class="row mk-end"><button type="button" class="btn primary" data-mact="submit">${esc(mkt('submit'))}</button></div>`}</div>`;
-  if (done) root.querySelectorAll('input, textarea, select, .kh-chip').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
+  if (done) root.querySelectorAll('input, textarea, select, .kh-chip, .lxpar-btn').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
   else mkArm();
 }
 /* class hierarchy inside the practice exam: same form as on the page, no feedback before handing in */
@@ -192,6 +192,7 @@ function mkKhEvent(e) {
   const ub = t.closest('[data-khu]');
   if (ub && e.type === 'click') { const U = va.u || (va.u = {}), n = ub.dataset.khu, p = ub.dataset.p, a = U[n] || (U[n] = []), i = a.indexOf(p); if (i >= 0) a.splice(i, 1); else a.push(p); ub.setAttribute('aria-pressed', String(i < 0)); }
   else if (e.type === 'click') return false;
+  else if (t.dataset.khnm) { (va.nm = va.nm || {})[t.dataset.khnm] = t.value; t.classList.toggle('bad', !!t.value.trim() && !khNameOk(t.value)); mkSave(); const live = box.querySelector('[data-khlive]'); if (live) live.innerHTML = khLiveHTML(khSc(MOCK.kh.sc), va); if (e.type === 'change') renderMock(); return true; }
   else if (t.dataset.khk) (va.k = va.k || {})[t.dataset.khk] = t.value;
   else if (t.dataset.kha !== undefined) (va.a = va.a || {})[t.dataset.kha] = t.value;
   else if (t.dataset.khm !== undefined) (va.m = va.m || {})[t.dataset.khm] = t.value;
@@ -221,6 +222,7 @@ function initMock() {
   });
   root.addEventListener('change', e => { if (mkKhEvent(e)) return; const tm = e.target.closest('[data-mtimed]'); if (tm) { MOCK.timed = tm.checked; mkSave(); } });
   const onInput = e => {
+    if (e.type === 'input' && e.target.closest('[data-khnm]')) { mkKhEvent(e); return; }
     if (e.target.closest('[data-mkkh]')) return;
     const g = e.target.closest('[data-mg]'); if (g) { const i = g.dataset.mg; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { a: g.value }); mkSave(); return; }
     const n = e.target.closest('[data-mgn]'); if (n) { const i = n.dataset.mgn; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { n: n.checked ? '1' : '' }); const inp = root.querySelector(`[data-mg="${i}"]`); if (inp) inp.disabled = n.checked; mkSave(); return; }

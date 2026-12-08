@@ -707,6 +707,7 @@ function setLang(l) {
   if (ST.view === 'prolog') renderSLD();
   if (ST.view === 'trees') renderTrees();
   if (ST.view === 'classes') renderClasses();
+  renderProfiles();
   if (ST.view === 'homework') renderHW();
   if (ST.view === 'haskell') renderHS();
   if (ST.view === 'print') renderPrint();
@@ -736,6 +737,7 @@ function start(data) {
   initSLD();
   initTrees();
   initClasses();
+  initProfiles();
   initNewMarks();
   initHW();
   initHS();

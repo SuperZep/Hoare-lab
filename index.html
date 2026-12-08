@@ -586,6 +586,7 @@ body.touring{overflow:hidden}
 .pr-task{padding:14px 0 16px;border-top:1px solid #ccc}
 .pr-code{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;padding:8px 10px;margin:6px 0 10px;white-space:pre-wrap;color:#111}
 .pr-blank{display:grid;gap:0;margin:6px 0}
+.pr-par{margin:6px 0;padding-left:2em;display:grid;gap:2px;overflow-x:auto;max-width:100%}.pr-gapopts li{overflow-wrap:anywhere}.pr-par .mono{white-space:pre;font-size:12.5px}.pr-gapopts{margin:6px 0;padding-left:1.2em;display:grid;gap:4px;list-style:none}.pr-gapopts .box{display:inline-block;width:11px;height:11px;border:1px solid #333;margin:0 4px 0 10px;vertical-align:-1px}.pr-gapopts .mono{font-size:12.5px}
 .pr-box{height:125mm;max-height:70vh;border:1px solid #999;border-radius:4px;margin:8px 0}
 .pr-ah{font-family:var(--display);font-size:19px;margin:22px 0 0;padding-top:10px;border-top:2px solid #333;display:flex;gap:12px;align-items:baseline}.pr-ah em{margin-left:auto;font-style:normal;font-size:14px}
 .pr-aufgabe>.pr-task:first-of-type{border-top:0}.pr-kh-text{margin:6px 0 10px;padding-left:1.2em;display:grid;gap:3px}
@@ -686,6 +687,24 @@ body.touring{overflow:hidden}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
 .dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}.dl-topic.t-khs,.dl-topic.t-khh{--tc:var(--c-classes)}
+.pf{max-width:980px;margin:0 0 16px;padding:10px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}.pf summary{cursor:pointer;font-family:var(--display);font-weight:600}.pf p{margin:8px 0}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:10px 0}.pf-row .f{display:grid;gap:4px;min-width:min(260px,100%)}.pf-row input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}.pf-del{color:var(--muted);margin-right:6px}
+.pf-badge{margin:0 0 10px;color:var(--muted)}
+.lxpar{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px;counter-reset:pl}
+.lxpar-r{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 34px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);position:relative;min-width:0}
+.lxpar-r::before{counter-increment:pl;content:counter(pl);position:absolute;left:9px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lxpar-r code{flex:1;white-space:pre;overflow-x:auto;font-size:14px;background:none;padding:0}
+.lxpar-r.out{opacity:.55;border-style:dashed}.lxpar-r.out code{text-decoration:line-through}
+.lxpar-r.yes{border-color:var(--ok)}.lxpar-r.no{border-color:var(--bad);background:var(--bad-soft)}
+.lxpar-b{display:flex;gap:4px;align-items:center;flex:none}
+.lxpar-btn{width:34px;height:34px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer}
+.lxpar-btn:disabled{opacity:.35;cursor:default}
+@media (pointer:coarse){.lxpar-btn{width:42px;height:42px}}
+@media (max-width:560px){.lxpar-r{flex-wrap:wrap}.lxpar-r code{flex-basis:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.lxpar-b{margin-left:auto}.lxpar-b .kcheck{font-size:13px}}
+.lxgaps{line-height:2.2;white-space:pre;overflow-x:auto}
+.lxgaps select{font-family:var(--mono);font-size:13px;padding:2px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.lxgap{border-radius:7px;padding:1px}.lxgap.yes{box-shadow:0 0 0 2px var(--ok)}.lxgap.no{box-shadow:0 0 0 2px var(--bad)}
+.lxgapfb{display:grid;gap:10px}
 .wk-pos{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);max-width:980px}.wk-pos p{flex-basis:100%;margin:0}
 .wk-pos-l{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--display);font-size:15px}.wk-pos select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%}
 .wk-pos-own{font-family:var(--display);font-size:14px;color:var(--warn)}#prog-thisweek .wk-pos{margin-top:8px}
@@ -1065,7 +1084,7 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .kh-form{display:grid;gap:8px;min-width:0}
 .kh-row{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
 .kh-rh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.kh-rh b{min-width:9ch}
+.kh-rh b{min-width:9ch}.kh-nm{font-size:15px;font-weight:600;width:16ch;max-width:100%;padding:5px 8px;border:1px solid transparent;border-bottom-color:var(--rule);border-radius:6px;background:transparent;color:var(--ink)}.kh-nm:hover,.kh-nm:focus{border-color:var(--rule);background:var(--surface)}.kh-nm.bad{border-color:var(--bad)}
 .kh-up{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .kh-chip{font-size:13px;padding:4px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
 .kh-chip[aria-pressed="true"]{background:var(--c-classes);border-color:var(--c-classes);color:#fff}
@@ -2676,8 +2695,8 @@ Oma = renate.</pre>
     <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">wie die echte Klausur · 6 Aufgaben · 120 Punkte</span><span class="en">like the real exam · 6 tasks · 120 points</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog mit den Punkten der echten Klausur, jedes Mal neu zusammengestellt. Am Ende Punkte pro Aufgabe, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog with the points of the real exam, put together anew every time. At the end: points per task, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
-      <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
-      <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 18 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">6 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Funktionen auf Bäumen.</span><span class="en">6 tasks: determining types, evaluation, pattern matching, lazy evaluation, functions on trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 40 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">11 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, Programmieren mit Listen und Arrays (Zeilen ordnen, Lücken füllen, eine Methode schreiben).</span><span class="en">11 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, programming with lists and arrays (ordering lines, filling gaps, writing a method).</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 34 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">9 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Programmieren mit Rekursion, foldr und Bäumen.</span><span class="en">9 tasks: determining types, evaluation, pattern matching, lazy evaluation, programming with recursion, foldr and trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
       <a class="part-card s s-prolog" href="#exam-prolog"><span class="pn">IV · 23 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">6 Aufgaben: Unifikation, Anfragen mit Backtracking, drei Prädikate programmieren, dazu eine Prolog-Spielwiese.</span><span class="en">6 tasks: unification, queries with backtracking, programming three predicates, plus a Prolog playground.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
     </div></div>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i><i class="sk t s-classes"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
@@ -2724,7 +2743,7 @@ Oma = renate.</pre>
 <footer>
   <div id="install-box" class="install-box"></div>
   <p><span class="de">Unabhängige Lernhilfe für Studierende im ersten Jahr. Kein offizielles Angebot der RWTH Aachen.</span><span class="en">Independent study aid for first-year students. Not an official RWTH Aachen offering.</span></p>
-  <p class="small"><span class="de">Besuche werden anonym mit <a href="https://www.goatcounter.com/">GoatCounter</a> gezählt: ohne Cookies, ohne persönliche Daten. Deine Antworten und dein Fortschritt bleiben nur in deinem Browser.</span><span class="en">Visits are counted anonymously with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. Your answers and progress stay only in your browser.</span></p>
+  <p class="small"><span class="de">Besuche werden anonym mit <a href="https://www.goatcounter.com/">GoatCounter</a> gezählt: ohne Cookies, ohne persönliche Daten. Gezählt werden die aufgerufenen Seiten und einige Aktionen, nur mit ihrem Namen (etwa „Probeklausur abgegeben“ oder „Täglich fertig“). Deine Antworten, Punkte und dein Fortschritt bleiben nur in deinem Browser.</span><span class="en">Visits are counted anonymously with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. What is counted is the pages opened and a few actions, by their name only (such as “practice exam handed in” or “Daily done”). Your answers, points and progress stay only in your browser.</span></p>
   <p><span class="de">Quellen:</span><span class="en">Sources:</span>
     <a href="https://sc.informatik.rwth-aachen.de/wp-content/uploads/2025/10/2025-WS-Erstsemestereinfuehrung-BSInf.pdf">Erstsemester-Facheinführung BSInf WS 2025/26</a> ·
     <a href="https://verify.rwth-aachen.de/">LuFG Informatik 2 (Programmierung)</a> ·
@@ -4495,6 +4514,7 @@ function setLang(l) {
   if (ST.view === 'prolog') renderSLD();
   if (ST.view === 'trees') renderTrees();
   if (ST.view === 'classes') renderClasses();
+  renderProfiles();
   if (ST.view === 'homework') renderHW();
   if (ST.view === 'haskell') renderHS();
   if (ST.view === 'print') renderPrint();
@@ -4524,6 +4544,7 @@ function start(data) {
   initSLD();
   initTrees();
   initClasses();
+  initProfiles();
   initNewMarks();
   initHW();
   initHS();
@@ -7456,8 +7477,10 @@ const ST_TOPICS = [
   ['hoare-var', { de: 'Hoare: Varianten und Terminierung', en: 'Hoare: variants and termination' }, { href: '#practice' }, '#practice'],
   ['java-trace', { de: 'Java: Programme verfolgen', en: 'Java: tracing programs' }, { gen: 'java' }, '#java'],
   ['java-oo', { de: 'Java: Referenzen, Vererbung, Binden', en: 'Java: references, inheritance, binding' }, { href: '#exam-java' }, '#java'],
+  ['java-prog', { de: 'Java: Programmieren (Listen, Arrays, Rekursion)', en: 'Java: programming (lists, arrays, recursion)' }, { href: '#exam-java' }, '#java'],
   ['hs-type', { de: 'Haskell: Typen bestimmen', en: 'Haskell: finding types' }, { gen: 'htype' }, '#haskell'],
   ['hs-eval', { de: 'Haskell: Auswerten, Muster, Lazy Evaluation', en: 'Haskell: evaluation, patterns, laziness' }, { href: '#haskell-steps' }, '#haskell'],
+  ['hs-prog', { de: 'Haskell: Programmieren (Rekursion, foldr, Bäume)', en: 'Haskell: programming (recursion, foldr, trees)' }, { href: '#exam-haskell' }, '#haskell'],
   ['pl-unify', { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, { gen: 'unify' }, '#prolog'],
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
   ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
@@ -7467,7 +7490,7 @@ const ST_TOPICS = [
 ];
 const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog', khs: 'oo-design', khh: 'oo-design' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
-  h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
+  j9: 'java-prog', j10: 'java-prog', j11: 'java-prog', h7: 'hs-prog', h8: 'hs-prog', h9: 'hs-prog', h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
 function stFresh() { return { v: 1, t: {}, e: {} }; }
 let STS = (() => { try { const j = JSON.parse(localStorage.getItem(STKEY)); if (j && j.v === 1) return Object.assign(stFresh(), j); } catch (e) {} return stFresh(); })();
 function stSave() { try { localStorage.setItem(STKEY, JSON.stringify(STS)); } catch (e) {} }
@@ -8008,7 +8031,7 @@ function dRecord(it, ok) {
   DS.stats.n++; if (ok) DS.stats.ok++;
 }
 function dComplete(S) {
-  S.done = true;
+  S.done = true; gcEvent(S.focus ? 'taeglich-fokus-fertig' : S.round ? 'taeglich-bonus-fertig' : 'taeglich-fertig');
   if (S.round === 0 && DS.last !== S.date) {
     DS.streak = DS.last && dNum(S.date) - dNum(DS.last) === 1 ? DS.streak + 1 : 1;
     DS.last = S.date; DS.best = Math.max(DS.best, DS.streak);
@@ -8072,6 +8095,7 @@ function dMerge(R) {
   dSave(); DC = { v: {}, fb: null, shown: false };
 }
 async function dApplyCode(txt, fromLink) {
+  gcEvent('fortschritt-uebertragen');
   try { dMerge(await dDecode(txt)); DSY.msg = { ok: true }; } catch (e) { DSY.msg = { ok: false }; }
   if (fromLink) { DSY.banner = DSY.msg; DSY.msg = null; DSY.open = false; renderDaily(); window.scrollTo(0, 0); return; }
   DSY.open = true; DSY.code = null; renderDaily(); dSyncRefresh();
@@ -8229,7 +8253,7 @@ function dSwapHTML(it) {
 }
 function dSwap(g) {
   const S = dSession(); if (S.done || S.res[S.idx] || !DGEN[g]) return;
-  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true };
+  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true }; gcEvent('taeglich-thema-getauscht');
   DC = { v: {}, fb: null, shown: false }; dSave(); renderDaily(); dFocusAfter('#dl-input, .dl-opt');
 }
 let DTOPEN = false;
@@ -8510,7 +8534,7 @@ function wSetPos(n) {
   const t = dToday(), plan = wPlanAt(dNum(t));
   WPOS = Number.isInteger(n) ? { n, at: t } : null;
   if (WPOS && plan >= 0 && WEEKS[plan].n === n) WPOS = null;
-  wpSave();
+  wpSave(); gcEvent(WPOS ? 'woche-angepasst' : 'woche-wie-plan');
   try { renderWeeks(); renderThisWeek(); renderCalDlg(); if (typeof dFilterSession === 'function' && DS && DS.sess && dFilterSession(DS.sess)) dSave(); if (ST.view === 'daily') renderDaily(); } catch (e) {}
 }
 const wSym = w => w.pause ? '❄' : w.rev ? '↻' : '★';
@@ -8989,12 +9013,14 @@ const XT = {
         pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Eine Probeklausur mit den sechs Aufgaben der echten Klausur (120 Punkte) zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
         pr_parts: 'Teile', pr_hoare: 'Programm für den Hoare-Kalkül', pr_sol: 'Lösungen anhängen', pr_print: 'Drucken oder als PDF speichern', pr_note: 'Tipp: Im Druckdialog „Als PDF speichern“ wählen. Kopf- und Fußzeilen des Browsers am besten ausschalten.',
         pr_head: 'Probeklausur Programmierung', pr_sub: 'Übungsklausur aus dem Hoare Lab, keine Originalklausur der RWTH', pr_name: 'Name', pr_time: 'Bearbeitungszeit: {m} Minuten', pr_pts: 'Punkte', pr_sum: 'Summe', pr_task: 'Aufgabe', pr_sols: 'Lösungen',
-        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode' },
+        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode',
+        pf_h: 'Wer übt?', pf_txt: 'Teilen sich mehrere Personen diesen Computer? Mit Profilen hat jede und jeder eigenen Fortschritt: Täglich, Statistik, Übungen, Probeklausur und Wochenplan.', pf_first: 'Wie heißt du? Dein bisheriger Fortschritt kommt in dieses Profil.', pf_name: 'Name', pf_create: 'Profil anlegen', pf_now: 'Es übt: {n}', pf_switch: 'Wechseln zu', pf_new: 'Neues Profil', pf_add: 'Anlegen und wechseln', pf_del: 'Profil {n} löschen', pf_del_q: 'Profil {n} mit allem Fortschritt löschen? Klicke zur Bestätigung noch einmal.', pf_note: 'Profile bleiben nur in diesem Browser und haben kein Passwort: Wer am Computer sitzt, kann wechseln. Für ein anderes Gerät gibt es den Übertragungscode in Täglich.', pf_exists: 'Diesen Namen gibt es schon.', pf_short: 'Profil: {n}' },
   en: { report: 'Report this task', report_t: 'Report a mistake or something unclear in this task (opens GitHub)', install: 'Install as an app', install_ios: 'On iPhone: tap Share, then “Add to Home Screen”.', installed: 'Installed as an app · works offline too', offline: 'Offline: the page is running from storage.',
         pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'A practice exam with the six tasks of the real exam (120 points) to print or save as PDF. The solutions come on separate pages at the end.',
         pr_parts: 'Parts', pr_hoare: 'Program for Hoare logic', pr_sol: 'Append solutions', pr_print: 'Print or save as PDF', pr_note: 'Tip: choose “Save as PDF” in the print dialog. It is best to switch off the browser’s headers and footers.',
         pr_head: 'Practice exam Programmierung', pr_sub: 'Practice exam from Hoare Lab, not an original RWTH exam', pr_name: 'Name', pr_time: 'Working time: {m} minutes', pr_pts: 'Points', pr_sum: 'Total', pr_task: 'Task', pr_sols: 'Solutions',
-        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method' }
+        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method',
+        pf_h: 'Who is practising?', pf_txt: 'Do several people share this computer? With profiles everyone has their own progress: Daily, statistics, exercises, practice exam and week plan.', pf_first: 'What is your name? Your progress so far goes into this profile.', pf_name: 'Name', pf_create: 'Create profile', pf_now: 'Practising: {n}', pf_switch: 'Switch to', pf_new: 'New profile', pf_add: 'Create and switch', pf_del: 'Delete profile {n}', pf_del_q: 'Delete profile {n} with all its progress? Click again to confirm.', pf_note: 'Profiles stay only in this browser and have no password: whoever sits at the computer can switch. For another device there is the transfer code in Daily.', pf_exists: 'This name already exists.', pf_short: 'Profile: {n}' }
 };
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
@@ -9027,7 +9053,7 @@ function initPWA() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   } catch (e) {}
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); XPROMPT = e; renderInstall(); });
-  addEventListener('appinstalled', () => { XPROMPT = null; renderInstall(); });
+  addEventListener('appinstalled', () => { XPROMPT = null; renderInstall(); gcEvent('app-installiert'); });
   addEventListener('online', renderInstall); addEventListener('offline', renderInstall);
   renderInstall();
 }
@@ -9061,6 +9087,8 @@ function prTask(l, t, no, pts) {
     case 'pquery': body = `<pre class="pr-code">${esc(t.program)}</pre>` + t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span>${blank(1, 'inline')}</div>`).join(''); break;
     case 'pprog': body = blank(6); break;
     case 'self': body = blank(10); break;
+    case 'parsons': { const all = lxParAll(t), ord = lxParOrder(t, ''); body = `<ol class="pr-par">${ord.map(i => `<li><span class="mono">${esc(all[i])}</span></li>`).join('')}</ol><p class="small">${esc(lang === 'de' ? 'Richtige Reihenfolge (Zeilennummern)' : 'Correct order (line numbers)')}${t.distract ? esc(lang === 'de' ? '; streichen Sie die Zeilen, die nicht dazugehören' : '; cross out the lines that do not belong') : ''}:</p>` + blank(1); break; }
+    case 'gaps': body = `<pre class="pr-code">${esc(t.code).replace(/\{(\d+)\}/g, (_, j) => `<b>[${+j + 1}]</b>`)}</pre><ol class="pr-gapopts">${t.gaps.map((g, i) => `<li>[${i + 1}] ${lxGapOpts(t, i).map(o => `<span class="box"></span><span class="mono">${esc(o)}</span>`).join(' ')}</li>`).join('')}</ol>`; break;
   }
   return `<section class="pr-task"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
 }
@@ -9073,6 +9101,8 @@ function prSol(l, t, no) {
     case 'unify': a = t.pairs.map(([x, y]) => { const r = PL.refUnifier(x, y); return `<div class="pr-f"><span class="mono">${esc(x)} ≟ ${esc(y)}</span> <b class="mono">${esc(r === null ? xt('pr_notu') : '{ ' + r + ' }')}</b></div>`; }).join(''); break;
     case 'pquery': a = t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span> <b class="mono">${esc((expectedAnswers(t.program, q) || []).join(' ; '))}</b></div>`).join(''); break;
     case 'pprog': case 'self': a = `<pre class="pr-code">${esc(t.model)}</pre>`; break;
+    case 'parsons': a = `<pre class="pr-code">${esc(t.lines.join('\n'))}</pre>`; break;
+    case 'gaps': a = `<pre class="pr-code">${esc(t.code.replace(/\{(\d+)\}/g, (_, j) => t.gaps[+j][0]))}</pre>`; break;
   }
   return `<section class="pr-task sol"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
 }
@@ -9095,7 +9125,7 @@ function prHoare(ex, no, sol, pts) {
 function prCompose() {
   const r = dRng(PR.v * 7919 + 13), pick = (arr, n) => dShuffle(arr, r).slice(0, n);
   const sc = KH_POOL[(PR.v - 1) % KH_POOL.length];
-  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
+  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j9', ...pick(['j10', 'j11'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), ...pick(['h7', 'h8', 'h9'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
 }
 function prSplit(total, raws) { const sum = raws.reduce((a, b) => a + b, 0) || 1; const out = raws.map(x => Math.max(1, Math.round(x / sum * total))); out[out.length - 1] += total - out.reduce((a, b) => a + b, 0); return out; }
 function prKh(sc, sol) {
@@ -9141,7 +9171,7 @@ function initPrint() {
     if (e.target.closest('[data-ps]')) PR.sol = e.target.checked;
     renderPrint();
   });
-  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
+  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { gcEvent('probeklausur-gedruckt'); try { window.print(); } catch (err) {} } });
 }
 
 /* ---- anonymous visit counter (GoatCounter: no cookies, no personal data) ----
@@ -9150,6 +9180,15 @@ function initPrint() {
 function gcPath() {
   const h = location.hash.slice(1), v = h.startsWith('import=') ? 'import' : (h.split(/[?&=]/)[0] || 'plan');
   return '/#' + v;
+}
+/* a few anonymous actions, counted as events: only the name of the action, never answers, scores or codes */
+const GC_Q = [];
+function gcEvent(name) {
+  try {
+    if (!/\.github\.io$/.test(location.hostname)) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'ev-' + name, title: name, event: true });
+    else if (GC_Q.length < 20) GC_Q.push(name);
+  } catch (e) {}
 }
 function initCounter() {
   if (!/\.github\.io$/.test(location.hostname)) return;
@@ -9160,9 +9199,57 @@ function initCounter() {
     const s = document.createElement('script');
     s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.dataset.goatcounter = 'https://hoare-lab.goatcounter.com/count';
-    s.onload = () => { count(); window.addEventListener('hashchange', () => setTimeout(count, 0)); };
+    s.onload = () => { count(); window.addEventListener('hashchange', () => setTimeout(count, 0)); GC_Q.splice(0).forEach(gcEvent); };
     document.head.appendChild(s);
   } catch (e) {}
+}
+
+/* ---------- local profiles ("Wer übt?"): swap the progress keys in localStorage ---------- */
+const PF_KEYS = ['hoarelab-daily', 'hoarelab-stats', 'hoarelab-trees', 'hoarelab-classes', 'hoarelab-mock', 'hoarelab-weeks', 'hoarelab-weekpos', 'hoarelab-files'];
+const PFKEY = 'hoarelab-profiles';
+let PF = (() => { try { const j = JSON.parse(localStorage.getItem(PFKEY)); if (j && Array.isArray(j.list) && typeof j.cur === 'string') return j; } catch (e) {} return { cur: '', list: [] }; })();
+let PFDEL = '';
+function pfSave() { try { localStorage.setItem(PFKEY, JSON.stringify(PF)); } catch (e) {} }
+const pfClean = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+function pfStash(name) { const b = {}; PF_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) b[k] = v; }); localStorage.setItem('hoarelab-p:' + name, JSON.stringify(b)); }
+function pfLoad(name) { let b = {}; try { b = JSON.parse(localStorage.getItem('hoarelab-p:' + name)) || {}; } catch (e) {} PF_KEYS.forEach(k => { if (k in b) localStorage.setItem(k, b[k]); else localStorage.removeItem(k); }); localStorage.removeItem('hoarelab-p:' + name); }
+function pfSwitch(name) {
+  if (!PF.list.includes(name) || name === PF.cur) return;
+  try { pfStash(PF.cur); pfLoad(name); PF.cur = name; pfSave(); gcEvent('profil-gewechselt'); location.reload(); } catch (e) {}
+}
+function pfHTML() {
+  const pending = PFDEL;
+  if (!PF.list.length) return `<details class="pf"><summary>${esc(xt('pf_h'))}</summary><p class="small">${esc(xt('pf_txt'))}</p><form class="pf-row" data-pfform="first"><label class="f"><span>${esc(xt('pf_first'))}</span><input name="n" maxlength="30" autocomplete="off" aria-label="${esc(xt('pf_name'))}"></label><button class="btn primary" type="submit">${esc(xt('pf_create'))}</button></form><p class="small muted">${esc(xt('pf_note'))}</p></details>`;
+  const others = PF.list.filter(n => n !== PF.cur);
+  return `<details class="pf" open><summary>${esc(xt('pf_now', { n: PF.cur }))}</summary>
+    ${others.length ? `<div class="pf-row"><span class="small">${esc(xt('pf_switch'))}</span>${others.map(n => `<button type="button" class="btn" data-pfgo="${esc(n)}">${esc(n)}</button><button type="button" class="linkbtn small pf-del" data-pfdel="${esc(n)}" aria-label="${esc(xt('pf_del', { n }))}">✕</button>`).join('')}</div>` : ''}
+    ${pending ? `<div class="fb info">${esc(xt('pf_del_q', { n: pending }))}</div>` : ''}
+    <form class="pf-row" data-pfform="new"><label class="f"><span>${esc(xt('pf_new'))}</span><input name="n" maxlength="30" autocomplete="off" aria-label="${esc(xt('pf_new'))}"></label><button class="btn" type="submit">${esc(xt('pf_add'))}</button></form>
+    <p class="small muted">${esc(xt('pf_note'))}</p></details>`;
+}
+function renderProfiles() {
+  ['pf-progress', 'pf-daily'].forEach(id => { const el = document.getElementById(id); if (!el) return; el.innerHTML = id === 'pf-daily' ? (PF.list.length ? `<p class="small pf-badge">${esc(xt('pf_short', { n: PF.cur }))} · <a href="#progress">${esc(xt('pf_switch'))} …</a></p>` : '') : pfHTML(); });
+}
+function initProfiles() {
+  const prog = document.getElementById('progress'), daily = document.getElementById('daily');
+  if (prog && !document.getElementById('pf-progress')) { const d = document.createElement('div'); d.id = 'pf-progress'; prog.parentNode.insertBefore(d, prog); }
+  if (daily && !document.getElementById('pf-daily')) { const d = document.createElement('div'); d.id = 'pf-daily'; daily.parentNode.insertBefore(d, daily); }
+  const box = document.getElementById('pf-progress'); if (!box) return;
+  box.addEventListener('submit', e => {
+    const f = e.target.closest('[data-pfform]'); if (!f) return; e.preventDefault();
+    const n = pfClean(f.querySelector('input').value); if (!n) return;
+    if (PF.list.includes(n)) { f.querySelector('input').setCustomValidity(xt('pf_exists')); f.querySelector('input').reportValidity(); return; }
+    if (f.dataset.pfform === 'first') { PF = { cur: n, list: [n] }; pfSave(); renderProfiles(); gcEvent('profil-angelegt'); return; }
+    PF.list.push(n); pfSave(); gcEvent('profil-angelegt');
+    try { pfStash(PF.cur); PF_KEYS.forEach(k => localStorage.removeItem(k)); PF.cur = n; pfSave(); location.reload(); } catch (err) {}
+  });
+  box.addEventListener('input', e => { if (e.target.matches('input')) e.target.setCustomValidity(''); });
+  box.addEventListener('click', e => {
+    const g = e.target.closest('[data-pfgo]'); if (g) { pfSwitch(g.dataset.pfgo); return; }
+    const d = e.target.closest('[data-pfdel]');
+    if (d) { const n = d.dataset.pfdel; if (PFDEL === n) { try { localStorage.removeItem('hoarelab-p:' + n); } catch (err) {} PF.list = PF.list.filter(x => x !== n); PFDEL = ''; pfSave(); } else PFDEL = n; renderProfiles(); }
+  });
+  renderProfiles();
 }
 /* ================= Probeklausur: mixed full exam ================= */
 const MKT = {
@@ -9204,8 +9291,8 @@ function mkCompose() {
   const lxp = {};
   const add = (ids, p) => ids.forEach(id => { lxp[id] = p; });
   add(pickN(['j1', 'j2', 'j3', 'j4', 'j7'], 2), 'ana');
-  add([...pickN(['j5', 'j6'], 1), 'j8'], 'prog');
-  add([...pickN(['h3', 'h4', 'h5'], 1), 'h6'], 'haskell');
+  add(['j9', ...pickN(['j10', 'j11'], 1), 'j8'], 'prog');
+  add([...pickN(['h3', 'h4', 'h5'], 1), ...pickN(['h7', 'h8', 'h9'], 1), 'h6'], 'haskell');
   add([...pickN(['p2', 'p3'], 1), ...pickN(['p4', 'p5', 'p6'], 1)], 'prolog');
   const sc = KH_POOL[Math.floor(r() * KH_POOL.length)];
   const kh = { sc: sc.id, o: sc.b.gaps.map(g => dShuffle([g[0], ...g.slice(1).map(x => x[0])], r)), va: {}, vb: {} };
@@ -9231,7 +9318,7 @@ function mkStart() {
   Object.assign(MOCK, { v: 2, phase: 'run', created: Date.now(), hoare: c.hoare, gens: c.gens, lx: c.lx, lxp: c.lxp, kh: c.kh, hv: {}, gv: {}, lxv: {}, lxr: {}, res: null, timeup: false });
   MOCK.minutes = 120;
   MOCK.ends = MOCK.timed ? Date.now() + MOCK.minutes * 60000 : 0;
-  mkSave(); mkSetupLX(); renderMock(); window.scrollTo(0, 0); mkArm();
+  mkSave(); mkSetupLX(); renderMock(); window.scrollTo(0, 0); mkArm(); gcEvent('probeklausur-begonnen');
 }
 function mkArm() {
   clearInterval(mkTimer); mkTimer = null;
@@ -9266,7 +9353,7 @@ function mkSubmit() {
   const sp = Object.fromEntries(MK_PARTS.map(([p, , w]) => [p, p === 'kh' ? pts.kh : mkHalf(max[p] ? pts[p] / max[p] * w : 0)]));
   const P = Object.values(sp).reduce((a, b) => a + b, 0), M = MK_PARTS.reduce((a, x) => a + x[2], 0);
   MOCK.res = { gres, hoare: H, pts, max, sp, P, M, kha, khb, khA, khB };
-  MOCK.phase = 'done'; mkSave(); renderMock(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  MOCK.phase = 'done'; mkSave(); gcEvent(MOCK.timeup ? 'probeklausur-zeit-abgelaufen' : 'probeklausur-abgegeben'); renderMock(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 function mkGenHTML(i, done) {
   const x = MOCK.gens[i], G = dItem(x), v = MOCK.gv[i] || {}, r = done ? MOCK.res.gres[i] : null;
@@ -9298,7 +9385,7 @@ function renderMock() {
   if (MOCK.phase === 'start') {
     const what = {
       ana: `${dt('t_java')} (2) + 2 ${tasksDe}`, hoare: mkt('hoare_prog'), kh: `${mkt('kh_a')} + ${mkt('kh_b')}`,
-      prog: `${dt('t_jtree')} (2) + 2 ${tasksDe}`, haskell: `${dt('t_htype')} (2) + 2 ${tasksDe}`, prolog: `${dt('t_unify')} (2) + 2 ${tasksDe}` };
+      prog: `${dt('t_jtree')} (2) + 3 ${tasksDe}`, haskell: `${dt('t_htype')} (2) + 3 ${tasksDe}`, prolog: `${dt('t_unify')} (2) + 2 ${tasksDe}` };
     root.innerHTML = `<div class="mk-start">
       <div class="mk-compose"><h2>${esc(mkt('compose'))}</h2><ol>${MK_PARTS.map(([p, n, w, sk]) => `<li>${skHTML(sk)} <b>${esc(mkN(n))}</b> · ${esc(mkt('pts_h', { n: w }))} · ${esc(what[p])}</li>`).join('')}</ol>
       <p class="small muted">${esc(mkt('weights'))}</p></div>
@@ -9347,7 +9434,7 @@ function renderMock() {
       ${mkConfirm ? `<div class="fb info mk-confirm">${esc(mkt('submit_q'))} <span class="row"><button type="button" class="btn primary" data-mact="confirm">${esc(mkt('confirm'))}</button><button type="button" class="btn" data-mact="cancel">${esc(mkt('cancel'))}</button></span></div>` : ''}`;
   }
   root.innerHTML = `<div class="mk ${done ? 'mk-done' : 'mk-run'}">${head}${html}${done ? '' : `<div class="row mk-end"><button type="button" class="btn primary" data-mact="submit">${esc(mkt('submit'))}</button></div>`}</div>`;
-  if (done) root.querySelectorAll('input, textarea, select, .kh-chip').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
+  if (done) root.querySelectorAll('input, textarea, select, .kh-chip, .lxpar-btn').forEach(el => { if (!el.closest('.mk-result')) el.disabled = true; });
   else mkArm();
 }
 /* class hierarchy inside the practice exam: same form as on the page, no feedback before handing in */
@@ -9358,6 +9445,7 @@ function mkKhEvent(e) {
   const ub = t.closest('[data-khu]');
   if (ub && e.type === 'click') { const U = va.u || (va.u = {}), n = ub.dataset.khu, p = ub.dataset.p, a = U[n] || (U[n] = []), i = a.indexOf(p); if (i >= 0) a.splice(i, 1); else a.push(p); ub.setAttribute('aria-pressed', String(i < 0)); }
   else if (e.type === 'click') return false;
+  else if (t.dataset.khnm) { (va.nm = va.nm || {})[t.dataset.khnm] = t.value; t.classList.toggle('bad', !!t.value.trim() && !khNameOk(t.value)); mkSave(); const live = box.querySelector('[data-khlive]'); if (live) live.innerHTML = khLiveHTML(khSc(MOCK.kh.sc), va); if (e.type === 'change') renderMock(); return true; }
   else if (t.dataset.khk) (va.k = va.k || {})[t.dataset.khk] = t.value;
   else if (t.dataset.kha !== undefined) (va.a = va.a || {})[t.dataset.kha] = t.value;
   else if (t.dataset.khm !== undefined) (va.m = va.m || {})[t.dataset.khm] = t.value;
@@ -9387,6 +9475,7 @@ function initMock() {
   });
   root.addEventListener('change', e => { if (mkKhEvent(e)) return; const tm = e.target.closest('[data-mtimed]'); if (tm) { MOCK.timed = tm.checked; mkSave(); } });
   const onInput = e => {
+    if (e.type === 'input' && e.target.closest('[data-khnm]')) { mkKhEvent(e); return; }
     if (e.target.closest('[data-mkkh]')) return;
     const g = e.target.closest('[data-mg]'); if (g) { const i = g.dataset.mg; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { a: g.value }); mkSave(); return; }
     const n = e.target.closest('[data-mgn]'); if (n) { const i = n.dataset.mgn; MOCK.gv[i] = Object.assign(MOCK.gv[i] || {}, { n: n.checked ? '1' : '' }); const inp = root.querySelector(`[data-mg="${i}"]`); if (inp) inp.disabled = n.checked; mkSave(); return; }
@@ -11476,7 +11565,7 @@ const KH = { fs: 12.5, cw: 7.5, lh: 17, px: 9, gx: 30, gy: 62, m: 14 };
 function khSize(b) {
   const head = (b.k === 'abstract' || b.k === 'interface' || !b.k) ? 2 : 1;
   const at = b.at.map(a => `${a[0]} ${a[1]} ${a[2]}`), me = b.me.map(m => `${m[0]} ${m[1]}`).concat(b.dots ? ['+ …'] : []);
-  const w = Math.max(64, ...[b.n, '«interface»', ...at, ...me].map((s, i) => (i === 1 && head === 1 ? 0 : s.length * KH.cw)).map(x => x + 2 * KH.px));
+  const w = Math.max(64, ...[b.label || b.n, '«interface»', ...at, ...me].map((s, i) => (i === 1 && head === 1 ? 0 : s.length * KH.cw)).map(x => x + 2 * KH.px));
   const hh = head * KH.lh + 8, ha = Math.max(1, at.length) * KH.lh + 6, hm = Math.max(1, me.length) * KH.lh + 6;
   return { w: Math.ceil(w), h: hh + ha + hm, hh, ha, hm, atS: at, meS: me, head };
 }
@@ -11607,13 +11696,13 @@ function khSVG(D, o = {}) {
     let y = b.y + KH.lh;
     const t = [];
     if (st) { t.push(tl(st, b.cx, y, 'kht st')); y += KH.lh; }
-    t.push(tl(b.n, b.cx, y, 'kht nm' + (b.k === 'abstract' ? ' it' : '')));
+    t.push(tl(b.label || b.n, b.cx, y, 'kht nm' + (b.k === 'abstract' ? ' it' : '')));
     let ya = b.y + b.hh + KH.lh;
     b.atS.forEach(s => { t.push(tl(s, b.x + KH.px, ya, 'kht al')); ya += KH.lh; });
     let ym = b.y + b.hh + b.ha + KH.lh;
     b.meS.forEach((s, i) => { t.push(tl(s, b.x + KH.px, ym, 'kht al' + (b.dots && i === b.meS.length - 1 ? ' dots' : ''))); ym += KH.lh; });
     const sel = o.sel && o.sel === b.n ? ' sel' : '';
-    parts.push(`<g class="khb k-${b.k || 'none'}${b.hl ? ' ' + b.hl : ''}${sel}" data-khn="${esc(b.n)}"${o.click ? ' tabindex="0" role="button"' : ''}><title>${esc(b.n)}</title><rect class="khr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3"/><rect class="khhd" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.hh}" rx="3"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh}" y2="${b.y + b.hh}"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh + b.ha}" y2="${b.y + b.hh + b.ha}"/>${t.join('')}</g>`);
+    parts.push(`<g class="khb k-${b.k || 'none'}${b.hl ? ' ' + b.hl : ''}${sel}" data-khn="${esc(b.n)}"${o.click ? ' tabindex="0" role="button"' : ''}><title>${esc(b.label || b.n)}</title><rect class="khr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3"/><rect class="khhd" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.hh}" rx="3"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh}" y2="${b.y + b.hh}"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh + b.ha}" y2="${b.y + b.hh + b.ha}"/>${t.join('')}</g>`);
   });
   const lab = o.label || (lang === 'de' ? 'Klassendiagramm' : 'Class diagram');
   return `<div class="khd-wrap${o.cls ? ' ' + o.cls : ''}"><svg class="khd" viewBox="0 0 ${Lo.W.toFixed(0)} ${Lo.H.toFixed(0)}" width="${Lo.W.toFixed(0)}" height="${Lo.H.toFixed(0)}" role="img" aria-label="${esc(lab)}">${parts.join('')}</svg></div>`;
@@ -11741,12 +11830,12 @@ const KH_BCODE = [
 const KHT = {
   de: { tag_abs: 'abstrakte Oberklasse mit Unterklassen', tag_sub: 'Unterklasse: Pfeil zur Oberklasse', tag_conc: 'Oberklasse bleibt eine normale Klasse (nicht abstract)', tag_iface: 'Interface mit Methoden, Pfeile von den Klassen', tag_attr: 'Attribut mit einfachem Typ (int, double, boolean, String)', tag_arr: 'Array-Attribut und benutzt-Pfeil',
         k_class: 'Klasse', k_abstract: 'abstrakte Klasse', k_interface: 'Interface', k_none: 'Art wählen', up: 'Pfeil zu', none_up: 'kein Pfeil', where: 'steht in', choose: 'wählen …', vis: 'Sichtbarkeit der Attribute', vis_m: '− private (alle Attribute)', vis_p: '+ öffentlich (alle Attribute)',
-        boxes: 'Kästen und Pfeile', members: 'Attribute und Methoden', open: 'noch nicht eingeordnet', live: 'Dein Diagramm', names: 'Verwende diese Namen. Konstruktoren und Selektoren gehören nicht dazu.', task: 'Aufgabe', yourdiag: 'Dein Diagramm wird beim Ausfüllen gezeichnet.',
+        boxes: 'Kästen und Pfeile', members: 'Attribute und Methoden', open: 'noch nicht eingeordnet', live: 'Dein Diagramm', names: 'Die Namen sind vorgeschlagen; du kannst sie im Formular durch eigene ersetzen. Konstruktoren und Selektoren gehören nicht dazu.', nm_h: 'Die Namen kannst du überschreiben, wie in der Klausur. Gültig sind Java-Namen (Buchstaben, Ziffern, _; nicht mit einer Ziffer beginnen). Die Rückmeldung nennt die vorgeschlagenen Namen.', nm_l: 'Eigener Name für {n}', task: 'Aufgabe', yourdiag: 'Dein Diagramm wird beim Ausfüllen gezeichnet.',
         stmt_q: 'Welche Aussagen beschreiben einen echten Fehler im Diagramm? Kreuze genau diese an.', is_err: 'echter Fehler', no_err: 'kein Fehler', ok: 'richtig', bad: 'falsch', h_q: 'Wie beginnt die Klasse {n} in Java?', h_qi: 'Wie beginnt {n} in Java?', a_q: 'Wie wird das Attribut {a} in Java deklariert?', m_q: 'Wie steht die Methode {m} im Interface {n}?',
         gap: 'Lücke', model: 'Musterlösung', model_d: 'Musterdiagramm', code: 'Java-Code der Musterlösung', note: 'Eigene Aufgaben im Stil der Klausuraufgabe „Klassenhierarchie“ (Programmierung, RWTH), keine Originalaufgaben. „Neue Aufgabe“ wählt ein anderes Szenario oder andere Sätze.' },
   en: { tag_abs: 'abstract superclass with subclasses', tag_sub: 'subclass: arrow to the superclass', tag_conc: 'superclass stays an ordinary class (not abstract)', tag_iface: 'interface with methods, arrows from the classes', tag_attr: 'attribute with a simple type (int, double, boolean, String)', tag_arr: 'array attribute and uses arrow',
         k_class: 'class', k_abstract: 'abstract class', k_interface: 'interface', k_none: 'choose kind', up: 'arrow to', none_up: 'no arrow', where: 'goes into', choose: 'choose …', vis: 'Visibility of the attributes', vis_m: '− private (all attributes)', vis_p: '+ public (all attributes)',
-        boxes: 'Boxes and arrows', members: 'Attributes and methods', open: 'not placed yet', live: 'Your diagram', names: 'Use these names. Constructors and selectors are not part of it.', task: 'Task', yourdiag: 'Your diagram is drawn as you fill in the form.',
+        boxes: 'Boxes and arrows', members: 'Attributes and methods', open: 'not placed yet', live: 'Your diagram', names: 'The names are suggestions; you can replace them with your own in the form. Constructors and selectors are not part of it.', nm_h: 'You can overwrite the names, as in the exam. Valid are Java names (letters, digits, _; not starting with a digit). The feedback uses the suggested names.', nm_l: 'Your own name for {n}', task: 'Task', yourdiag: 'Your diagram is drawn as you fill in the form.',
         stmt_q: 'Which statements describe a real mistake in the diagram? Tick exactly those.', is_err: 'real mistake', no_err: 'not a mistake', ok: 'correct', bad: 'wrong', h_q: 'How does the class {n} begin in Java?', h_qi: 'How does {n} begin in Java?', a_q: 'How is the attribute {a} declared in Java?', m_q: 'How does the method {m} appear in the interface {n}?',
         gap: 'Gap', model: 'Model solution', model_d: 'Model diagram', code: 'Java code of the model solution', note: 'Original tasks in the style of the exam task “Klassenhierarchie” (Programmierung, RWTH), not actual exam questions. “New task” picks another scenario or other sentences.' }
 };
@@ -11918,15 +12007,19 @@ function khSt(id) { return KHS.x[id] || (KHS.x[id] = { seed: newSeed(), vals: {}
 function khInst(def) { const s = khSt(def.id); if (!KHI[def.id] || KHI[def.id].seed !== s.seed) KHI[def.id] = { seed: s.seed, I: def.gen(tRng(s.seed), s.prev), sol: null }; return KHI[def.id]; }
 
 /* ---------- 6.2 form and live diagram ---------- */
+const khLab = (V, n) => khNameOk((V.nm || {})[n]) ? V.nm[n].trim() : n;
+const khNameOk = s => typeof s === 'string' && /^[A-Za-zÄÖÜäöüß_$][A-Za-z0-9ÄÖÜäöüß_$]*$/.test(s.trim());
 function khStudentModel(sc, V) {
   const K = V.k || {}, U = V.u || {};
-  const boxes = sc.items.map(i => ({ n: i.n, k: K[i.n] || '', at: [], me: [] }));
+  const boxes = sc.items.map(i => ({ n: i.n, label: khLab(V, i.n), k: K[i.n] || '', at: [], me: [] }));
   const B = Object.fromEntries(boxes.map(b => [b.n, b]));
-  sc.attrs.forEach(([t, a], i) => { const c = (V.a || {})[i]; if (B[c]) B[c].at.push([V.vis === 'p' ? '+' : V.vis === 'm' ? '-' : '?', t, a]); });
+  const ty = t => t.replace(/^(\w+)(\[\])?$/, (m, b, arr) => (B[b] ? B[b].label : b) + (arr || ''));
+  sc.attrs.forEach(([t, a], i) => { const c = (V.a || {})[i]; if (B[c]) B[c].at.push([V.vis === 'p' ? '+' : V.vis === 'm' ? '-' : '?', ty(t), a]); });
   sc.meths.forEach(([sg], i) => { const c = (V.m || {})[i]; if (B[c]) B[c].me.push(['+', sg]); });
   const inh = []; sc.items.forEach(i => (U[i.n] || []).forEach(p => { if (B[p] && p !== i.n) inh.push([i.n, p]); }));
   boxes.forEach(b => { if (b.k !== 'interface' && inh.some(([c, p]) => c === b.n && B[p].k === 'interface')) b.dots = true; });
-  return { boxes, inh, uses: khUses(boxes).filter(u => !inh.some(e => e[0] === u[0] && e[1] === u[1])) };
+  const uses = []; sc.attrs.forEach(([t, , c], i) => { const base = t.replace(/\[\]$/, ''); const at = (V.a || {})[i]; if (B[base] && B[at] && at !== base && !uses.some(u => u[0] === at && u[1] === base)) uses.push([at, base]); });
+  return { boxes, inh, uses: uses.filter(u => !inh.some(e => e[0] === u[0] && e[1] === u[1])) };
 }
 function khFormHTML(def, I, s) {
   const sc = khSc(I.sc), V = s.vals, res = s.res || [];
@@ -11936,14 +12029,15 @@ function khFormHTML(def, I, s) {
   const names = sc.items.map(i => i.n);
   const rows = sc.items.map(it => {
     const k = (V.k || {})[it.n] || '', up = (V.u || {})[it.n] || [], rk = R('k:' + it.n), ru = R('u:' + it.n);
-    return `<div class="kh-row"><div class="kh-rh"><b class="mono">${esc(it.n)}</b><select data-khk="${esc(it.n)}" aria-label="${esc(it.n)}: ${esc(kt('k_none'))}"><option value="">${esc(kt('k_none'))}</option>${['class', 'abstract', 'interface'].map(x => `<option value="${x}" ${k === x ? 'selected' : ''}>${esc(kt('k_' + x))}</option>`).join('')}</select>${mark(rk)}</div>${fbk(rk)}<div class="kh-up"><span class="small muted">${esc(kt('up'))}</span>${names.filter(n => n !== it.n).map(n => `<button type="button" class="kh-chip mono" data-khu="${esc(it.n)}" data-p="${esc(n)}" aria-pressed="${up.includes(n)}">${esc(n)}</button>`).join('')}${mark(ru)}</div>${fbk(ru)}</div>`;
+    const nm = (V.nm || {})[it.n] ?? '', bad = nm.trim() && !khNameOk(nm);
+    return `<div class="kh-row"><div class="kh-rh"><input class="mono kh-nm${bad ? ' bad' : ''}" data-khnm="${esc(it.n)}" value="${esc(nm)}" placeholder="${esc(it.n)}" aria-label="${esc(kt('nm_l', { n: it.n }))}" spellcheck="false" autocomplete="off" maxlength="30"><select data-khk="${esc(it.n)}" aria-label="${esc(it.n)}: ${esc(kt('k_none'))}"><option value="">${esc(kt('k_none'))}</option>${['class', 'abstract', 'interface'].map(x => `<option value="${x}" ${k === x ? 'selected' : ''}>${esc(kt('k_' + x))}</option>`).join('')}</select>${mark(rk)}</div>${fbk(rk)}<div class="kh-up"><span class="small muted">${esc(kt('up'))}</span>${names.filter(n => n !== it.n).map(n => `<button type="button" class="kh-chip mono" data-khu="${esc(it.n)}" data-p="${esc(n)}" aria-pressed="${up.includes(n)}">${esc(khLab(V, n))}</button>`).join('')}${mark(ru)}</div>${fbk(ru)}</div>`;
   }).join('');
-  const opt = (sel) => `<option value="">${esc(kt('choose'))}</option>${names.map(n => `<option value="${esc(n)}" ${sel === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}`;
+  const opt = (sel) => `<option value="">${esc(kt('choose'))}</option>${names.map(n => `<option value="${esc(n)}" ${sel === n ? 'selected' : ''}>${esc(khLab(V, n))}</option>`).join('')}`;
   const mem = sc.attrs.map(([t, a], i) => { const r = R('a:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(t)} ${esc(a)}</span><select data-kha="${i}" aria-label="${esc(a)}: ${esc(kt('where'))}">${opt((V.a || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('')
     + sc.meths.map(([sg], i) => { const r = R('m:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(sg)}</span><select data-khm="${i}" aria-label="${esc(sg)}: ${esc(kt('where'))}">${opt((V.m || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('');
   const rv = R('vis');
   const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis-${s.nm || def.id}" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
-  return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
+  return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4><p class="small muted">${esc(kt('nm_h'))}</p>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
 }
 function khLiveHTML(sc, V) {
   const D = khStudentModel(sc, V);
@@ -12002,6 +12096,13 @@ function khRerender(id, focusSel) {
   if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
   requestAnimationFrame(() => khScrollSel(neu));
 }
+/* selector that finds the same control again after a card is redrawn */
+function khFocusSel(el) {
+  if (!el || !el.closest || !el.closest('[data-khx]')) return null;
+  for (const k of ['khnm', 'khk', 'kha', 'khm', 'khv', 'xf', 'ka']) if (el.dataset && el.dataset[k] !== undefined) { const at = 'data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()); return `[${at}="${CSS.escape(el.dataset[k])}"]${el.dataset.p ? `[data-p="${CSS.escape(el.dataset.p)}"]` : ''}`; }
+  if (el.dataset && el.dataset.khu) return `[data-khu="${CSS.escape(el.dataset.khu)}"][data-p="${CSS.escape(el.dataset.p)}"]`;
+  return null;
+}
 function khLive(card) {
   const id = card.dataset.khx, def = khDef(id), I = khInst(def).I, box = card.querySelector('[data-khlive]');
   if (box) box.innerHTML = khLiveHTML(khSc(I.sc), khSt(id).vals);
@@ -12018,7 +12119,7 @@ function khClick(e) {
   const card = b.closest('[data-khx]'), id = card.dataset.khx, def = khDef(id), s = khSt(id), a = b.dataset.ka;
   if (a === 'check') {
     if (!def.custom) khCollect(card, s);
-    s.res = def.check(khInst(def).I, s.vals);
+    s.res = def.check(khInst(def).I, s.vals); gcEvent('klassen-geprueft-' + def.id);
     s.res.forEach(r => { try { stRecord('oo-design', r.ok, r.tip); } catch (er) {} });
   }
   if (a === 'hint') s.hint = !s.hint;
@@ -12031,6 +12132,7 @@ function khChange(e) {
   if (cmToggle(e)) return true;
   const card = e.target.closest('[data-khx]'); if (!card) return false;
   const s = khSt(card.dataset.khx), t = e.target;
+  if (t.dataset.khnm) { (s.vals.nm = s.vals.nm || {})[t.dataset.khnm] = t.value; khSave(); const id = card.dataset.khx; setTimeout(() => khRerender(id, khFocusSel(document.activeElement)), 0); return true; }
   if (t.dataset.khk) { (s.vals.k = s.vals.k || {})[t.dataset.khk] = t.value; }
   else if (t.dataset.kha !== undefined) { (s.vals.a = s.vals.a || {})[t.dataset.kha] = t.value; }
   else if (t.dataset.khm !== undefined) { (s.vals.m = s.vals.m || {})[t.dataset.khm] = t.value; }
@@ -12046,6 +12148,7 @@ function initClasses() {
   const view = document.getElementById('view-classes'); if (!view) return;
   view.addEventListener('click', khClick);
   view.addEventListener('change', khChange);
+  view.addEventListener('input', e => { const t = e.target.closest('[data-khnm]'); if (!t) return; const card = t.closest('[data-khx]'), s = khSt(card.dataset.khx); (s.vals.nm = s.vals.nm || {})[t.dataset.khnm] = t.value; t.classList.toggle('bad', !!t.value.trim() && !khNameOk(t.value)); khSave(); khLive(card); });
   view.addEventListener('keydown', e => { const nb = e.target.closest('#kh-note-d [data-khn]'); if (nb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nb.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 }
 
@@ -12694,6 +12797,7 @@ const LXT = {
     q_hint: 'Antworten in der Reihenfolge, in der Prolog sie findet, durch Komma oder ; getrennt. Keine Antwort: false. Erfolg ohne Bindung: true.',
     run_tests: 'Tests ausführen', test: 'Test', t_ok: 'bestanden', t_fail: 'nicht bestanden', t_got: 'Prolog liefert:', t_want: 'Erwartet:', t_none: 'keine Antwort (false)', t_yes: 'true',
     t_extra: 'mehr oder andere Antworten als erwartet', perr_limit: 'Abbruch nach zu vielen Schritten (Endlosschleife?).', perr_unknown: 'Unbekanntes Prädikat {d}.', perr_syntax: 'Syntaxfehler im Programm oder in der Anfrage.', perr_inst: 'Arithmetik mit ungebundener Variable.', perr_cut: 'Der Cut ! wird hier nicht unterstützt.',
+    par_hint: 'Mit ↑ und ↓ verschiebst du eine Zeile. Die Einrückung ist schon richtig.', par_out: 'gehört nicht dazu', par_up: 'Zeile nach oben', par_down: 'Zeile nach unten', par_n: '{n} Zeilen gehören nicht dazu.', par_n1: 'Eine Zeile gehört nicht dazu.', gap_hint: 'Wähle für jede Lücke den passenden Ausdruck.', gap: 'Lücke',
     self_txt: 'Schreibe deine Lösung zuerst selbst (auf Papier oder hier). Öffne dann die Musterlösung und hake ab, was deine Lösung erfüllt.', self_area: 'Deine Lösung (wird nicht automatisch geprüft)', self_pts: 'selbst bewertet',
     mc_pick: 'Wähle eine Antwort.', type_ph: 'z. B. Num a => a -> a', val_ph: 'Wert', num_ph: 'Zahl', err_type: 'Der Typ ist nicht lesbar. Beispiel: (a -> b) -> [a] -> [b]',
     pg_title: 'Prolog-Spielwiese', pg_txt: 'Probiere eigene Programme und Anfragen aus. Unterstützt werden reines Prolog, Listen, is/2, Vergleiche, = , \\= und \\+.', pg_prog: 'Programm', pg_query: 'Anfrage', pg_run: 'Ausführen', pg_noans: 'false.', pg_more: 'weitere Antworten vorhanden …',
@@ -12708,6 +12812,7 @@ const LXT = {
     q_hint: 'Answers in the order Prolog finds them, separated by commas or ;. No answer: false. Success without bindings: true.',
     run_tests: 'Run tests', test: 'Test', t_ok: 'passed', t_fail: 'failed', t_got: 'Prolog returns:', t_want: 'Expected:', t_none: 'no answer (false)', t_yes: 'true',
     t_extra: 'more or different answers than expected', perr_limit: 'Stopped after too many steps (infinite loop?).', perr_unknown: 'Unknown predicate {d}.', perr_syntax: 'Syntax error in the program or the query.', perr_inst: 'Arithmetic with an unbound variable.', perr_cut: 'The cut ! is not supported here.',
+    par_hint: 'Use ↑ and ↓ to move a line. The indentation is already right.', par_out: 'does not belong', par_up: 'Move line up', par_down: 'Move line down', par_n: '{n} lines do not belong.', par_n1: 'One line does not belong.', gap_hint: 'Choose the right expression for every gap.', gap: 'Gap',
     self_txt: 'Write your own solution first (on paper or here). Then open the model solution and tick what your solution achieves.', self_area: 'Your solution (not checked automatically)', self_pts: 'self-assessed',
     mc_pick: 'Pick an answer.', type_ph: 'e.g. Num a => a -> a', val_ph: 'value', num_ph: 'number', err_type: 'The type cannot be read. Example: (a -> b) -> [a] -> [b]',
     pg_title: 'Prolog playground', pg_txt: 'Try your own programs and queries. Supported: pure Prolog, lists, is/2, comparisons, =, \\= and \\+.', pg_prog: 'Program', pg_query: 'Query', pg_run: 'Run', pg_noans: 'false.', pg_more: 'more answers available …',
@@ -12855,7 +12960,28 @@ class Kreis extends Form implements Zeichenbar {
                  { t: { de: 'Die Schleife läuft nur bis zur Mitte (a.length / 2)', en: 'The loop only runs to the middle (a.length / 2)' }, p: 1 },
                  { t: { de: 'Verglichen wird a[i] mit a[a.length - 1 - i]', en: 'It compares a[i] with a[a.length - 1 - i]' }, p: 2 },
                  { t: { de: 'Beim ersten Unterschied false, sonst am Ende true', en: 'false at the first difference, otherwise true at the end' }, p: 1 },
-                 { t: { de: 'Leeres Array und Länge 1 liefern true', en: 'Empty array and length 1 return true' }, p: 1 }] }
+                 { t: { de: 'Leeres Array und Länge 1 liefern true', en: 'Empty array and length 1 return true' }, p: 1 }] },
+      { id: 'j9', type: 'parsons', pts: 6, title: { de: 'Programmieren: sortiert einfügen', en: 'Programming: inserting in order' },
+        q: { de: 'Die Klasse Liste hat das Attribut Element kopf; die Werte sind aufsteigend sortiert (Element wie in Aufgabe 6: int wert, Element next). Bringen Sie die Zeilen der Methode fuegeSortiertEin in die richtige Reihenfolge, sodass x an der richtigen Stelle eingefügt wird.', en: 'The class Liste has the attribute Element kopf; the values are sorted in ascending order (Element as in task 6: int wert, Element next). Put the lines of the method fuegeSortiertEin in the right order so that x is inserted in the right place.' },
+        lines: ['void fuegeSortiertEin(int x) {', '    if (kopf == null || x <= kopf.wert) {', '        kopf = new Element(x, kopf);', '        return;', '    }', '    Element e = kopf;', '    while (e.next != null && e.next.wert < x) {', '        e = e.next;', '    }', '    e.next = new Element(x, e.next);', '}'],
+        distract: [['    while (e != null && e.wert < x) {', { de: 'Diese Schleife läuft bis hinter die Einfügestelle: Am Ende ist e null oder schon das größere Element, und vor e kann man in einer einfach verketteten Liste nicht mehr einfügen. Man bleibt deshalb beim Vorgänger stehen und schaut auf e.next.', en: 'This loop runs past the insertion point: at the end e is null or already the larger element, and in a singly linked list you can no longer insert before e. So you stop at the predecessor and look at e.next.' }],
+                   ['    e.next = new Element(x, null);', { de: 'So ginge der Rest der Liste verloren: Das neue Element muss auf den alten Nachfolger e.next zeigen.', en: 'This would lose the rest of the list: the new element must point to the old successor e.next.' }]],
+        expl: { de: 'Sonderfall zuerst: Ist die Liste leer oder x nicht größer als der erste Wert, wird x der neue kopf. Sonst läuft e bis zum letzten Element, dessen Nachfolger noch kleiner als x ist, und das neue Element wird zwischen e und e.next gehängt.', en: 'Special case first: if the list is empty or x is not larger than the first value, x becomes the new kopf. Otherwise e walks to the last element whose successor is still smaller than x, and the new element is hooked in between e and e.next.' } },
+      { id: 'j10', type: 'gaps', gp: 2, title: { de: 'Programmieren: Maximum rekursiv', en: 'Programming: maximum recursively' },
+        q: { de: 'Ergänzen Sie die rekursive Methode, die den größten Wert einer nicht leeren Liste liefert (Element wie in Aufgabe 6).', en: 'Complete the recursive method that returns the largest value of a non-empty list (Element as in task 6).' },
+        code: 'static int max(Element e) {\n    if ({0}) {\n        return e.wert;\n    }\n    int rest = {1};\n    return {2};\n}',
+        gaps: [['e.next == null', ['e == null', { de: 'Die Liste ist nicht leer; bei e == null wäre e.wert eine NullPointerException. Der Rekursionsanker ist das letzte Element.', en: 'The list is not empty; with e == null, e.wert would be a NullPointerException. The base case is the last element.' }], ['e.wert == 0', { de: 'Der Wert sagt nichts über das Ende der Liste. Bei einer 0 bräche die Rekursion zu früh ab, ohne 0 liefe sie bis null und stürzte ab.', en: 'The value says nothing about the end of the list. At a 0 the recursion would stop too early, without a 0 it would run to null and crash.' }]],
+               ['max(e.next)', ['max(e)', { de: 'Ruft sich mit demselben Argument auf: Endlosrekursion (StackOverflowError).', en: 'Calls itself with the same argument: infinite recursion (StackOverflowError).' }], ['e.next.wert', { de: 'Das ist nur der nächste Wert, nicht das Maximum der ganzen Restliste.', en: 'That is only the next value, not the maximum of the whole rest of the list.' }]],
+               ['Math.max(e.wert, rest)', ['rest', { de: 'Dann wird e.wert nie berücksichtigt: Für die Liste 5, 2 käme 2 heraus.', en: 'Then e.wert is never taken into account: for the list 5, 2 the result would be 2.' }], ['e.wert + rest', { de: 'Das berechnet die Summe, nicht das Maximum.', en: 'That computes the sum, not the maximum.' }]]],
+        expl: { de: 'Rekursionsanker ist das letzte Element (e.next == null), sein Wert ist das Maximum. Sonst ist das Maximum der größere von e.wert und dem Maximum der Restliste.', en: 'The base case is the last element (e.next == null); its value is the maximum. Otherwise the maximum is the larger of e.wert and the maximum of the rest of the list.' } },
+      { id: 'j11', type: 'gaps', title: { de: 'Programmieren: sortiert?', en: 'Programming: sorted?' },
+        q: { de: 'Ergänzen Sie die Methode so, dass sie genau dann true liefert, wenn a aufsteigend sortiert ist (gleiche Werte nebeneinander sind erlaubt).', en: 'Complete the method so that it returns true exactly when a is sorted in ascending order (equal values next to each other are allowed).' },
+        code: 'static boolean istSortiert(int[] a) {\n    for (int i = {0}; i < a.length; i++) {\n        if ({1}) {\n            return {2};\n        }\n    }\n    return {3};\n}',
+        gaps: [['1', ['0', { de: 'Für i = 0 greift a[i - 1] auf a[-1] zu: ArrayIndexOutOfBoundsException. Verglichen wird jedes Element mit seinem Vorgänger, also ab i = 1.', en: 'For i = 0, a[i - 1] accesses a[-1]: ArrayIndexOutOfBoundsException. Every element is compared with its predecessor, so from i = 1.' }]],
+               ['a[i - 1] > a[i]', ['a[i - 1] >= a[i]', { de: 'Dann gälte 1, 1, 2 als nicht sortiert. Gleiche Nachbarn sind erlaubt; falsch ist nur ein größerer Vorgänger.', en: 'Then 1, 1, 2 would count as unsorted. Equal neighbours are allowed; only a larger predecessor is wrong.' }], ['a[i] > a[i + 1]', { de: 'Für das letzte i greift a[i + 1] hinter das Array: ArrayIndexOutOfBoundsException.', en: 'For the last i, a[i + 1] reaches past the array: ArrayIndexOutOfBoundsException.' }]],
+               ['false', ['true', { de: 'Beim ersten Paar in falscher Reihenfolge steht das Ergebnis schon fest: nicht sortiert.', en: 'At the first pair in the wrong order the result is already settled: not sorted.' }]],
+               ['true', ['false', { de: 'Läuft die Schleife ohne Fund durch, ist das Array sortiert, auch das leere Array und eines mit einem Element.', en: 'If the loop finishes without a find, the array is sorted, including the empty array and one with a single element.' }]]],
+        expl: { de: 'Jedes Element ab Index 1 wird mit seinem Vorgänger verglichen. Beim ersten größeren Vorgänger ist das Array nicht sortiert; sonst ist es sortiert.', en: 'Every element from index 1 on is compared with its predecessor. At the first larger predecessor the array is not sorted; otherwise it is sorted.' } }
     ]
   },
   haskell: {
@@ -12908,7 +13034,27 @@ tiefe (Knoten l _ r) = 1 + max (tiefe l) (tiefe r)
         checks: [{ t: { de: 'Je eine Gleichung für Blatt und für Knoten (Pattern Matching)', en: 'One equation for Blatt and one for Knoten (pattern matching)' }, p: 2 },
                  { t: { de: 'summe ruft sich auf beiden Teilbäumen auf', en: 'summe recurses on both subtrees' }, p: 1 },
                  { t: { de: 'tiefe rechnet 1 + max der beiden Teilbäume', en: 'tiefe computes 1 + max of the two subtrees' }, p: 2 },
-                 { t: { de: 'Typsignaturen angegeben', en: 'Type signatures given' }, p: 1 }] }
+                 { t: { de: 'Typsignaturen angegeben', en: 'Type signatures given' }, p: 1 }] },
+      { id: 'h7', type: 'gaps', gp: 2, title: { de: 'Programmieren: zählen mit Prädikat', en: 'Programming: counting with a predicate' },
+        q: { de: 'anzahl p xs soll zählen, wie viele Elemente von xs die Bedingung p erfüllen. Ergänzen Sie die Lücken.', en: 'anzahl p xs should count how many elements of xs satisfy the condition p. Fill in the gaps.' },
+        code: 'anzahl :: (a -> Bool) -> [a] -> Int\nanzahl p []     = {0}\nanzahl p (x:xs)\n  | {1}       = 1 + anzahl p xs\n  | otherwise = {2}',
+        gaps: [['0', ['[]', { de: 'Der Ergebnistyp ist Int, keine Liste: [] passt nicht zum Typ.', en: 'The result type is Int, not a list: [] does not fit the type.' }], ['1', { de: 'Die leere Liste enthält kein passendes Element. Mit 1 wäre jedes Ergebnis um 1 zu groß.', en: 'The empty list contains no matching element. With 1 every result would be 1 too large.' }]],
+               ['p x', ['x', { de: 'x hat den Typ a, ein Wächter braucht aber einen Bool. Erst p x prüft das Element.', en: 'x has the type a, but a guard needs a Bool. Only p x checks the element.' }], ['p xs', { de: 'p erwartet ein einzelnes Element (Typ a), nicht die Restliste.', en: 'p expects a single element (type a), not the rest of the list.' }]],
+               ['anzahl p xs', ['0', { de: 'Dann hört das Zählen beim ersten nicht passenden Element auf. Der Rest der Liste muss weiter durchsucht werden.', en: 'Then counting stops at the first element that does not match. The rest of the list must still be searched.' }], ['anzahl xs', { de: 'anzahl braucht zwei Argumente; das Prädikat p fehlt. Das ist ein Typfehler.', en: 'anzahl needs two arguments; the predicate p is missing. That is a type error.' }]]],
+        expl: { de: 'Leere Liste: 0. Sonst entscheidet der Wächter p x, ob das erste Element mitzählt; in beiden Fällen geht es mit anzahl p xs auf dem Rest weiter. Zum Beispiel anzahl even [1, 2, 4] = 2.', en: 'Empty list: 0. Otherwise the guard p x decides whether the first element counts; in both cases it continues with anzahl p xs on the rest. For example anzahl even [1, 2, 4] = 2.' } },
+      { id: 'h8', type: 'gaps', gp: 2, title: { de: 'Programmieren: mit foldr', en: 'Programming: with foldr' },
+        q: { de: 'summeQuadrate soll die Summe der Quadrate liefern, laenge die Länge einer Liste, beide mit foldr. Ergänzen Sie die Lücken.', en: 'summeQuadrate should return the sum of the squares, laenge the length of a list, both with foldr. Fill in the gaps.' },
+        code: 'summeQuadrate :: [Int] -> Int\nsummeQuadrate xs = foldr {0} {1} xs\n\nlaenge :: [a] -> Int\nlaenge = foldr (\\_ n -> {2}) 0',
+        gaps: [['(\\x acc -> x * x + acc)', ['(\\acc x -> acc * acc + x)', { de: 'Bei foldr bekommt die Funktion zuerst das Listenelement, dann das Ergebnis für den Rest: \\x acc -> … . Hier würde das Zwischenergebnis quadriert.', en: 'With foldr the function gets the list element first, then the result for the rest: \\x acc -> … . Here the intermediate result would be squared.' }], ['(\\x acc -> x * acc)', { de: 'Das multipliziert statt zu addieren; mit dem Startwert 0 käme immer 0 heraus.', en: 'This multiplies instead of adding; with the start value 0 the result would always be 0.' }]],
+               ['0', ['1', { de: 'Der Startwert einer Summe ist 0, das neutrale Element der Addition. Mit 1 wäre jedes Ergebnis um 1 zu groß.', en: 'The start value of a sum is 0, the neutral element of addition. With 1 every result would be 1 too large.' }], ['[]', { de: 'Der Startwert hat den Ergebnistyp Int, keine Liste.', en: 'The start value has the result type Int, not a list.' }]],
+               ['n + 1', ['n', { de: 'Dann bleibt das Ergebnis 0: Jedes Element muss 1 dazuzählen.', en: 'Then the result stays 0: every element has to add 1.' }], ['1', { de: 'Dann wäre die Länge jeder nicht leeren Liste 1; das Ergebnis n für den Rest muss erhöht werden.', en: 'Then the length of every non-empty list would be 1; the result n for the rest has to be increased.' }]]],
+        expl: { de: 'foldr f z [x1, x2, x3] = f x1 (f x2 (f x3 z)). Die Funktion bekommt das Element und das Ergebnis für den Rest; z ist das Ergebnis für die leere Liste. summeQuadrate [1, 2, 3] = 14, laenge "abc" = 3.', en: 'foldr f z [x1, x2, x3] = f x1 (f x2 (f x3 z)). The function gets the element and the result for the rest; z is the result for the empty list. summeQuadrate [1, 2, 3] = 14, laenge "abc" = 3.' } },
+      { id: 'h9', type: 'gaps', gpts: [1, 3], title: { de: 'Programmieren: Baum spiegeln', en: 'Programming: mirroring a tree' },
+        q: { de: 'Gegeben ist data Baum = Blatt | Knoten Baum Int Baum (wie in Aufgabe 6). spiegel soll in jedem Knoten den linken und rechten Teilbaum vertauschen. Ergänzen Sie die Lücken.', en: 'Given data Baum = Blatt | Knoten Baum Int Baum (as in task 6). spiegel should swap the left and right subtree in every node. Fill in the gaps.' },
+        code: 'spiegel :: Baum -> Baum\nspiegel Blatt          = {0}\nspiegel (Knoten l x r) = {1}',
+        gaps: [['Blatt', ['0', { de: 'spiegel liefert einen Baum, keine Zahl.', en: 'spiegel returns a tree, not a number.' }], ['[]', { de: 'Baum ist ein eigener Datentyp, keine Liste: Der leere Baum heißt Blatt.', en: 'Baum is a data type of its own, not a list: the empty tree is called Blatt.' }]],
+               ['Knoten (spiegel r) x (spiegel l)', ['Knoten r x l', { de: 'Das vertauscht nur die oberste Ebene; die Teilbäume selbst müssen auch gespiegelt werden.', en: 'This swaps only the top level; the subtrees themselves must be mirrored too.' }], ['Knoten (spiegel l) x (spiegel r)', { de: 'Hier wird nichts vertauscht: Das Ergebnis ist wieder derselbe Baum.', en: 'Nothing is swapped here: the result is the same tree again.' }], ['Knoten spiegel r x spiegel l', { de: 'Ohne Klammern bekommt Knoten fünf Argumente (spiegel, r, x, spiegel, l): Typfehler.', en: 'Without brackets Knoten gets five arguments (spiegel, r, x, spiegel, l): a type error.' }]]],
+        expl: { de: 'Das Blatt bleibt ein Blatt. In einem Knoten werden die Teilbäume vertauscht und dabei selbst rekursiv gespiegelt.', en: 'A leaf stays a leaf. In a node the subtrees are swapped and mirrored recursively themselves.' } }
     ]
   },
   prolog: {
@@ -12958,8 +13104,16 @@ function taskMax(t) {
     case 'pquery': return t.queries.length;
     case 'mc': case 'pprog': return t.pts;
     case 'self': return t.checks.reduce((s, c) => s + c.p, 0);
+    case 'parsons': return t.pts;
+    case 'gaps': return t.gaps.reduce((s, g, i) => s + lxGp(t, i), 0);
   }
 }
+const lxGp = (t, i) => t.gpts ? t.gpts[i] : (t.gp || 1);
+/* parsons: all lines (model + distractors) in the student's order; the start order is shuffled per task, the same every time */
+function lxParAll(t) { return [...t.lines, ...(t.distract || []).map(d => d[0])]; }
+function lxParOrder(t, v) { const n = lxParAll(t).length; const o = String(v || '').split(',').filter(x => x !== '').map(Number); if (o.length === n && new Set(o).size === n && o.every(x => x >= 0 && x < n)) return o; const r = dRng(dHash('par#' + t.id)); let a; do { a = dShuffle([...Array(n).keys()], r); } while (a.every((x, i) => x === i)); return a; }
+function lxLCS(a, b) { const m = a.length, n = b.length, D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0)); for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = a[i - 1] === b[j - 1] ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]); return D[m][n]; }
+function lxGapOpts(t, i) { const g = t.gaps[i]; return dShuffle([g[0], ...g.slice(1).map(x => x[0])], dRng(dHash('gap#' + t.id + '#' + i))); }
 const normV = s => String(s ?? '').replace(/\s+/g, '').replace(/−/g, '-');
 function splitTop(s) { const out = []; let d = 0, cur = ''; for (const c of s) { if ('[('.includes(c)) d++; if ('])'.includes(c)) d--; if ((c === ',' || c === ';' || c === '\n') && d === 0) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); }
 function normAnswers(s) {
@@ -13014,6 +13168,21 @@ function gradeTask(l, t) {
       });
       res.pts = Math.round(t.pts * passed / t.tests.length); if (passed < t.tests.length && prog.trim()) res.tip = diagProg(t, res.items); break; }
     case 'self': t.checks.forEach((c, i) => { const ok = V('c' + i) === '1'; res.items.push({ ok }); if (ok) res.pts += c.p; }); break;
+    case 'parsons': {
+      const all = lxParAll(t), n = t.lines.length, ord = lxParOrder(t, V('0')), out = new Set(String(V('x')).split(',').filter(x => x !== '').map(Number));
+      const used = ord.filter(i => !out.has(i)), txt = used.map(i => all[i]);
+      const badIn = used.filter(i => i >= n), missing = [...out].filter(i => i < n);
+      const ok = txt.length === n && txt.every((x, k) => x === t.lines[k]);
+      const lcs = lxLCS(txt, t.lines);
+      const touched = V('0') !== '' || V('x') !== '';
+      /* partial credit above what a random order already shares with the solution (about half the lines) */
+      res.pts = ok ? t.pts : !touched ? 0 : Math.max(0, Math.round(t.pts * (lcs - badIn.length - missing.length - n / 2) / (n / 2)));
+      let tip = null;
+      if (!ok) { if (badIn.length) tip = { m: t.distract[badIn[0] - n][1] }; else if (missing.length) tip = { m: { de: `Die Zeile „${all[missing[0]].trim()}“ gehört zur Lösung.`, en: `The line “${all[missing[0]].trim()}” is part of the solution.` } }; else { const k = txt.findIndex((x, j) => x !== t.lines[j]); tip = { m: { de: `Ab Zeile ${k + 1} stimmt die Reihenfolge nicht: Dort gehört „${t.lines[k].trim()}“ hin.`, en: `From line ${k + 1} on the order is wrong: “${t.lines[k].trim()}” belongs there.` } }; } }
+      res.items.push({ ok, tip });
+      let k = 0; res.rowOk = ord.map(i => { if (out.has(i)) return i >= n; const q = i < n && all[i] === t.lines[k]; k++; return q; });
+      break; }
+    case 'gaps': t.gaps.forEach((g, i) => { const v = V('g' + i), ok = v === g[0], w = g.slice(1).find(x => x[0] === v); res.items.push({ ok, exp: g[0], tip: w ? { m: w[1] } : null }); if (ok) res.pts += lxGp(t, i); }); break;
   }
   res.max = taskMax(t);
   return res;
@@ -13025,6 +13194,7 @@ function fb(ok, inner) { return `<div class="fb ${ok ? 'ok' : 'bad'}">${inner}</
 function taskHTML(l, t, idx) {
   const S = lxS(l), r = S.r[t.id], showSol = !!S.sol[t.id], V = k => S.v[t.id + ':' + k] ?? '';
   const key = k => `data-lx="${l}" data-t="${t.id}" data-k="${k}"`;
+  let sol = '';
   const mark = (i) => r && r.items[i] ? `<span class="lxm ${r.items[i].ok ? 'yes' : 'no'}">${r.items[i].ok ? '✓' : '✗'}</span>` : '';
   let body = '';
   switch (t.type) {
@@ -13054,13 +13224,24 @@ function taskHTML(l, t, idx) {
       body = `<label class="f" for="lx-${t.id}"><span>${lt('pg_prog')}</span><textarea id="lx-${t.id}" class="lxarea mono" rows="6" ${key('0')} spellcheck="false">${esc(V('0') || t.starter)}</textarea></label>
         <div class="lxtests">${t.tests.map((ts, i) => { const it = r && r.items[i]; return `<div class="lxtest ${it ? (it.ok ? 'yes' : 'no') : ''}"><span class="mono">?- ${esc(ts.q)}.</span><span class="small">${lt('t_want')} <span class="mono">${esc(ts.exp === false ? lt('t_none') : ts.exp === true ? lt('t_yes') : ts.exp.join(' ; '))}</span></span>${it ? `<span class="small">${it.ok ? '✓ ' + lt('t_ok') : '✗ ' + lt('t_got') + ' <span class="mono">' + esc(infoText(it.info)) + '</span>'}</span>` : ''}</div>`; }).join('')}</div>` + (r && r.tip ? dgBox(r.tip) : '');
       break;
+    case 'parsons': {
+      const all = lxParAll(t), ord = lxParOrder(t, V('0')), out = new Set(String(V('x')).split(',').filter(x => x !== '').map(Number)), nd = (t.distract || []).length;
+      body = `<p class="small muted">${lt('par_hint')}${nd ? ' ' + (nd === 1 ? lt('par_n1') : lt('par_n', { n: nd })) : ''}</p><ol class="lxpar" data-lxpl="${l}" data-t="${t.id}">${ord.map((li, p) => { const ro = r && r.rowOk ? r.rowOk[p] : null; return `<li class="lxpar-r${out.has(li) ? ' out' : ''}${ro === true ? ' yes' : ro === false ? ' no' : ''}" data-li="${li}"><code class="mono">${esc(all[li])}</code><span class="lxpar-b"><button type="button" class="lxpar-btn" data-lxpar="up" aria-label="${esc(lt('par_up'))}" ${p === 0 ? 'disabled' : ''}>↑</button><button type="button" class="lxpar-btn" data-lxpar="down" aria-label="${esc(lt('par_down'))}" ${p === ord.length - 1 ? 'disabled' : ''}>↓</button>${nd ? `<label class="kcheck small"><input type="checkbox" class="lxpar-x" data-lxparx="1" ${out.has(li) ? 'checked' : ''}> ${esc(lt('par_out'))}</label>` : ''}</span></li>`; }).join('')}</ol>`;
+      if (r && !r.items[0].ok && r.items[0].tip) body += dgBox(r.items[0].tip);
+      if (showSol) sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.lines.join('\n'))}${t.expl ? `<p>${esc(L(t.expl))}</p>` : ''}</div>`;
+      break; }
+    case 'gaps': {
+      const parts = esc(t.code).replace(/\{(\d+)\}/g, (_, j) => { const i = +j, it = r && r.items[i]; return `<span class="lxgap${it ? (it.ok ? ' yes' : ' no') : ''}"><select class="mono" ${key('g' + i)} aria-label="${esc(lt('gap'))} ${i + 1}"><option value="">${i + 1}: …</option>${lxGapOpts(t, i).map(o => `<option value="${esc(o)}" ${V('g' + i) === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`; });
+      body = `<p class="small muted">${lt('gap_hint')}</p><pre class="code lxgaps">${parts}</pre>`;
+      if (r) body += `<div class="lxgapfb">${r.items.map((it, i) => it.ok ? '' : `<div><b>${esc(lt('gap'))} ${i + 1}</b>${showSol ? ` <span class="lxexp">${lt('expected')} <b class="mono">${esc(it.exp)}</b></span>` : ''}${dgBox(it.tip)}</div>`).join('')}</div>`;
+      if (showSol) sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.code.replace(/\{(\d+)\}/g, (_, j) => t.gaps[+j][0]))}${t.expl ? `<p>${esc(L(t.expl))}</p>` : ''}</div>`;
+      break; }
     case 'self':
       body = `<p class="small muted">${lt('self_txt')}</p><label class="f" for="lx-${t.id}"><span>${lt('self_area')}</span><textarea id="lx-${t.id}" class="lxarea mono" rows="8" ${key('0')} spellcheck="false">${esc(V('0'))}</textarea></label>`;
       if (showSol) body += `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}<div class="lxchecks">${t.checks.map((c, i) => `<label class="kcheck"><input type="checkbox" ${key('c' + i)} ${V('c' + i) === '1' ? 'checked' : ''}> <span>${esc(L(c.t))} <span class="muted">(${c.p} ${lt('pts')})</span></span></label>`).join('')}</div></div>`;
       break;
   }
-  let sol = '';
-  if (showSol && t.expl) sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
+  if (showSol && t.expl && t.type !== 'parsons' && t.type !== 'gaps') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
   if (showSol && t.anim) sol += tpHTML('lx-' + t.id + '-' + lang, t._anim && t._anim.lang === lang ? t._anim.spec : (t._anim = { lang, spec: t.anim() }).spec);
   if (showSol && t.type === 'pprog') sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}</div>`;
   if (showSol && t.type === 'lines') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><pre class="code">${esc(t.answer.join('\n'))}</pre><span>${esc(L(t.expl))}</span></div>`;
@@ -13120,14 +13301,41 @@ function rerenderTask(l, id) {
 function handleLX(e) {
   const b = e.target.closest('[data-lxact]'); if (!b) return;
   const l = b.dataset.lx, act = b.dataset.lxact, S = lxS(l), id = b.dataset.t;
-  if (act === 'check') { const tk = LX[l].tasks.find(x => x.id === id); S.r[id] = gradeTask(l, tk); if (l !== 'mock') stRecordTask(tk, S.r[id]); rerenderTask(l, id); }
+  if (act === 'check') { const tk = LX[l].tasks.find(x => x.id === id); S.r[id] = gradeTask(l, tk); gcEvent('training-geprueft-' + l); if (l !== 'mock') stRecordTask(tk, S.r[id]); rerenderTask(l, id); }
   else if (act === 'sol') { S.sol[id] = !S.sol[id]; const tk = LX[l].tasks.find(x => x.id === id); if (tk.type === 'self') S.r[id] = gradeTask(l, tk); rerenderTask(l, id); }
   else if (act === 'checkall') { LX[l].tasks.forEach(tk => { if (tk.type !== 'self' || S.sol[tk.id]) { S.r[tk.id] = gradeTask(l, tk); stRecordTask(tk, S.r[tk.id]); } }); renderLX(l); }
   else if (act === 'reset') { ST.LX[l] = { v: {}, r: {}, sol: {} }; renderLX(l); }
   else if (act === 'pgrun') { S.pg = PL.run(S.v['pg:prog'] ?? FAM, S.v['pg:q'] ?? 'grossvater(hans, E)'); const pg = document.getElementById('pg'); if (pg) pg.outerHTML = playgroundHTML(); }
   snapshot();
 }
+function lxParEvent(e) {
+  const btn = e.target.closest('[data-lxpar]'), chk = e.target.closest('[data-lxparx]');
+  if (!btn && !(chk && e.type === 'change')) return false;
+  const ol = e.target.closest('[data-lxpl]'); if (!ol) return false;
+  const l = ol.dataset.lxpl, id = ol.dataset.t, S = lxS(l), t = LX[l] && LX[l].tasks.find(x => x.id === id); if (!t) return true;
+  if (l === 'mock' && typeof MOCK !== 'undefined' && MOCK.phase !== 'run') return true;
+  const li = e.target.closest('[data-li]'), idx = +li.dataset.li;
+  if (btn) {
+    const ord = lxParOrder(t, S.v[id + ':0']), p = ord.indexOf(idx), q = btn.dataset.lxpar === 'up' ? p - 1 : p + 1;
+    if (q < 0 || q >= ord.length) return true;
+    [ord[p], ord[q]] = [ord[q], ord[p]]; S.v[id + ':0'] = ord.join(',');
+    const sib = btn.dataset.lxpar === 'up' ? li.previousElementSibling : li.nextElementSibling;
+    if (btn.dataset.lxpar === 'up') ol.insertBefore(li, sib); else ol.insertBefore(sib, li);
+    ol.querySelectorAll('.lxpar-r').forEach((r, i, all) => { r.classList.remove('yes', 'no'); r.querySelector('[data-lxpar="up"]').disabled = i === 0; r.querySelector('[data-lxpar="down"]').disabled = i === all.length - 1; });
+    li.querySelector(`[data-lxpar="${btn.dataset.lxpar}"]`)?.focus({ preventScroll: true });
+    if (li.querySelector(`[data-lxpar="${btn.dataset.lxpar}"]`)?.disabled) li.querySelector('.lxpar-btn:not([disabled])')?.focus({ preventScroll: true });
+  } else {
+    const out = new Set(String(S.v[id + ':x'] || '').split(',').filter(x => x !== '').map(Number));
+    if (chk.checked) out.add(idx); else out.delete(idx);
+    S.v[id + ':x'] = [...out].join(','); li.classList.toggle('out', chk.checked);
+  }
+  if (l === 'mock') { MOCK.lxv = S.v; mkSave(); } else snapshot();
+  return true;
+}
+document.addEventListener('click', e => { lxParEvent(e); });
+document.addEventListener('change', e => { lxParEvent(e); });
 function handleLXInput(e) {
+  if (e.target.closest('[data-lxparx]')) return;
   const i = e.target.closest('[data-lx][data-k]'); if (!i) return;
   const l = i.dataset.lx, S = lxS(l), k = i.dataset.t + ':' + i.dataset.k;
   if (i.type === 'checkbox') {

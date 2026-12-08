@@ -586,6 +586,7 @@ body.touring{overflow:hidden}
 .pr-task{padding:14px 0 16px;border-top:1px solid #ccc}
 .pr-code{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;padding:8px 10px;margin:6px 0 10px;white-space:pre-wrap;color:#111}
 .pr-blank{display:grid;gap:0;margin:6px 0}
+.pr-par{margin:6px 0;padding-left:2em;display:grid;gap:2px;overflow-x:auto;max-width:100%}.pr-gapopts li{overflow-wrap:anywhere}.pr-par .mono{white-space:pre;font-size:12.5px}.pr-gapopts{margin:6px 0;padding-left:1.2em;display:grid;gap:4px;list-style:none}.pr-gapopts .box{display:inline-block;width:11px;height:11px;border:1px solid #333;margin:0 4px 0 10px;vertical-align:-1px}.pr-gapopts .mono{font-size:12.5px}
 .pr-box{height:125mm;max-height:70vh;border:1px solid #999;border-radius:4px;margin:8px 0}
 .pr-ah{font-family:var(--display);font-size:19px;margin:22px 0 0;padding-top:10px;border-top:2px solid #333;display:flex;gap:12px;align-items:baseline}.pr-ah em{margin-left:auto;font-style:normal;font-size:14px}
 .pr-aufgabe>.pr-task:first-of-type{border-top:0}.pr-kh-text{margin:6px 0 10px;padding-left:1.2em;display:grid;gap:3px}
@@ -686,6 +687,24 @@ body.touring{overflow:hidden}
 .dl-topic.t-htype{--tc:var(--c-haskell)}
 .dl-topic.t-unify{--tc:var(--c-prolog)}
 .dl-topic.t-hwp,.dl-topic.t-hinv{--tc:var(--c-hoare)}.dl-topic.t-jtree{--tc:var(--c-trees)}.dl-topic.t-khs,.dl-topic.t-khh{--tc:var(--c-classes)}
+.pf{max-width:980px;margin:0 0 16px;padding:10px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}.pf summary{cursor:pointer;font-family:var(--display);font-weight:600}.pf p{margin:8px 0}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:10px 0}.pf-row .f{display:grid;gap:4px;min-width:min(260px,100%)}.pf-row input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}.pf-del{color:var(--muted);margin-right:6px}
+.pf-badge{margin:0 0 10px;color:var(--muted)}
+.lxpar{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px;counter-reset:pl}
+.lxpar-r{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 34px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);position:relative;min-width:0}
+.lxpar-r::before{counter-increment:pl;content:counter(pl);position:absolute;left:9px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lxpar-r code{flex:1;white-space:pre;overflow-x:auto;font-size:14px;background:none;padding:0}
+.lxpar-r.out{opacity:.55;border-style:dashed}.lxpar-r.out code{text-decoration:line-through}
+.lxpar-r.yes{border-color:var(--ok)}.lxpar-r.no{border-color:var(--bad);background:var(--bad-soft)}
+.lxpar-b{display:flex;gap:4px;align-items:center;flex:none}
+.lxpar-btn{width:34px;height:34px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer}
+.lxpar-btn:disabled{opacity:.35;cursor:default}
+@media (pointer:coarse){.lxpar-btn{width:42px;height:42px}}
+@media (max-width:560px){.lxpar-r{flex-wrap:wrap}.lxpar-r code{flex-basis:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.lxpar-b{margin-left:auto}.lxpar-b .kcheck{font-size:13px}}
+.lxgaps{line-height:2.2;white-space:pre;overflow-x:auto}
+.lxgaps select{font-family:var(--mono);font-size:13px;padding:2px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.lxgap{border-radius:7px;padding:1px}.lxgap.yes{box-shadow:0 0 0 2px var(--ok)}.lxgap.no{box-shadow:0 0 0 2px var(--bad)}
+.lxgapfb{display:grid;gap:10px}
 .wk-pos{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);max-width:980px}.wk-pos p{flex-basis:100%;margin:0}
 .wk-pos-l{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--display);font-size:15px}.wk-pos select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%}
 .wk-pos-own{font-family:var(--display);font-size:14px;color:var(--warn)}#prog-thisweek .wk-pos{margin-top:8px}
@@ -1065,7 +1084,7 @@ svg.tv{width:100%;height:auto;display:block;overflow:visible}
 .kh-form{display:grid;gap:8px;min-width:0}
 .kh-row{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
 .kh-rh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.kh-rh b{min-width:9ch}
+.kh-rh b{min-width:9ch}.kh-nm{font-size:15px;font-weight:600;width:16ch;max-width:100%;padding:5px 8px;border:1px solid transparent;border-bottom-color:var(--rule);border-radius:6px;background:transparent;color:var(--ink)}.kh-nm:hover,.kh-nm:focus{border-color:var(--rule);background:var(--surface)}.kh-nm.bad{border-color:var(--bad)}
 .kh-up{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .kh-chip{font-size:13px;padding:4px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
 .kh-chip[aria-pressed="true"]{background:var(--c-classes);border-color:var(--c-classes);color:#fff}
@@ -2676,8 +2695,8 @@ Oma = renate.</pre>
     <a class="mock-card" href="#mock"><span class="mc-k"><span class="de">wie die echte Klausur · 6 Aufgaben · 120 Punkte</span><span class="en">like the real exam · 6 tasks · 120 points</span></span><span class="mc-t"><span class="de">Probeklausur</span><span class="en">Practice exam</span></span><span class="mc-d"><span class="de">Programmanalyse, Hoare-Kalkül, Klassenhierarchie, Programmierung in Java, Haskell und Prolog mit den Punkten der echten Klausur, jedes Mal neu zusammengestellt. Am Ende Punkte pro Aufgabe, eine geschätzte Note und deine typischen Fehler.</span><span class="en">Program analysis, Hoare logic, class hierarchy, programming in Java, Haskell and Prolog with the points of the real exam, put together anew every time. At the end: points per task, an estimated grade and your typical mistakes.</span></span><span class="mc-go"><span class="de">Probeklausur schreiben →</span><span class="en">Write a practice exam →</span></span></a>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk s-java"></i><i class="sk s-haskell"></i><i class="sk s-prolog"></i></span><span class="de">Programmiersprachen</span><span class="en">Programming languages</span></h3>
     <div class="parts">
-      <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 24 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">8 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, eine Methode schreiben.</span><span class="en">8 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, writing a method.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
-      <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 18 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">6 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Funktionen auf Bäumen.</span><span class="en">6 tasks: determining types, evaluation, pattern matching, lazy evaluation, functions on trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-java" href="#exam-java"><span class="pn">II · 40 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Java</span><span class="pd"><span class="de">11 Aufgaben: Ausgaben, Parameterübergabe, dynamisches Binden, Überladen, Rekursion, abstrakte Klassen, Programmieren mit Listen und Arrays (Zeilen ordnen, Lücken füllen, eine Methode schreiben).</span><span class="en">11 tasks: outputs, parameter passing, dynamic binding, overloading, recursion, abstract classes, programming with lists and arrays (ordering lines, filling gaps, writing a method).</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
+      <a class="part-card s s-haskell" href="#exam-haskell"><span class="pn">III · 34 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Haskell</span><span class="pd"><span class="de">9 Aufgaben: Typen bestimmen, Auswertung, Pattern Matching, Lazy Evaluation, Programmieren mit Rekursion, foldr und Bäumen.</span><span class="en">9 tasks: determining types, evaluation, pattern matching, lazy evaluation, programming with recursion, foldr and trees.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
       <a class="part-card s s-prolog" href="#exam-prolog"><span class="pn">IV · 23 <span class="de">Punkte</span><span class="en">points</span></span><span class="pt"><i class="sk" aria-hidden="true"></i>Prolog</span><span class="pd"><span class="de">6 Aufgaben: Unifikation, Anfragen mit Backtracking, drei Prädikate programmieren, dazu eine Prolog-Spielwiese.</span><span class="en">6 tasks: unification, queries with backtracking, programming three predicates, plus a Prolog playground.</span></span><span class="go"><span class="de">Training starten →</span><span class="en">Start training →</span></span></a>
     </div></div>
     <div class="grp"><h3 class="grp-h"><span class="grp-keys" aria-hidden="true"><i class="sk t s-hoare"></i><i class="sk t s-trees"></i><i class="sk t s-classes"></i></span><span class="de">Themen quer durch die Sprachen</span><span class="en">Topics across the languages</span></h3>
@@ -2724,7 +2743,7 @@ Oma = renate.</pre>
 <footer>
   <div id="install-box" class="install-box"></div>
   <p><span class="de">Unabhängige Lernhilfe für Studierende im ersten Jahr. Kein offizielles Angebot der RWTH Aachen.</span><span class="en">Independent study aid for first-year students. Not an official RWTH Aachen offering.</span></p>
-  <p class="small"><span class="de">Besuche werden anonym mit <a href="https://www.goatcounter.com/">GoatCounter</a> gezählt: ohne Cookies, ohne persönliche Daten. Deine Antworten und dein Fortschritt bleiben nur in deinem Browser.</span><span class="en">Visits are counted anonymously with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. Your answers and progress stay only in your browser.</span></p>
+  <p class="small"><span class="de">Besuche werden anonym mit <a href="https://www.goatcounter.com/">GoatCounter</a> gezählt: ohne Cookies, ohne persönliche Daten. Gezählt werden die aufgerufenen Seiten und einige Aktionen, nur mit ihrem Namen (etwa „Probeklausur abgegeben“ oder „Täglich fertig“). Deine Antworten, Punkte und dein Fortschritt bleiben nur in deinem Browser.</span><span class="en">Visits are counted anonymously with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. What is counted is the pages opened and a few actions, by their name only (such as “practice exam handed in” or “Daily done”). Your answers, points and progress stay only in your browser.</span></p>
   <p><span class="de">Quellen:</span><span class="en">Sources:</span>
     <a href="https://sc.informatik.rwth-aachen.de/wp-content/uploads/2025/10/2025-WS-Erstsemestereinfuehrung-BSInf.pdf">Erstsemester-Facheinführung BSInf WS 2025/26</a> ·
     <a href="https://verify.rwth-aachen.de/">LuFG Informatik 2 (Programmierung)</a> ·

@@ -9,6 +9,7 @@ const LXT = {
     q_hint: 'Antworten in der Reihenfolge, in der Prolog sie findet, durch Komma oder ; getrennt. Keine Antwort: false. Erfolg ohne Bindung: true.',
     run_tests: 'Tests ausführen', test: 'Test', t_ok: 'bestanden', t_fail: 'nicht bestanden', t_got: 'Prolog liefert:', t_want: 'Erwartet:', t_none: 'keine Antwort (false)', t_yes: 'true',
     t_extra: 'mehr oder andere Antworten als erwartet', perr_limit: 'Abbruch nach zu vielen Schritten (Endlosschleife?).', perr_unknown: 'Unbekanntes Prädikat {d}.', perr_syntax: 'Syntaxfehler im Programm oder in der Anfrage.', perr_inst: 'Arithmetik mit ungebundener Variable.', perr_cut: 'Der Cut ! wird hier nicht unterstützt.',
+    par_hint: 'Mit ↑ und ↓ verschiebst du eine Zeile. Die Einrückung ist schon richtig.', par_out: 'gehört nicht dazu', par_up: 'Zeile nach oben', par_down: 'Zeile nach unten', par_n: '{n} Zeilen gehören nicht dazu.', par_n1: 'Eine Zeile gehört nicht dazu.', gap_hint: 'Wähle für jede Lücke den passenden Ausdruck.', gap: 'Lücke',
     self_txt: 'Schreibe deine Lösung zuerst selbst (auf Papier oder hier). Öffne dann die Musterlösung und hake ab, was deine Lösung erfüllt.', self_area: 'Deine Lösung (wird nicht automatisch geprüft)', self_pts: 'selbst bewertet',
     mc_pick: 'Wähle eine Antwort.', type_ph: 'z. B. Num a => a -> a', val_ph: 'Wert', num_ph: 'Zahl', err_type: 'Der Typ ist nicht lesbar. Beispiel: (a -> b) -> [a] -> [b]',
     pg_title: 'Prolog-Spielwiese', pg_txt: 'Probiere eigene Programme und Anfragen aus. Unterstützt werden reines Prolog, Listen, is/2, Vergleiche, = , \\= und \\+.', pg_prog: 'Programm', pg_query: 'Anfrage', pg_run: 'Ausführen', pg_noans: 'false.', pg_more: 'weitere Antworten vorhanden …',
@@ -23,6 +24,7 @@ const LXT = {
     q_hint: 'Answers in the order Prolog finds them, separated by commas or ;. No answer: false. Success without bindings: true.',
     run_tests: 'Run tests', test: 'Test', t_ok: 'passed', t_fail: 'failed', t_got: 'Prolog returns:', t_want: 'Expected:', t_none: 'no answer (false)', t_yes: 'true',
     t_extra: 'more or different answers than expected', perr_limit: 'Stopped after too many steps (infinite loop?).', perr_unknown: 'Unknown predicate {d}.', perr_syntax: 'Syntax error in the program or the query.', perr_inst: 'Arithmetic with an unbound variable.', perr_cut: 'The cut ! is not supported here.',
+    par_hint: 'Use ↑ and ↓ to move a line. The indentation is already right.', par_out: 'does not belong', par_up: 'Move line up', par_down: 'Move line down', par_n: '{n} lines do not belong.', par_n1: 'One line does not belong.', gap_hint: 'Choose the right expression for every gap.', gap: 'Gap',
     self_txt: 'Write your own solution first (on paper or here). Then open the model solution and tick what your solution achieves.', self_area: 'Your solution (not checked automatically)', self_pts: 'self-assessed',
     mc_pick: 'Pick an answer.', type_ph: 'e.g. Num a => a -> a', val_ph: 'value', num_ph: 'number', err_type: 'The type cannot be read. Example: (a -> b) -> [a] -> [b]',
     pg_title: 'Prolog playground', pg_txt: 'Try your own programs and queries. Supported: pure Prolog, lists, is/2, comparisons, =, \\= and \\+.', pg_prog: 'Program', pg_query: 'Query', pg_run: 'Run', pg_noans: 'false.', pg_more: 'more answers available …',
@@ -170,7 +172,28 @@ class Kreis extends Form implements Zeichenbar {
                  { t: { de: 'Die Schleife läuft nur bis zur Mitte (a.length / 2)', en: 'The loop only runs to the middle (a.length / 2)' }, p: 1 },
                  { t: { de: 'Verglichen wird a[i] mit a[a.length - 1 - i]', en: 'It compares a[i] with a[a.length - 1 - i]' }, p: 2 },
                  { t: { de: 'Beim ersten Unterschied false, sonst am Ende true', en: 'false at the first difference, otherwise true at the end' }, p: 1 },
-                 { t: { de: 'Leeres Array und Länge 1 liefern true', en: 'Empty array and length 1 return true' }, p: 1 }] }
+                 { t: { de: 'Leeres Array und Länge 1 liefern true', en: 'Empty array and length 1 return true' }, p: 1 }] },
+      { id: 'j9', type: 'parsons', pts: 6, title: { de: 'Programmieren: sortiert einfügen', en: 'Programming: inserting in order' },
+        q: { de: 'Die Klasse Liste hat das Attribut Element kopf; die Werte sind aufsteigend sortiert (Element wie in Aufgabe 6: int wert, Element next). Bringen Sie die Zeilen der Methode fuegeSortiertEin in die richtige Reihenfolge, sodass x an der richtigen Stelle eingefügt wird.', en: 'The class Liste has the attribute Element kopf; the values are sorted in ascending order (Element as in task 6: int wert, Element next). Put the lines of the method fuegeSortiertEin in the right order so that x is inserted in the right place.' },
+        lines: ['void fuegeSortiertEin(int x) {', '    if (kopf == null || x <= kopf.wert) {', '        kopf = new Element(x, kopf);', '        return;', '    }', '    Element e = kopf;', '    while (e.next != null && e.next.wert < x) {', '        e = e.next;', '    }', '    e.next = new Element(x, e.next);', '}'],
+        distract: [['    while (e != null && e.wert < x) {', { de: 'Diese Schleife läuft bis hinter die Einfügestelle: Am Ende ist e null oder schon das größere Element, und vor e kann man in einer einfach verketteten Liste nicht mehr einfügen. Man bleibt deshalb beim Vorgänger stehen und schaut auf e.next.', en: 'This loop runs past the insertion point: at the end e is null or already the larger element, and in a singly linked list you can no longer insert before e. So you stop at the predecessor and look at e.next.' }],
+                   ['    e.next = new Element(x, null);', { de: 'So ginge der Rest der Liste verloren: Das neue Element muss auf den alten Nachfolger e.next zeigen.', en: 'This would lose the rest of the list: the new element must point to the old successor e.next.' }]],
+        expl: { de: 'Sonderfall zuerst: Ist die Liste leer oder x nicht größer als der erste Wert, wird x der neue kopf. Sonst läuft e bis zum letzten Element, dessen Nachfolger noch kleiner als x ist, und das neue Element wird zwischen e und e.next gehängt.', en: 'Special case first: if the list is empty or x is not larger than the first value, x becomes the new kopf. Otherwise e walks to the last element whose successor is still smaller than x, and the new element is hooked in between e and e.next.' } },
+      { id: 'j10', type: 'gaps', gp: 2, title: { de: 'Programmieren: Maximum rekursiv', en: 'Programming: maximum recursively' },
+        q: { de: 'Ergänzen Sie die rekursive Methode, die den größten Wert einer nicht leeren Liste liefert (Element wie in Aufgabe 6).', en: 'Complete the recursive method that returns the largest value of a non-empty list (Element as in task 6).' },
+        code: 'static int max(Element e) {\n    if ({0}) {\n        return e.wert;\n    }\n    int rest = {1};\n    return {2};\n}',
+        gaps: [['e.next == null', ['e == null', { de: 'Die Liste ist nicht leer; bei e == null wäre e.wert eine NullPointerException. Der Rekursionsanker ist das letzte Element.', en: 'The list is not empty; with e == null, e.wert would be a NullPointerException. The base case is the last element.' }], ['e.wert == 0', { de: 'Der Wert sagt nichts über das Ende der Liste. Bei einer 0 bräche die Rekursion zu früh ab, ohne 0 liefe sie bis null und stürzte ab.', en: 'The value says nothing about the end of the list. At a 0 the recursion would stop too early, without a 0 it would run to null and crash.' }]],
+               ['max(e.next)', ['max(e)', { de: 'Ruft sich mit demselben Argument auf: Endlosrekursion (StackOverflowError).', en: 'Calls itself with the same argument: infinite recursion (StackOverflowError).' }], ['e.next.wert', { de: 'Das ist nur der nächste Wert, nicht das Maximum der ganzen Restliste.', en: 'That is only the next value, not the maximum of the whole rest of the list.' }]],
+               ['Math.max(e.wert, rest)', ['rest', { de: 'Dann wird e.wert nie berücksichtigt: Für die Liste 5, 2 käme 2 heraus.', en: 'Then e.wert is never taken into account: for the list 5, 2 the result would be 2.' }], ['e.wert + rest', { de: 'Das berechnet die Summe, nicht das Maximum.', en: 'That computes the sum, not the maximum.' }]]],
+        expl: { de: 'Rekursionsanker ist das letzte Element (e.next == null), sein Wert ist das Maximum. Sonst ist das Maximum der größere von e.wert und dem Maximum der Restliste.', en: 'The base case is the last element (e.next == null); its value is the maximum. Otherwise the maximum is the larger of e.wert and the maximum of the rest of the list.' } },
+      { id: 'j11', type: 'gaps', title: { de: 'Programmieren: sortiert?', en: 'Programming: sorted?' },
+        q: { de: 'Ergänzen Sie die Methode so, dass sie genau dann true liefert, wenn a aufsteigend sortiert ist (gleiche Werte nebeneinander sind erlaubt).', en: 'Complete the method so that it returns true exactly when a is sorted in ascending order (equal values next to each other are allowed).' },
+        code: 'static boolean istSortiert(int[] a) {\n    for (int i = {0}; i < a.length; i++) {\n        if ({1}) {\n            return {2};\n        }\n    }\n    return {3};\n}',
+        gaps: [['1', ['0', { de: 'Für i = 0 greift a[i - 1] auf a[-1] zu: ArrayIndexOutOfBoundsException. Verglichen wird jedes Element mit seinem Vorgänger, also ab i = 1.', en: 'For i = 0, a[i - 1] accesses a[-1]: ArrayIndexOutOfBoundsException. Every element is compared with its predecessor, so from i = 1.' }]],
+               ['a[i - 1] > a[i]', ['a[i - 1] >= a[i]', { de: 'Dann gälte 1, 1, 2 als nicht sortiert. Gleiche Nachbarn sind erlaubt; falsch ist nur ein größerer Vorgänger.', en: 'Then 1, 1, 2 would count as unsorted. Equal neighbours are allowed; only a larger predecessor is wrong.' }], ['a[i] > a[i + 1]', { de: 'Für das letzte i greift a[i + 1] hinter das Array: ArrayIndexOutOfBoundsException.', en: 'For the last i, a[i + 1] reaches past the array: ArrayIndexOutOfBoundsException.' }]],
+               ['false', ['true', { de: 'Beim ersten Paar in falscher Reihenfolge steht das Ergebnis schon fest: nicht sortiert.', en: 'At the first pair in the wrong order the result is already settled: not sorted.' }]],
+               ['true', ['false', { de: 'Läuft die Schleife ohne Fund durch, ist das Array sortiert, auch das leere Array und eines mit einem Element.', en: 'If the loop finishes without a find, the array is sorted, including the empty array and one with a single element.' }]]],
+        expl: { de: 'Jedes Element ab Index 1 wird mit seinem Vorgänger verglichen. Beim ersten größeren Vorgänger ist das Array nicht sortiert; sonst ist es sortiert.', en: 'Every element from index 1 on is compared with its predecessor. At the first larger predecessor the array is not sorted; otherwise it is sorted.' } }
     ]
   },
   haskell: {
@@ -223,7 +246,27 @@ tiefe (Knoten l _ r) = 1 + max (tiefe l) (tiefe r)
         checks: [{ t: { de: 'Je eine Gleichung für Blatt und für Knoten (Pattern Matching)', en: 'One equation for Blatt and one for Knoten (pattern matching)' }, p: 2 },
                  { t: { de: 'summe ruft sich auf beiden Teilbäumen auf', en: 'summe recurses on both subtrees' }, p: 1 },
                  { t: { de: 'tiefe rechnet 1 + max der beiden Teilbäume', en: 'tiefe computes 1 + max of the two subtrees' }, p: 2 },
-                 { t: { de: 'Typsignaturen angegeben', en: 'Type signatures given' }, p: 1 }] }
+                 { t: { de: 'Typsignaturen angegeben', en: 'Type signatures given' }, p: 1 }] },
+      { id: 'h7', type: 'gaps', gp: 2, title: { de: 'Programmieren: zählen mit Prädikat', en: 'Programming: counting with a predicate' },
+        q: { de: 'anzahl p xs soll zählen, wie viele Elemente von xs die Bedingung p erfüllen. Ergänzen Sie die Lücken.', en: 'anzahl p xs should count how many elements of xs satisfy the condition p. Fill in the gaps.' },
+        code: 'anzahl :: (a -> Bool) -> [a] -> Int\nanzahl p []     = {0}\nanzahl p (x:xs)\n  | {1}       = 1 + anzahl p xs\n  | otherwise = {2}',
+        gaps: [['0', ['[]', { de: 'Der Ergebnistyp ist Int, keine Liste: [] passt nicht zum Typ.', en: 'The result type is Int, not a list: [] does not fit the type.' }], ['1', { de: 'Die leere Liste enthält kein passendes Element. Mit 1 wäre jedes Ergebnis um 1 zu groß.', en: 'The empty list contains no matching element. With 1 every result would be 1 too large.' }]],
+               ['p x', ['x', { de: 'x hat den Typ a, ein Wächter braucht aber einen Bool. Erst p x prüft das Element.', en: 'x has the type a, but a guard needs a Bool. Only p x checks the element.' }], ['p xs', { de: 'p erwartet ein einzelnes Element (Typ a), nicht die Restliste.', en: 'p expects a single element (type a), not the rest of the list.' }]],
+               ['anzahl p xs', ['0', { de: 'Dann hört das Zählen beim ersten nicht passenden Element auf. Der Rest der Liste muss weiter durchsucht werden.', en: 'Then counting stops at the first element that does not match. The rest of the list must still be searched.' }], ['anzahl xs', { de: 'anzahl braucht zwei Argumente; das Prädikat p fehlt. Das ist ein Typfehler.', en: 'anzahl needs two arguments; the predicate p is missing. That is a type error.' }]]],
+        expl: { de: 'Leere Liste: 0. Sonst entscheidet der Wächter p x, ob das erste Element mitzählt; in beiden Fällen geht es mit anzahl p xs auf dem Rest weiter. Zum Beispiel anzahl even [1, 2, 4] = 2.', en: 'Empty list: 0. Otherwise the guard p x decides whether the first element counts; in both cases it continues with anzahl p xs on the rest. For example anzahl even [1, 2, 4] = 2.' } },
+      { id: 'h8', type: 'gaps', gp: 2, title: { de: 'Programmieren: mit foldr', en: 'Programming: with foldr' },
+        q: { de: 'summeQuadrate soll die Summe der Quadrate liefern, laenge die Länge einer Liste, beide mit foldr. Ergänzen Sie die Lücken.', en: 'summeQuadrate should return the sum of the squares, laenge the length of a list, both with foldr. Fill in the gaps.' },
+        code: 'summeQuadrate :: [Int] -> Int\nsummeQuadrate xs = foldr {0} {1} xs\n\nlaenge :: [a] -> Int\nlaenge = foldr (\\_ n -> {2}) 0',
+        gaps: [['(\\x acc -> x * x + acc)', ['(\\acc x -> acc * acc + x)', { de: 'Bei foldr bekommt die Funktion zuerst das Listenelement, dann das Ergebnis für den Rest: \\x acc -> … . Hier würde das Zwischenergebnis quadriert.', en: 'With foldr the function gets the list element first, then the result for the rest: \\x acc -> … . Here the intermediate result would be squared.' }], ['(\\x acc -> x * acc)', { de: 'Das multipliziert statt zu addieren; mit dem Startwert 0 käme immer 0 heraus.', en: 'This multiplies instead of adding; with the start value 0 the result would always be 0.' }]],
+               ['0', ['1', { de: 'Der Startwert einer Summe ist 0, das neutrale Element der Addition. Mit 1 wäre jedes Ergebnis um 1 zu groß.', en: 'The start value of a sum is 0, the neutral element of addition. With 1 every result would be 1 too large.' }], ['[]', { de: 'Der Startwert hat den Ergebnistyp Int, keine Liste.', en: 'The start value has the result type Int, not a list.' }]],
+               ['n + 1', ['n', { de: 'Dann bleibt das Ergebnis 0: Jedes Element muss 1 dazuzählen.', en: 'Then the result stays 0: every element has to add 1.' }], ['1', { de: 'Dann wäre die Länge jeder nicht leeren Liste 1; das Ergebnis n für den Rest muss erhöht werden.', en: 'Then the length of every non-empty list would be 1; the result n for the rest has to be increased.' }]]],
+        expl: { de: 'foldr f z [x1, x2, x3] = f x1 (f x2 (f x3 z)). Die Funktion bekommt das Element und das Ergebnis für den Rest; z ist das Ergebnis für die leere Liste. summeQuadrate [1, 2, 3] = 14, laenge "abc" = 3.', en: 'foldr f z [x1, x2, x3] = f x1 (f x2 (f x3 z)). The function gets the element and the result for the rest; z is the result for the empty list. summeQuadrate [1, 2, 3] = 14, laenge "abc" = 3.' } },
+      { id: 'h9', type: 'gaps', gpts: [1, 3], title: { de: 'Programmieren: Baum spiegeln', en: 'Programming: mirroring a tree' },
+        q: { de: 'Gegeben ist data Baum = Blatt | Knoten Baum Int Baum (wie in Aufgabe 6). spiegel soll in jedem Knoten den linken und rechten Teilbaum vertauschen. Ergänzen Sie die Lücken.', en: 'Given data Baum = Blatt | Knoten Baum Int Baum (as in task 6). spiegel should swap the left and right subtree in every node. Fill in the gaps.' },
+        code: 'spiegel :: Baum -> Baum\nspiegel Blatt          = {0}\nspiegel (Knoten l x r) = {1}',
+        gaps: [['Blatt', ['0', { de: 'spiegel liefert einen Baum, keine Zahl.', en: 'spiegel returns a tree, not a number.' }], ['[]', { de: 'Baum ist ein eigener Datentyp, keine Liste: Der leere Baum heißt Blatt.', en: 'Baum is a data type of its own, not a list: the empty tree is called Blatt.' }]],
+               ['Knoten (spiegel r) x (spiegel l)', ['Knoten r x l', { de: 'Das vertauscht nur die oberste Ebene; die Teilbäume selbst müssen auch gespiegelt werden.', en: 'This swaps only the top level; the subtrees themselves must be mirrored too.' }], ['Knoten (spiegel l) x (spiegel r)', { de: 'Hier wird nichts vertauscht: Das Ergebnis ist wieder derselbe Baum.', en: 'Nothing is swapped here: the result is the same tree again.' }], ['Knoten spiegel r x spiegel l', { de: 'Ohne Klammern bekommt Knoten fünf Argumente (spiegel, r, x, spiegel, l): Typfehler.', en: 'Without brackets Knoten gets five arguments (spiegel, r, x, spiegel, l): a type error.' }]]],
+        expl: { de: 'Das Blatt bleibt ein Blatt. In einem Knoten werden die Teilbäume vertauscht und dabei selbst rekursiv gespiegelt.', en: 'A leaf stays a leaf. In a node the subtrees are swapped and mirrored recursively themselves.' } }
     ]
   },
   prolog: {
@@ -273,8 +316,16 @@ function taskMax(t) {
     case 'pquery': return t.queries.length;
     case 'mc': case 'pprog': return t.pts;
     case 'self': return t.checks.reduce((s, c) => s + c.p, 0);
+    case 'parsons': return t.pts;
+    case 'gaps': return t.gaps.reduce((s, g, i) => s + lxGp(t, i), 0);
   }
 }
+const lxGp = (t, i) => t.gpts ? t.gpts[i] : (t.gp || 1);
+/* parsons: all lines (model + distractors) in the student's order; the start order is shuffled per task, the same every time */
+function lxParAll(t) { return [...t.lines, ...(t.distract || []).map(d => d[0])]; }
+function lxParOrder(t, v) { const n = lxParAll(t).length; const o = String(v || '').split(',').filter(x => x !== '').map(Number); if (o.length === n && new Set(o).size === n && o.every(x => x >= 0 && x < n)) return o; const r = dRng(dHash('par#' + t.id)); let a; do { a = dShuffle([...Array(n).keys()], r); } while (a.every((x, i) => x === i)); return a; }
+function lxLCS(a, b) { const m = a.length, n = b.length, D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0)); for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = a[i - 1] === b[j - 1] ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]); return D[m][n]; }
+function lxGapOpts(t, i) { const g = t.gaps[i]; return dShuffle([g[0], ...g.slice(1).map(x => x[0])], dRng(dHash('gap#' + t.id + '#' + i))); }
 const normV = s => String(s ?? '').replace(/\s+/g, '').replace(/−/g, '-');
 function splitTop(s) { const out = []; let d = 0, cur = ''; for (const c of s) { if ('[('.includes(c)) d++; if ('])'.includes(c)) d--; if ((c === ',' || c === ';' || c === '\n') && d === 0) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); }
 function normAnswers(s) {
@@ -329,6 +380,21 @@ function gradeTask(l, t) {
       });
       res.pts = Math.round(t.pts * passed / t.tests.length); if (passed < t.tests.length && prog.trim()) res.tip = diagProg(t, res.items); break; }
     case 'self': t.checks.forEach((c, i) => { const ok = V('c' + i) === '1'; res.items.push({ ok }); if (ok) res.pts += c.p; }); break;
+    case 'parsons': {
+      const all = lxParAll(t), n = t.lines.length, ord = lxParOrder(t, V('0')), out = new Set(String(V('x')).split(',').filter(x => x !== '').map(Number));
+      const used = ord.filter(i => !out.has(i)), txt = used.map(i => all[i]);
+      const badIn = used.filter(i => i >= n), missing = [...out].filter(i => i < n);
+      const ok = txt.length === n && txt.every((x, k) => x === t.lines[k]);
+      const lcs = lxLCS(txt, t.lines);
+      const touched = V('0') !== '' || V('x') !== '';
+      /* partial credit above what a random order already shares with the solution (about half the lines) */
+      res.pts = ok ? t.pts : !touched ? 0 : Math.max(0, Math.round(t.pts * (lcs - badIn.length - missing.length - n / 2) / (n / 2)));
+      let tip = null;
+      if (!ok) { if (badIn.length) tip = { m: t.distract[badIn[0] - n][1] }; else if (missing.length) tip = { m: { de: `Die Zeile „${all[missing[0]].trim()}“ gehört zur Lösung.`, en: `The line “${all[missing[0]].trim()}” is part of the solution.` } }; else { const k = txt.findIndex((x, j) => x !== t.lines[j]); tip = { m: { de: `Ab Zeile ${k + 1} stimmt die Reihenfolge nicht: Dort gehört „${t.lines[k].trim()}“ hin.`, en: `From line ${k + 1} on the order is wrong: “${t.lines[k].trim()}” belongs there.` } }; } }
+      res.items.push({ ok, tip });
+      let k = 0; res.rowOk = ord.map(i => { if (out.has(i)) return i >= n; const q = i < n && all[i] === t.lines[k]; k++; return q; });
+      break; }
+    case 'gaps': t.gaps.forEach((g, i) => { const v = V('g' + i), ok = v === g[0], w = g.slice(1).find(x => x[0] === v); res.items.push({ ok, exp: g[0], tip: w ? { m: w[1] } : null }); if (ok) res.pts += lxGp(t, i); }); break;
   }
   res.max = taskMax(t);
   return res;
@@ -340,6 +406,7 @@ function fb(ok, inner) { return `<div class="fb ${ok ? 'ok' : 'bad'}">${inner}</
 function taskHTML(l, t, idx) {
   const S = lxS(l), r = S.r[t.id], showSol = !!S.sol[t.id], V = k => S.v[t.id + ':' + k] ?? '';
   const key = k => `data-lx="${l}" data-t="${t.id}" data-k="${k}"`;
+  let sol = '';
   const mark = (i) => r && r.items[i] ? `<span class="lxm ${r.items[i].ok ? 'yes' : 'no'}">${r.items[i].ok ? '✓' : '✗'}</span>` : '';
   let body = '';
   switch (t.type) {
@@ -369,13 +436,24 @@ function taskHTML(l, t, idx) {
       body = `<label class="f" for="lx-${t.id}"><span>${lt('pg_prog')}</span><textarea id="lx-${t.id}" class="lxarea mono" rows="6" ${key('0')} spellcheck="false">${esc(V('0') || t.starter)}</textarea></label>
         <div class="lxtests">${t.tests.map((ts, i) => { const it = r && r.items[i]; return `<div class="lxtest ${it ? (it.ok ? 'yes' : 'no') : ''}"><span class="mono">?- ${esc(ts.q)}.</span><span class="small">${lt('t_want')} <span class="mono">${esc(ts.exp === false ? lt('t_none') : ts.exp === true ? lt('t_yes') : ts.exp.join(' ; '))}</span></span>${it ? `<span class="small">${it.ok ? '✓ ' + lt('t_ok') : '✗ ' + lt('t_got') + ' <span class="mono">' + esc(infoText(it.info)) + '</span>'}</span>` : ''}</div>`; }).join('')}</div>` + (r && r.tip ? dgBox(r.tip) : '');
       break;
+    case 'parsons': {
+      const all = lxParAll(t), ord = lxParOrder(t, V('0')), out = new Set(String(V('x')).split(',').filter(x => x !== '').map(Number)), nd = (t.distract || []).length;
+      body = `<p class="small muted">${lt('par_hint')}${nd ? ' ' + (nd === 1 ? lt('par_n1') : lt('par_n', { n: nd })) : ''}</p><ol class="lxpar" data-lxpl="${l}" data-t="${t.id}">${ord.map((li, p) => { const ro = r && r.rowOk ? r.rowOk[p] : null; return `<li class="lxpar-r${out.has(li) ? ' out' : ''}${ro === true ? ' yes' : ro === false ? ' no' : ''}" data-li="${li}"><code class="mono">${esc(all[li])}</code><span class="lxpar-b"><button type="button" class="lxpar-btn" data-lxpar="up" aria-label="${esc(lt('par_up'))}" ${p === 0 ? 'disabled' : ''}>↑</button><button type="button" class="lxpar-btn" data-lxpar="down" aria-label="${esc(lt('par_down'))}" ${p === ord.length - 1 ? 'disabled' : ''}>↓</button>${nd ? `<label class="kcheck small"><input type="checkbox" class="lxpar-x" data-lxparx="1" ${out.has(li) ? 'checked' : ''}> ${esc(lt('par_out'))}</label>` : ''}</span></li>`; }).join('')}</ol>`;
+      if (r && !r.items[0].ok && r.items[0].tip) body += dgBox(r.items[0].tip);
+      if (showSol) sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.lines.join('\n'))}${t.expl ? `<p>${esc(L(t.expl))}</p>` : ''}</div>`;
+      break; }
+    case 'gaps': {
+      const parts = esc(t.code).replace(/\{(\d+)\}/g, (_, j) => { const i = +j, it = r && r.items[i]; return `<span class="lxgap${it ? (it.ok ? ' yes' : ' no') : ''}"><select class="mono" ${key('g' + i)} aria-label="${esc(lt('gap'))} ${i + 1}"><option value="">${i + 1}: …</option>${lxGapOpts(t, i).map(o => `<option value="${esc(o)}" ${V('g' + i) === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`; });
+      body = `<p class="small muted">${lt('gap_hint')}</p><pre class="code lxgaps">${parts}</pre>`;
+      if (r) body += `<div class="lxgapfb">${r.items.map((it, i) => it.ok ? '' : `<div><b>${esc(lt('gap'))} ${i + 1}</b>${showSol ? ` <span class="lxexp">${lt('expected')} <b class="mono">${esc(it.exp)}</b></span>` : ''}${dgBox(it.tip)}</div>`).join('')}</div>`;
+      if (showSol) sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.code.replace(/\{(\d+)\}/g, (_, j) => t.gaps[+j][0]))}${t.expl ? `<p>${esc(L(t.expl))}</p>` : ''}</div>`;
+      break; }
     case 'self':
       body = `<p class="small muted">${lt('self_txt')}</p><label class="f" for="lx-${t.id}"><span>${lt('self_area')}</span><textarea id="lx-${t.id}" class="lxarea mono" rows="8" ${key('0')} spellcheck="false">${esc(V('0'))}</textarea></label>`;
       if (showSol) body += `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}<div class="lxchecks">${t.checks.map((c, i) => `<label class="kcheck"><input type="checkbox" ${key('c' + i)} ${V('c' + i) === '1' ? 'checked' : ''}> <span>${esc(L(c.t))} <span class="muted">(${c.p} ${lt('pts')})</span></span></label>`).join('')}</div></div>`;
       break;
   }
-  let sol = '';
-  if (showSol && t.expl) sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
+  if (showSol && t.expl && t.type !== 'parsons' && t.type !== 'gaps') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><span>${esc(L(t.expl))}</span></div>`;
   if (showSol && t.anim) sol += tpHTML('lx-' + t.id + '-' + lang, t._anim && t._anim.lang === lang ? t._anim.spec : (t._anim = { lang, spec: t.anim() }).spec);
   if (showSol && t.type === 'pprog') sol = `<div class="lxsol"><span class="lab">${lt('solution')}</span>${codeHTML(t.model)}</div>`;
   if (showSol && t.type === 'lines') sol = `<div class="fb info"><span class="lab">${lt('solution')}</span><pre class="code">${esc(t.answer.join('\n'))}</pre><span>${esc(L(t.expl))}</span></div>`;
@@ -435,14 +513,41 @@ function rerenderTask(l, id) {
 function handleLX(e) {
   const b = e.target.closest('[data-lxact]'); if (!b) return;
   const l = b.dataset.lx, act = b.dataset.lxact, S = lxS(l), id = b.dataset.t;
-  if (act === 'check') { const tk = LX[l].tasks.find(x => x.id === id); S.r[id] = gradeTask(l, tk); if (l !== 'mock') stRecordTask(tk, S.r[id]); rerenderTask(l, id); }
+  if (act === 'check') { const tk = LX[l].tasks.find(x => x.id === id); S.r[id] = gradeTask(l, tk); gcEvent('training-geprueft-' + l); if (l !== 'mock') stRecordTask(tk, S.r[id]); rerenderTask(l, id); }
   else if (act === 'sol') { S.sol[id] = !S.sol[id]; const tk = LX[l].tasks.find(x => x.id === id); if (tk.type === 'self') S.r[id] = gradeTask(l, tk); rerenderTask(l, id); }
   else if (act === 'checkall') { LX[l].tasks.forEach(tk => { if (tk.type !== 'self' || S.sol[tk.id]) { S.r[tk.id] = gradeTask(l, tk); stRecordTask(tk, S.r[tk.id]); } }); renderLX(l); }
   else if (act === 'reset') { ST.LX[l] = { v: {}, r: {}, sol: {} }; renderLX(l); }
   else if (act === 'pgrun') { S.pg = PL.run(S.v['pg:prog'] ?? FAM, S.v['pg:q'] ?? 'grossvater(hans, E)'); const pg = document.getElementById('pg'); if (pg) pg.outerHTML = playgroundHTML(); }
   snapshot();
 }
+function lxParEvent(e) {
+  const btn = e.target.closest('[data-lxpar]'), chk = e.target.closest('[data-lxparx]');
+  if (!btn && !(chk && e.type === 'change')) return false;
+  const ol = e.target.closest('[data-lxpl]'); if (!ol) return false;
+  const l = ol.dataset.lxpl, id = ol.dataset.t, S = lxS(l), t = LX[l] && LX[l].tasks.find(x => x.id === id); if (!t) return true;
+  if (l === 'mock' && typeof MOCK !== 'undefined' && MOCK.phase !== 'run') return true;
+  const li = e.target.closest('[data-li]'), idx = +li.dataset.li;
+  if (btn) {
+    const ord = lxParOrder(t, S.v[id + ':0']), p = ord.indexOf(idx), q = btn.dataset.lxpar === 'up' ? p - 1 : p + 1;
+    if (q < 0 || q >= ord.length) return true;
+    [ord[p], ord[q]] = [ord[q], ord[p]]; S.v[id + ':0'] = ord.join(',');
+    const sib = btn.dataset.lxpar === 'up' ? li.previousElementSibling : li.nextElementSibling;
+    if (btn.dataset.lxpar === 'up') ol.insertBefore(li, sib); else ol.insertBefore(sib, li);
+    ol.querySelectorAll('.lxpar-r').forEach((r, i, all) => { r.classList.remove('yes', 'no'); r.querySelector('[data-lxpar="up"]').disabled = i === 0; r.querySelector('[data-lxpar="down"]').disabled = i === all.length - 1; });
+    li.querySelector(`[data-lxpar="${btn.dataset.lxpar}"]`)?.focus({ preventScroll: true });
+    if (li.querySelector(`[data-lxpar="${btn.dataset.lxpar}"]`)?.disabled) li.querySelector('.lxpar-btn:not([disabled])')?.focus({ preventScroll: true });
+  } else {
+    const out = new Set(String(S.v[id + ':x'] || '').split(',').filter(x => x !== '').map(Number));
+    if (chk.checked) out.add(idx); else out.delete(idx);
+    S.v[id + ':x'] = [...out].join(','); li.classList.toggle('out', chk.checked);
+  }
+  if (l === 'mock') { MOCK.lxv = S.v; mkSave(); } else snapshot();
+  return true;
+}
+document.addEventListener('click', e => { lxParEvent(e); });
+document.addEventListener('change', e => { lxParEvent(e); });
 function handleLXInput(e) {
+  if (e.target.closest('[data-lxparx]')) return;
   const i = e.target.closest('[data-lx][data-k]'); if (!i) return;
   const l = i.dataset.lx, S = lxS(l), k = i.dataset.t + ':' + i.dataset.k;
   if (i.type === 'checkbox') {

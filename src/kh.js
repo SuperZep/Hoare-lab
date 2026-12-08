@@ -265,7 +265,7 @@ const KH = { fs: 12.5, cw: 7.5, lh: 17, px: 9, gx: 30, gy: 62, m: 14 };
 function khSize(b) {
   const head = (b.k === 'abstract' || b.k === 'interface' || !b.k) ? 2 : 1;
   const at = b.at.map(a => `${a[0]} ${a[1]} ${a[2]}`), me = b.me.map(m => `${m[0]} ${m[1]}`).concat(b.dots ? ['+ …'] : []);
-  const w = Math.max(64, ...[b.n, '«interface»', ...at, ...me].map((s, i) => (i === 1 && head === 1 ? 0 : s.length * KH.cw)).map(x => x + 2 * KH.px));
+  const w = Math.max(64, ...[b.label || b.n, '«interface»', ...at, ...me].map((s, i) => (i === 1 && head === 1 ? 0 : s.length * KH.cw)).map(x => x + 2 * KH.px));
   const hh = head * KH.lh + 8, ha = Math.max(1, at.length) * KH.lh + 6, hm = Math.max(1, me.length) * KH.lh + 6;
   return { w: Math.ceil(w), h: hh + ha + hm, hh, ha, hm, atS: at, meS: me, head };
 }
@@ -396,13 +396,13 @@ function khSVG(D, o = {}) {
     let y = b.y + KH.lh;
     const t = [];
     if (st) { t.push(tl(st, b.cx, y, 'kht st')); y += KH.lh; }
-    t.push(tl(b.n, b.cx, y, 'kht nm' + (b.k === 'abstract' ? ' it' : '')));
+    t.push(tl(b.label || b.n, b.cx, y, 'kht nm' + (b.k === 'abstract' ? ' it' : '')));
     let ya = b.y + b.hh + KH.lh;
     b.atS.forEach(s => { t.push(tl(s, b.x + KH.px, ya, 'kht al')); ya += KH.lh; });
     let ym = b.y + b.hh + b.ha + KH.lh;
     b.meS.forEach((s, i) => { t.push(tl(s, b.x + KH.px, ym, 'kht al' + (b.dots && i === b.meS.length - 1 ? ' dots' : ''))); ym += KH.lh; });
     const sel = o.sel && o.sel === b.n ? ' sel' : '';
-    parts.push(`<g class="khb k-${b.k || 'none'}${b.hl ? ' ' + b.hl : ''}${sel}" data-khn="${esc(b.n)}"${o.click ? ' tabindex="0" role="button"' : ''}><title>${esc(b.n)}</title><rect class="khr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3"/><rect class="khhd" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.hh}" rx="3"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh}" y2="${b.y + b.hh}"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh + b.ha}" y2="${b.y + b.hh + b.ha}"/>${t.join('')}</g>`);
+    parts.push(`<g class="khb k-${b.k || 'none'}${b.hl ? ' ' + b.hl : ''}${sel}" data-khn="${esc(b.n)}"${o.click ? ' tabindex="0" role="button"' : ''}><title>${esc(b.label || b.n)}</title><rect class="khr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3"/><rect class="khhd" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.hh}" rx="3"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh}" y2="${b.y + b.hh}"/><line class="khl" x1="${b.x}" x2="${b.x + b.w}" y1="${b.y + b.hh + b.ha}" y2="${b.y + b.hh + b.ha}"/>${t.join('')}</g>`);
   });
   const lab = o.label || (lang === 'de' ? 'Klassendiagramm' : 'Class diagram');
   return `<div class="khd-wrap${o.cls ? ' ' + o.cls : ''}"><svg class="khd" viewBox="0 0 ${Lo.W.toFixed(0)} ${Lo.H.toFixed(0)}" width="${Lo.W.toFixed(0)}" height="${Lo.H.toFixed(0)}" role="img" aria-label="${esc(lab)}">${parts.join('')}</svg></div>`;
@@ -530,12 +530,12 @@ const KH_BCODE = [
 const KHT = {
   de: { tag_abs: 'abstrakte Oberklasse mit Unterklassen', tag_sub: 'Unterklasse: Pfeil zur Oberklasse', tag_conc: 'Oberklasse bleibt eine normale Klasse (nicht abstract)', tag_iface: 'Interface mit Methoden, Pfeile von den Klassen', tag_attr: 'Attribut mit einfachem Typ (int, double, boolean, String)', tag_arr: 'Array-Attribut und benutzt-Pfeil',
         k_class: 'Klasse', k_abstract: 'abstrakte Klasse', k_interface: 'Interface', k_none: 'Art wählen', up: 'Pfeil zu', none_up: 'kein Pfeil', where: 'steht in', choose: 'wählen …', vis: 'Sichtbarkeit der Attribute', vis_m: '− private (alle Attribute)', vis_p: '+ öffentlich (alle Attribute)',
-        boxes: 'Kästen und Pfeile', members: 'Attribute und Methoden', open: 'noch nicht eingeordnet', live: 'Dein Diagramm', names: 'Verwende diese Namen. Konstruktoren und Selektoren gehören nicht dazu.', task: 'Aufgabe', yourdiag: 'Dein Diagramm wird beim Ausfüllen gezeichnet.',
+        boxes: 'Kästen und Pfeile', members: 'Attribute und Methoden', open: 'noch nicht eingeordnet', live: 'Dein Diagramm', names: 'Die Namen sind vorgeschlagen; du kannst sie im Formular durch eigene ersetzen. Konstruktoren und Selektoren gehören nicht dazu.', nm_h: 'Die Namen kannst du überschreiben, wie in der Klausur. Gültig sind Java-Namen (Buchstaben, Ziffern, _; nicht mit einer Ziffer beginnen). Die Rückmeldung nennt die vorgeschlagenen Namen.', nm_l: 'Eigener Name für {n}', task: 'Aufgabe', yourdiag: 'Dein Diagramm wird beim Ausfüllen gezeichnet.',
         stmt_q: 'Welche Aussagen beschreiben einen echten Fehler im Diagramm? Kreuze genau diese an.', is_err: 'echter Fehler', no_err: 'kein Fehler', ok: 'richtig', bad: 'falsch', h_q: 'Wie beginnt die Klasse {n} in Java?', h_qi: 'Wie beginnt {n} in Java?', a_q: 'Wie wird das Attribut {a} in Java deklariert?', m_q: 'Wie steht die Methode {m} im Interface {n}?',
         gap: 'Lücke', model: 'Musterlösung', model_d: 'Musterdiagramm', code: 'Java-Code der Musterlösung', note: 'Eigene Aufgaben im Stil der Klausuraufgabe „Klassenhierarchie“ (Programmierung, RWTH), keine Originalaufgaben. „Neue Aufgabe“ wählt ein anderes Szenario oder andere Sätze.' },
   en: { tag_abs: 'abstract superclass with subclasses', tag_sub: 'subclass: arrow to the superclass', tag_conc: 'superclass stays an ordinary class (not abstract)', tag_iface: 'interface with methods, arrows from the classes', tag_attr: 'attribute with a simple type (int, double, boolean, String)', tag_arr: 'array attribute and uses arrow',
         k_class: 'class', k_abstract: 'abstract class', k_interface: 'interface', k_none: 'choose kind', up: 'arrow to', none_up: 'no arrow', where: 'goes into', choose: 'choose …', vis: 'Visibility of the attributes', vis_m: '− private (all attributes)', vis_p: '+ public (all attributes)',
-        boxes: 'Boxes and arrows', members: 'Attributes and methods', open: 'not placed yet', live: 'Your diagram', names: 'Use these names. Constructors and selectors are not part of it.', task: 'Task', yourdiag: 'Your diagram is drawn as you fill in the form.',
+        boxes: 'Boxes and arrows', members: 'Attributes and methods', open: 'not placed yet', live: 'Your diagram', names: 'The names are suggestions; you can replace them with your own in the form. Constructors and selectors are not part of it.', nm_h: 'You can overwrite the names, as in the exam. Valid are Java names (letters, digits, _; not starting with a digit). The feedback uses the suggested names.', nm_l: 'Your own name for {n}', task: 'Task', yourdiag: 'Your diagram is drawn as you fill in the form.',
         stmt_q: 'Which statements describe a real mistake in the diagram? Tick exactly those.', is_err: 'real mistake', no_err: 'not a mistake', ok: 'correct', bad: 'wrong', h_q: 'How does the class {n} begin in Java?', h_qi: 'How does {n} begin in Java?', a_q: 'How is the attribute {a} declared in Java?', m_q: 'How does the method {m} appear in the interface {n}?',
         gap: 'Gap', model: 'Model solution', model_d: 'Model diagram', code: 'Java code of the model solution', note: 'Original tasks in the style of the exam task “Klassenhierarchie” (Programmierung, RWTH), not actual exam questions. “New task” picks another scenario or other sentences.' }
 };
@@ -707,15 +707,19 @@ function khSt(id) { return KHS.x[id] || (KHS.x[id] = { seed: newSeed(), vals: {}
 function khInst(def) { const s = khSt(def.id); if (!KHI[def.id] || KHI[def.id].seed !== s.seed) KHI[def.id] = { seed: s.seed, I: def.gen(tRng(s.seed), s.prev), sol: null }; return KHI[def.id]; }
 
 /* ---------- 6.2 form and live diagram ---------- */
+const khLab = (V, n) => khNameOk((V.nm || {})[n]) ? V.nm[n].trim() : n;
+const khNameOk = s => typeof s === 'string' && /^[A-Za-zÄÖÜäöüß_$][A-Za-z0-9ÄÖÜäöüß_$]*$/.test(s.trim());
 function khStudentModel(sc, V) {
   const K = V.k || {}, U = V.u || {};
-  const boxes = sc.items.map(i => ({ n: i.n, k: K[i.n] || '', at: [], me: [] }));
+  const boxes = sc.items.map(i => ({ n: i.n, label: khLab(V, i.n), k: K[i.n] || '', at: [], me: [] }));
   const B = Object.fromEntries(boxes.map(b => [b.n, b]));
-  sc.attrs.forEach(([t, a], i) => { const c = (V.a || {})[i]; if (B[c]) B[c].at.push([V.vis === 'p' ? '+' : V.vis === 'm' ? '-' : '?', t, a]); });
+  const ty = t => t.replace(/^(\w+)(\[\])?$/, (m, b, arr) => (B[b] ? B[b].label : b) + (arr || ''));
+  sc.attrs.forEach(([t, a], i) => { const c = (V.a || {})[i]; if (B[c]) B[c].at.push([V.vis === 'p' ? '+' : V.vis === 'm' ? '-' : '?', ty(t), a]); });
   sc.meths.forEach(([sg], i) => { const c = (V.m || {})[i]; if (B[c]) B[c].me.push(['+', sg]); });
   const inh = []; sc.items.forEach(i => (U[i.n] || []).forEach(p => { if (B[p] && p !== i.n) inh.push([i.n, p]); }));
   boxes.forEach(b => { if (b.k !== 'interface' && inh.some(([c, p]) => c === b.n && B[p].k === 'interface')) b.dots = true; });
-  return { boxes, inh, uses: khUses(boxes).filter(u => !inh.some(e => e[0] === u[0] && e[1] === u[1])) };
+  const uses = []; sc.attrs.forEach(([t, , c], i) => { const base = t.replace(/\[\]$/, ''); const at = (V.a || {})[i]; if (B[base] && B[at] && at !== base && !uses.some(u => u[0] === at && u[1] === base)) uses.push([at, base]); });
+  return { boxes, inh, uses: uses.filter(u => !inh.some(e => e[0] === u[0] && e[1] === u[1])) };
 }
 function khFormHTML(def, I, s) {
   const sc = khSc(I.sc), V = s.vals, res = s.res || [];
@@ -725,14 +729,15 @@ function khFormHTML(def, I, s) {
   const names = sc.items.map(i => i.n);
   const rows = sc.items.map(it => {
     const k = (V.k || {})[it.n] || '', up = (V.u || {})[it.n] || [], rk = R('k:' + it.n), ru = R('u:' + it.n);
-    return `<div class="kh-row"><div class="kh-rh"><b class="mono">${esc(it.n)}</b><select data-khk="${esc(it.n)}" aria-label="${esc(it.n)}: ${esc(kt('k_none'))}"><option value="">${esc(kt('k_none'))}</option>${['class', 'abstract', 'interface'].map(x => `<option value="${x}" ${k === x ? 'selected' : ''}>${esc(kt('k_' + x))}</option>`).join('')}</select>${mark(rk)}</div>${fbk(rk)}<div class="kh-up"><span class="small muted">${esc(kt('up'))}</span>${names.filter(n => n !== it.n).map(n => `<button type="button" class="kh-chip mono" data-khu="${esc(it.n)}" data-p="${esc(n)}" aria-pressed="${up.includes(n)}">${esc(n)}</button>`).join('')}${mark(ru)}</div>${fbk(ru)}</div>`;
+    const nm = (V.nm || {})[it.n] ?? '', bad = nm.trim() && !khNameOk(nm);
+    return `<div class="kh-row"><div class="kh-rh"><input class="mono kh-nm${bad ? ' bad' : ''}" data-khnm="${esc(it.n)}" value="${esc(nm)}" placeholder="${esc(it.n)}" aria-label="${esc(kt('nm_l', { n: it.n }))}" spellcheck="false" autocomplete="off" maxlength="30"><select data-khk="${esc(it.n)}" aria-label="${esc(it.n)}: ${esc(kt('k_none'))}"><option value="">${esc(kt('k_none'))}</option>${['class', 'abstract', 'interface'].map(x => `<option value="${x}" ${k === x ? 'selected' : ''}>${esc(kt('k_' + x))}</option>`).join('')}</select>${mark(rk)}</div>${fbk(rk)}<div class="kh-up"><span class="small muted">${esc(kt('up'))}</span>${names.filter(n => n !== it.n).map(n => `<button type="button" class="kh-chip mono" data-khu="${esc(it.n)}" data-p="${esc(n)}" aria-pressed="${up.includes(n)}">${esc(khLab(V, n))}</button>`).join('')}${mark(ru)}</div>${fbk(ru)}</div>`;
   }).join('');
-  const opt = (sel) => `<option value="">${esc(kt('choose'))}</option>${names.map(n => `<option value="${esc(n)}" ${sel === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}`;
+  const opt = (sel) => `<option value="">${esc(kt('choose'))}</option>${names.map(n => `<option value="${esc(n)}" ${sel === n ? 'selected' : ''}>${esc(khLab(V, n))}</option>`).join('')}`;
   const mem = sc.attrs.map(([t, a], i) => { const r = R('a:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(t)} ${esc(a)}</span><select data-kha="${i}" aria-label="${esc(a)}: ${esc(kt('where'))}">${opt((V.a || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('')
     + sc.meths.map(([sg], i) => { const r = R('m:' + i); return `<div class="kh-mrow"><span class="mono kh-mn">${esc(sg)}</span><select data-khm="${i}" aria-label="${esc(sg)}: ${esc(kt('where'))}">${opt((V.m || {})[i])}</select>${mark(r)}${fbk(r)}</div>`; }).join('');
   const rv = R('vis');
   const vis = `<fieldset class="lxf tex-fs"><legend>${esc(kt('vis'))}</legend><div class="lxmc tex-mc">${[['m', kt('vis_m')], ['p', kt('vis_p')]].map(([v, l]) => `<label class="lxopt"><input type="radio" name="kh-vis-${s.nm || def.id}" data-khv="${v}" ${V.vis === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div>${mark(rv)}${fbk(rv)}</fieldset>`;
-  return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
+  return `<div class="kh-build"><div class="kh-form"><h4>${esc(kt('boxes'))}</h4><p class="small muted">${esc(kt('nm_h'))}</p>${rows}<h4>${esc(kt('members'))}</h4>${mem}${vis}</div><div class="kh-live"><h4>${esc(kt('live'))}</h4><div class="kh-live-d" data-khlive>${khLiveHTML(sc, V)}</div></div></div>`;
 }
 function khLiveHTML(sc, V) {
   const D = khStudentModel(sc, V);
@@ -791,6 +796,13 @@ function khRerender(id, focusSel) {
   if (focusSel) neu.querySelector(focusSel)?.focus({ preventScroll: true });
   requestAnimationFrame(() => khScrollSel(neu));
 }
+/* selector that finds the same control again after a card is redrawn */
+function khFocusSel(el) {
+  if (!el || !el.closest || !el.closest('[data-khx]')) return null;
+  for (const k of ['khnm', 'khk', 'kha', 'khm', 'khv', 'xf', 'ka']) if (el.dataset && el.dataset[k] !== undefined) { const at = 'data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()); return `[${at}="${CSS.escape(el.dataset[k])}"]${el.dataset.p ? `[data-p="${CSS.escape(el.dataset.p)}"]` : ''}`; }
+  if (el.dataset && el.dataset.khu) return `[data-khu="${CSS.escape(el.dataset.khu)}"][data-p="${CSS.escape(el.dataset.p)}"]`;
+  return null;
+}
 function khLive(card) {
   const id = card.dataset.khx, def = khDef(id), I = khInst(def).I, box = card.querySelector('[data-khlive]');
   if (box) box.innerHTML = khLiveHTML(khSc(I.sc), khSt(id).vals);
@@ -807,7 +819,7 @@ function khClick(e) {
   const card = b.closest('[data-khx]'), id = card.dataset.khx, def = khDef(id), s = khSt(id), a = b.dataset.ka;
   if (a === 'check') {
     if (!def.custom) khCollect(card, s);
-    s.res = def.check(khInst(def).I, s.vals);
+    s.res = def.check(khInst(def).I, s.vals); gcEvent('klassen-geprueft-' + def.id);
     s.res.forEach(r => { try { stRecord('oo-design', r.ok, r.tip); } catch (er) {} });
   }
   if (a === 'hint') s.hint = !s.hint;
@@ -820,6 +832,7 @@ function khChange(e) {
   if (cmToggle(e)) return true;
   const card = e.target.closest('[data-khx]'); if (!card) return false;
   const s = khSt(card.dataset.khx), t = e.target;
+  if (t.dataset.khnm) { (s.vals.nm = s.vals.nm || {})[t.dataset.khnm] = t.value; khSave(); const id = card.dataset.khx; setTimeout(() => khRerender(id, khFocusSel(document.activeElement)), 0); return true; }
   if (t.dataset.khk) { (s.vals.k = s.vals.k || {})[t.dataset.khk] = t.value; }
   else if (t.dataset.kha !== undefined) { (s.vals.a = s.vals.a || {})[t.dataset.kha] = t.value; }
   else if (t.dataset.khm !== undefined) { (s.vals.m = s.vals.m || {})[t.dataset.khm] = t.value; }
@@ -835,6 +848,7 @@ function initClasses() {
   const view = document.getElementById('view-classes'); if (!view) return;
   view.addEventListener('click', khClick);
   view.addEventListener('change', khChange);
+  view.addEventListener('input', e => { const t = e.target.closest('[data-khnm]'); if (!t) return; const card = t.closest('[data-khx]'), s = khSt(card.dataset.khx); (s.vals.nm = s.vals.nm || {})[t.dataset.khnm] = t.value; t.classList.toggle('bad', !!t.value.trim() && !khNameOk(t.value)); khSave(); khLive(card); });
   view.addEventListener('keydown', e => { const nb = e.target.closest('#kh-note-d [data-khn]'); if (nb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nb.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 }
 

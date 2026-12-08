@@ -6,8 +6,10 @@ const ST_TOPICS = [
   ['hoare-var', { de: 'Hoare: Varianten und Terminierung', en: 'Hoare: variants and termination' }, { href: '#practice' }, '#practice'],
   ['java-trace', { de: 'Java: Programme verfolgen', en: 'Java: tracing programs' }, { gen: 'java' }, '#java'],
   ['java-oo', { de: 'Java: Referenzen, Vererbung, Binden', en: 'Java: references, inheritance, binding' }, { href: '#exam-java' }, '#java'],
+  ['java-prog', { de: 'Java: Programmieren (Listen, Arrays, Rekursion)', en: 'Java: programming (lists, arrays, recursion)' }, { href: '#exam-java' }, '#java'],
   ['hs-type', { de: 'Haskell: Typen bestimmen', en: 'Haskell: finding types' }, { gen: 'htype' }, '#haskell'],
   ['hs-eval', { de: 'Haskell: Auswerten, Muster, Lazy Evaluation', en: 'Haskell: evaluation, patterns, laziness' }, { href: '#haskell-steps' }, '#haskell'],
+  ['hs-prog', { de: 'Haskell: Programmieren (Rekursion, foldr, Bäume)', en: 'Haskell: programming (recursion, foldr, trees)' }, { href: '#exam-haskell' }, '#haskell'],
   ['pl-unify', { de: 'Prolog: Unifikation', en: 'Prolog: unification' }, { gen: 'unify' }, '#prolog'],
   ['pl-query', { de: 'Prolog: Anfragen und Backtracking', en: 'Prolog: queries and backtracking' }, { href: '#prolog-tree' }, '#prolog'],
   ['pl-prog', { de: 'Prolog: Prädikate schreiben', en: 'Prolog: writing predicates' }, { href: '#exam-prolog' }, '#prolog'],
@@ -17,7 +19,7 @@ const ST_TOPICS = [
 ];
 const GEN_TOPIC = { hwp: 'hoare-wp', hinv: 'hoare-inv', java: 'java-trace', htype: 'hs-type', unify: 'pl-unify', jtree: 'tree-prog', khs: 'oo-design', khh: 'oo-design' };
 const TASK_TOPIC = { j1: 'java-trace', j5: 'java-trace', j6: 'java-trace', j2: 'java-oo', j3: 'java-oo', j4: 'java-oo', j7: 'java-oo',
-  h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
+  j9: 'java-prog', j10: 'java-prog', j11: 'java-prog', h7: 'hs-prog', h8: 'hs-prog', h9: 'hs-prog', h1: 'hs-type', h2: 'hs-type', h3: 'hs-eval', h4: 'hs-eval', h5: 'hs-eval', p1: 'pl-unify', p2: 'pl-query', p3: 'pl-query', p4: 'pl-prog', p5: 'pl-prog', p6: 'pl-prog' };
 function stFresh() { return { v: 1, t: {}, e: {} }; }
 let STS = (() => { try { const j = JSON.parse(localStorage.getItem(STKEY)); if (j && j.v === 1) return Object.assign(stFresh(), j); } catch (e) {} return stFresh(); })();
 function stSave() { try { localStorage.setItem(STKEY, JSON.stringify(STS)); } catch (e) {} }

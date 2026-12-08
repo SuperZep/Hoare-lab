@@ -455,7 +455,7 @@ function dRecord(it, ok) {
   DS.stats.n++; if (ok) DS.stats.ok++;
 }
 function dComplete(S) {
-  S.done = true;
+  S.done = true; gcEvent(S.focus ? 'taeglich-fokus-fertig' : S.round ? 'taeglich-bonus-fertig' : 'taeglich-fertig');
   if (S.round === 0 && DS.last !== S.date) {
     DS.streak = DS.last && dNum(S.date) - dNum(DS.last) === 1 ? DS.streak + 1 : 1;
     DS.last = S.date; DS.best = Math.max(DS.best, DS.streak);
@@ -519,6 +519,7 @@ function dMerge(R) {
   dSave(); DC = { v: {}, fb: null, shown: false };
 }
 async function dApplyCode(txt, fromLink) {
+  gcEvent('fortschritt-uebertragen');
   try { dMerge(await dDecode(txt)); DSY.msg = { ok: true }; } catch (e) { DSY.msg = { ok: false }; }
   if (fromLink) { DSY.banner = DSY.msg; DSY.msg = null; DSY.open = false; renderDaily(); window.scrollTo(0, 0); return; }
   DSY.open = true; DSY.code = null; renderDaily(); dSyncRefresh();
@@ -676,7 +677,7 @@ function dSwapHTML(it) {
 }
 function dSwap(g) {
   const S = dSession(); if (S.done || S.res[S.idx] || !DGEN[g]) return;
-  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true };
+  S.items[S.idx] = { g, s: dHash(S.date + '#' + S.round + '#x' + S.idx + '#' + g + '#' + (Date.now() >>> 0)), own: true }; gcEvent('taeglich-thema-getauscht');
   DC = { v: {}, fb: null, shown: false }; dSave(); renderDaily(); dFocusAfter('#dl-input, .dl-opt');
 }
 let DTOPEN = false;

@@ -4,12 +4,14 @@ const XT = {
         pr_kicker: 'Klausur · zum Ausdrucken', pr_title: 'Probeklausur auf Papier', pr_lede: 'Eine Probeklausur mit den sechs Aufgaben der echten Klausur (120 Punkte) zum Ausdrucken oder als PDF. Die Lösungen kommen auf eigene Seiten am Ende.',
         pr_parts: 'Teile', pr_hoare: 'Programm für den Hoare-Kalkül', pr_sol: 'Lösungen anhängen', pr_print: 'Drucken oder als PDF speichern', pr_note: 'Tipp: Im Druckdialog „Als PDF speichern“ wählen. Kopf- und Fußzeilen des Browsers am besten ausschalten.',
         pr_head: 'Probeklausur Programmierung', pr_sub: 'Übungsklausur aus dem Hoare Lab, keine Originalklausur der RWTH', pr_name: 'Name', pr_time: 'Bearbeitungszeit: {m} Minuten', pr_pts: 'Punkte', pr_sum: 'Summe', pr_task: 'Aufgabe', pr_sols: 'Lösungen',
-        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode' },
+        pr_inv: 'Invariante', pr_var: 'Variante', pr_fill: 'Ergänzen Sie die fehlenden Zusicherungen, die Schleifeninvariante und den Nachweis der Terminierung mit einer Variante.', pr_term: 'Terminierung', pr_notu: 'nicht unifizierbar', pr_ans: 'Antwort', pr_blocked: 'Das Drucken ist in dieser Vorschau gesperrt. Auf der öffentlichen Seite funktioniert es:', pr_open: 'Öffentliche Seite öffnen ↗', pr_tasks: 'Aufgaben', pr_variant: 'Zusammenstellung {n}', pr_other: '↻ Andere Zusammenstellung', pr_kh_a: 'Entwerfen Sie unter Berücksichtigung der Prinzipien der Datenkapselung eine geeignete Klassenhierarchie für die oben beschriebenen Klassen. Fassen Sie Gemeinsamkeiten in geeigneten Oberklassen oder Interfaces zusammen und markieren Sie Klassen als abstract, wo es sinnvoll ist. Notieren Sie keine Konstruktoren und keine Selektoren.', pr_kh_note: 'Notation: Kasten mit Name, Attributen und Methoden; «abstract», «interface»; − für private, + für alle anderen; Pfeil von B nach A, wenn A Oberklasse oder Interface von B ist; anderer Pfeil, wenn B Objekte vom Typ A benutzt.', pr_kh_b: 'Schreiben Sie in Java die folgende Methode. Gehen Sie davon aus, dass es zu allen Attributen Selektoren gibt. Das Array ist nicht null und enthält kein null.', pr_kh_t: 'Entwurf', pr_kh_tb: 'Methode',
+        pf_h: 'Wer übt?', pf_txt: 'Teilen sich mehrere Personen diesen Computer? Mit Profilen hat jede und jeder eigenen Fortschritt: Täglich, Statistik, Übungen, Probeklausur und Wochenplan.', pf_first: 'Wie heißt du? Dein bisheriger Fortschritt kommt in dieses Profil.', pf_name: 'Name', pf_create: 'Profil anlegen', pf_now: 'Es übt: {n}', pf_switch: 'Wechseln zu', pf_new: 'Neues Profil', pf_add: 'Anlegen und wechseln', pf_del: 'Profil {n} löschen', pf_del_q: 'Profil {n} mit allem Fortschritt löschen? Klicke zur Bestätigung noch einmal.', pf_note: 'Profile bleiben nur in diesem Browser und haben kein Passwort: Wer am Computer sitzt, kann wechseln. Für ein anderes Gerät gibt es den Übertragungscode in Täglich.', pf_exists: 'Diesen Namen gibt es schon.', pf_short: 'Profil: {n}' },
   en: { report: 'Report this task', report_t: 'Report a mistake or something unclear in this task (opens GitHub)', install: 'Install as an app', install_ios: 'On iPhone: tap Share, then “Add to Home Screen”.', installed: 'Installed as an app · works offline too', offline: 'Offline: the page is running from storage.',
         pr_kicker: 'Exam · printable', pr_title: 'Practice exam on paper', pr_lede: 'A practice exam with the six tasks of the real exam (120 points) to print or save as PDF. The solutions come on separate pages at the end.',
         pr_parts: 'Parts', pr_hoare: 'Program for Hoare logic', pr_sol: 'Append solutions', pr_print: 'Print or save as PDF', pr_note: 'Tip: choose “Save as PDF” in the print dialog. It is best to switch off the browser’s headers and footers.',
         pr_head: 'Practice exam Programmierung', pr_sub: 'Practice exam from Hoare Lab, not an original RWTH exam', pr_name: 'Name', pr_time: 'Working time: {m} minutes', pr_pts: 'Points', pr_sum: 'Total', pr_task: 'Task', pr_sols: 'Solutions',
-        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method' }
+        pr_inv: 'Invariant', pr_var: 'Variant', pr_fill: 'Fill in the missing assertions, the loop invariant and the termination proof with a variant.', pr_term: 'Termination', pr_notu: 'not unifiable', pr_ans: 'Answer', pr_blocked: 'Printing is blocked in this preview. It works on the public site:', pr_open: 'Open the public site ↗', pr_tasks: 'Tasks', pr_variant: 'Selection {n}', pr_other: '↻ Another selection', pr_kh_a: 'Taking the principles of encapsulation into account, design a suitable class hierarchy for the classes described above. Put shared features into suitable superclasses or interfaces and mark classes as abstract where it makes sense. Do not write down constructors or selectors.', pr_kh_note: 'Notation: a box with name, attributes and methods; «abstract», «interface»; − for private, + for everything else; an arrow from B to A if A is the superclass or an interface of B; another arrow if B uses objects of type A.', pr_kh_b: 'Write the following method in Java. Assume that there are selectors for all attributes. The array is not null and contains no null.', pr_kh_t: 'Design', pr_kh_tb: 'Method',
+        pf_h: 'Who is practising?', pf_txt: 'Do several people share this computer? With profiles everyone has their own progress: Daily, statistics, exercises, practice exam and week plan.', pf_first: 'What is your name? Your progress so far goes into this profile.', pf_name: 'Name', pf_create: 'Create profile', pf_now: 'Practising: {n}', pf_switch: 'Switch to', pf_new: 'New profile', pf_add: 'Create and switch', pf_del: 'Delete profile {n}', pf_del_q: 'Delete profile {n} with all its progress? Click again to confirm.', pf_note: 'Profiles stay only in this browser and have no password: whoever sits at the computer can switch. For another device there is the transfer code in Daily.', pf_exists: 'This name already exists.', pf_short: 'Profile: {n}' }
 };
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
@@ -42,7 +44,7 @@ function initPWA() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   } catch (e) {}
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); XPROMPT = e; renderInstall(); });
-  addEventListener('appinstalled', () => { XPROMPT = null; renderInstall(); });
+  addEventListener('appinstalled', () => { XPROMPT = null; renderInstall(); gcEvent('app-installiert'); });
   addEventListener('online', renderInstall); addEventListener('offline', renderInstall);
   renderInstall();
 }
@@ -76,6 +78,8 @@ function prTask(l, t, no, pts) {
     case 'pquery': body = `<pre class="pr-code">${esc(t.program)}</pre>` + t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span>${blank(1, 'inline')}</div>`).join(''); break;
     case 'pprog': body = blank(6); break;
     case 'self': body = blank(10); break;
+    case 'parsons': { const all = lxParAll(t), ord = lxParOrder(t, ''); body = `<ol class="pr-par">${ord.map(i => `<li><span class="mono">${esc(all[i])}</span></li>`).join('')}</ol><p class="small">${esc(lang === 'de' ? 'Richtige Reihenfolge (Zeilennummern)' : 'Correct order (line numbers)')}${t.distract ? esc(lang === 'de' ? '; streichen Sie die Zeilen, die nicht dazugehören' : '; cross out the lines that do not belong') : ''}:</p>` + blank(1); break; }
+    case 'gaps': body = `<pre class="pr-code">${esc(t.code).replace(/\{(\d+)\}/g, (_, j) => `<b>[${+j + 1}]</b>`)}</pre><ol class="pr-gapopts">${t.gaps.map((g, i) => `<li>[${i + 1}] ${lxGapOpts(t, i).map(o => `<span class="box"></span><span class="mono">${esc(o)}</span>`).join(' ')}</li>`).join('')}</ol>`; break;
   }
   return `<section class="pr-task"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}<em>${pts} ${esc(xt('pr_pts'))}</em></h3><p>${esc(xL(t.q))}</p>${body}</section>`;
 }
@@ -88,6 +92,8 @@ function prSol(l, t, no) {
     case 'unify': a = t.pairs.map(([x, y]) => { const r = PL.refUnifier(x, y); return `<div class="pr-f"><span class="mono">${esc(x)} ≟ ${esc(y)}</span> <b class="mono">${esc(r === null ? xt('pr_notu') : '{ ' + r + ' }')}</b></div>`; }).join(''); break;
     case 'pquery': a = t.queries.map(q => `<div class="pr-f"><span class="mono">?- ${esc(q)}.</span> <b class="mono">${esc((expectedAnswers(t.program, q) || []).join(' ; '))}</b></div>`).join(''); break;
     case 'pprog': case 'self': a = `<pre class="pr-code">${esc(t.model)}</pre>`; break;
+    case 'parsons': a = `<pre class="pr-code">${esc(t.lines.join('\n'))}</pre>`; break;
+    case 'gaps': a = `<pre class="pr-code">${esc(t.code.replace(/\{(\d+)\}/g, (_, j) => t.gaps[+j][0]))}</pre>`; break;
   }
   return `<section class="pr-task sol"><h3><span>${esc(no)}</span> ${esc(xL(t.title))}</h3>${a}${t.expl ? `<p class="pr-expl">${esc(xL(t.expl))}</p>` : ''}</section>`;
 }
@@ -110,7 +116,7 @@ function prHoare(ex, no, sol, pts) {
 function prCompose() {
   const r = dRng(PR.v * 7919 + 13), pick = (arr, n) => dShuffle(arr, r).slice(0, n);
   const sc = KH_POOL[(PR.v - 1) % KH_POOL.length];
-  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
+  return { ana: pick(['j1', 'j2', 'j3', 'j4', 'j7'], 2), prog: [...pick(['j5', 'j6'], 1), 'j9', ...pick(['j10', 'j11'], 1), 'j8'], haskell: [...pick(['h1', 'h2'], 1), ...pick(['h3', 'h4', 'h5'], 1), ...pick(['h7', 'h8', 'h9'], 1), 'h6'], prolog: ['p1', ...pick(['p2', 'p3'], 1), ...pick(['p4', 'p5', 'p6'], 1)], kh: sc.id };
 }
 function prSplit(total, raws) { const sum = raws.reduce((a, b) => a + b, 0) || 1; const out = raws.map(x => Math.max(1, Math.round(x / sum * total))); out[out.length - 1] += total - out.reduce((a, b) => a + b, 0); return out; }
 function prKh(sc, sol) {
@@ -156,7 +162,7 @@ function initPrint() {
     if (e.target.closest('[data-ps]')) PR.sol = e.target.checked;
     renderPrint();
   });
-  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { try { window.print(); } catch (err) {} } });
+  root.addEventListener('click', e => { if (e.target.closest('[data-pother]')) { PR.v++; renderPrint(); return; } if (e.target.closest('[data-pprint]')) { gcEvent('probeklausur-gedruckt'); try { window.print(); } catch (err) {} } });
 }
 
 /* ---- anonymous visit counter (GoatCounter: no cookies, no personal data) ----
@@ -165,6 +171,15 @@ function initPrint() {
 function gcPath() {
   const h = location.hash.slice(1), v = h.startsWith('import=') ? 'import' : (h.split(/[?&=]/)[0] || 'plan');
   return '/#' + v;
+}
+/* a few anonymous actions, counted as events: only the name of the action, never answers, scores or codes */
+const GC_Q = [];
+function gcEvent(name) {
+  try {
+    if (!/\.github\.io$/.test(location.hostname)) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'ev-' + name, title: name, event: true });
+    else if (GC_Q.length < 20) GC_Q.push(name);
+  } catch (e) {}
 }
 function initCounter() {
   if (!/\.github\.io$/.test(location.hostname)) return;
@@ -175,7 +190,55 @@ function initCounter() {
     const s = document.createElement('script');
     s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.dataset.goatcounter = 'https://hoare-lab.goatcounter.com/count';
-    s.onload = () => { count(); window.addEventListener('hashchange', () => setTimeout(count, 0)); };
+    s.onload = () => { count(); window.addEventListener('hashchange', () => setTimeout(count, 0)); GC_Q.splice(0).forEach(gcEvent); };
     document.head.appendChild(s);
   } catch (e) {}
+}
+
+/* ---------- local profiles ("Wer übt?"): swap the progress keys in localStorage ---------- */
+const PF_KEYS = ['hoarelab-daily', 'hoarelab-stats', 'hoarelab-trees', 'hoarelab-classes', 'hoarelab-mock', 'hoarelab-weeks', 'hoarelab-weekpos', 'hoarelab-files'];
+const PFKEY = 'hoarelab-profiles';
+let PF = (() => { try { const j = JSON.parse(localStorage.getItem(PFKEY)); if (j && Array.isArray(j.list) && typeof j.cur === 'string') return j; } catch (e) {} return { cur: '', list: [] }; })();
+let PFDEL = '';
+function pfSave() { try { localStorage.setItem(PFKEY, JSON.stringify(PF)); } catch (e) {} }
+const pfClean = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+function pfStash(name) { const b = {}; PF_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) b[k] = v; }); localStorage.setItem('hoarelab-p:' + name, JSON.stringify(b)); }
+function pfLoad(name) { let b = {}; try { b = JSON.parse(localStorage.getItem('hoarelab-p:' + name)) || {}; } catch (e) {} PF_KEYS.forEach(k => { if (k in b) localStorage.setItem(k, b[k]); else localStorage.removeItem(k); }); localStorage.removeItem('hoarelab-p:' + name); }
+function pfSwitch(name) {
+  if (!PF.list.includes(name) || name === PF.cur) return;
+  try { pfStash(PF.cur); pfLoad(name); PF.cur = name; pfSave(); gcEvent('profil-gewechselt'); location.reload(); } catch (e) {}
+}
+function pfHTML() {
+  const pending = PFDEL;
+  if (!PF.list.length) return `<details class="pf"><summary>${esc(xt('pf_h'))}</summary><p class="small">${esc(xt('pf_txt'))}</p><form class="pf-row" data-pfform="first"><label class="f"><span>${esc(xt('pf_first'))}</span><input name="n" maxlength="30" autocomplete="off" aria-label="${esc(xt('pf_name'))}"></label><button class="btn primary" type="submit">${esc(xt('pf_create'))}</button></form><p class="small muted">${esc(xt('pf_note'))}</p></details>`;
+  const others = PF.list.filter(n => n !== PF.cur);
+  return `<details class="pf" open><summary>${esc(xt('pf_now', { n: PF.cur }))}</summary>
+    ${others.length ? `<div class="pf-row"><span class="small">${esc(xt('pf_switch'))}</span>${others.map(n => `<button type="button" class="btn" data-pfgo="${esc(n)}">${esc(n)}</button><button type="button" class="linkbtn small pf-del" data-pfdel="${esc(n)}" aria-label="${esc(xt('pf_del', { n }))}">✕</button>`).join('')}</div>` : ''}
+    ${pending ? `<div class="fb info">${esc(xt('pf_del_q', { n: pending }))}</div>` : ''}
+    <form class="pf-row" data-pfform="new"><label class="f"><span>${esc(xt('pf_new'))}</span><input name="n" maxlength="30" autocomplete="off" aria-label="${esc(xt('pf_new'))}"></label><button class="btn" type="submit">${esc(xt('pf_add'))}</button></form>
+    <p class="small muted">${esc(xt('pf_note'))}</p></details>`;
+}
+function renderProfiles() {
+  ['pf-progress', 'pf-daily'].forEach(id => { const el = document.getElementById(id); if (!el) return; el.innerHTML = id === 'pf-daily' ? (PF.list.length ? `<p class="small pf-badge">${esc(xt('pf_short', { n: PF.cur }))} · <a href="#progress">${esc(xt('pf_switch'))} …</a></p>` : '') : pfHTML(); });
+}
+function initProfiles() {
+  const prog = document.getElementById('progress'), daily = document.getElementById('daily');
+  if (prog && !document.getElementById('pf-progress')) { const d = document.createElement('div'); d.id = 'pf-progress'; prog.parentNode.insertBefore(d, prog); }
+  if (daily && !document.getElementById('pf-daily')) { const d = document.createElement('div'); d.id = 'pf-daily'; daily.parentNode.insertBefore(d, daily); }
+  const box = document.getElementById('pf-progress'); if (!box) return;
+  box.addEventListener('submit', e => {
+    const f = e.target.closest('[data-pfform]'); if (!f) return; e.preventDefault();
+    const n = pfClean(f.querySelector('input').value); if (!n) return;
+    if (PF.list.includes(n)) { f.querySelector('input').setCustomValidity(xt('pf_exists')); f.querySelector('input').reportValidity(); return; }
+    if (f.dataset.pfform === 'first') { PF = { cur: n, list: [n] }; pfSave(); renderProfiles(); gcEvent('profil-angelegt'); return; }
+    PF.list.push(n); pfSave(); gcEvent('profil-angelegt');
+    try { pfStash(PF.cur); PF_KEYS.forEach(k => localStorage.removeItem(k)); PF.cur = n; pfSave(); location.reload(); } catch (err) {}
+  });
+  box.addEventListener('input', e => { if (e.target.matches('input')) e.target.setCustomValidity(''); });
+  box.addEventListener('click', e => {
+    const g = e.target.closest('[data-pfgo]'); if (g) { pfSwitch(g.dataset.pfgo); return; }
+    const d = e.target.closest('[data-pfdel]');
+    if (d) { const n = d.dataset.pfdel; if (PFDEL === n) { try { localStorage.removeItem('hoarelab-p:' + n); } catch (err) {} PF.list = PF.list.filter(x => x !== n); PFDEL = ''; pfSave(); } else PFDEL = n; renderProfiles(); }
+  });
+  renderProfiles();
 }
