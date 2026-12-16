@@ -865,7 +865,7 @@ function khDailyS(seed) {
   const R = tRng(seed), tag = rPick(R, KH_TAGS);
   const q = rPick(R, KH_SC.flatMap(sc => sc.text.map(([m, t]) => ({ m, t }))).filter(x => x.t === tag));
   return {
-    topic: 'khs', link: '#kh-words', kind: 'mc', answer: KH_TAGS.indexOf(tag),
+    topic: 'khs', link: '#kh-words', kind: 'mc', xp: { tag, q: q.m }, answer: KH_TAGS.indexOf(tag),
     opts: KH_TAGS.map(t => M(KHT.de['tag_' + t], KHT.en['tag_' + t])),
     body() { return `<p>${esc(lang === 'de' ? 'Welche Entscheidung im Klassendiagramm verlangt dieser Satz aus einem Aufgabentext vor allem?' : 'Which decision in the class diagram does this sentence from a task text call for above all?')}</p><blockquote class="dl-khq">${esc(tx(q.m))}</blockquote>`; },
     check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const got = KH_TAGS[+v.a]; return { ok: got === tag, tip: got !== tag ? { m: KH_TAGTIP[tag + '>' + got] || KH_TAGWHY[tag] } : null }; },
@@ -875,7 +875,7 @@ function khDailyS(seed) {
 function khDailyH(seed) {
   const I = khDef('k3').gen(tRng(seed)), sc = khSc(I.sc), isIf = khItem(sc, I.n).k === 'interface';
   return {
-    topic: 'khh', link: '#kh-code', kind: 'mc', mono: true, answer: I.o1.findIndex(o => o[0] === 0),
+    topic: 'khh', link: '#kh-code', kind: 'mc', xp: { sc, n: I.n, right: I.o1.find(o => o[0] === 0)[1] }, mono: true, answer: I.o1.findIndex(o => o[0] === 0),
     opts: I.o1.map(o => o[1]),
     body() { return `<p>${esc(kt(isIf ? 'h_qi' : 'h_q', { n: I.n }))} ${esc(lang === 'de' ? `(Szenario „${tx(sc.title)}“, der markierte Kasten)` : `(scenario “${tx(sc.title)}”, the marked box)`)}</p>${khSVG(khModel(sc, { only: [I.n, ...khItem(sc, I.n).up, ...khKids(sc, I.n)] }), { sel: I.n })}`; },
     check(v) { if (v.a === undefined || v.a === '') return { err: '' }; const o = I.o1[+v.a]; return { ok: o[0] === 0, tip: o[0] !== 0 && o[2] ? { m: o[2] } : null }; },
