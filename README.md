@@ -27,7 +27,7 @@ Eigene Lernseite zu *Einführung in die Technische Informatik*, verlinkt von der
 
 ## EIDI Lab (`einfuehrung-informatik/`)
 
-Eigene Lernseite zu *Einführung in die Informatik* (Lehramt Informatik, 1. Semester), verlinkt von „Erstes Jahr“ → „Lehramt Informatik“: neun Themen, 39 generierte Aufgabenarten, SQL- und HTML-Werkzeug, Probeklausur (9 Aufgaben, 90 Punkte, 90 Minuten). Der Motor (`core.js`, `draw.js`, `gen.js`, `mark.js`, `tools.js`, `app.js`, `ti.css`) wird von `src/build.py` aus `technische-informatik/` kopiert: nur dort ändern. Eigene Dateien: `site.js`, `eidi.js` (Aufgaben, SQL), `content.js` (Texte, Werkzeuge), `theme.css`.
+Eigene Lernseite zu *Einführung in die Informatik* (Lehramt Informatik, 1. Semester), verlinkt von „Erstes Jahr“ → „Lehramt Informatik“: neun Themen, 46 generierte Aufgabenarten, SQL- und HTML-Werkzeug, Probeklausur (9 Aufgaben, 90 Punkte, 90 Minuten). Der Motor (`core.js`, `draw.js`, `gen.js`, `mark.js`, `tools.js`, `app.js`, `ti.css`) wird von `src/build.py` aus `technische-informatik/` kopiert: nur dort ändern. Eigene Dateien: `site.js`, `eidi.js` (Aufgaben, SQL), `content.js` (Texte, Werkzeuge), `theme.css`.
 
 ## Aufbau / Structure
 

@@ -1,6 +1,6 @@
 /* Hoare Lab service worker: offline support. The page itself is network-first (updates arrive at once),
    fonts and icons are cached. Version is set by build.py. */
-const VERSION = 'hoarelab-20261229092303';
+const VERSION = 'hoarelab-20261229134034';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   ...['technische-informatik', 'einfuehrung-informatik'].flatMap(d => ['', 'ti.css', 'site.js', 'core.js', 'draw.js', 'gen.js', 'mark.js', 'tools.js', 'app.js'].map(f => `./${d}/${f}`)),
   ...['quiz.js', 'lessons.js'].map(f => './technische-informatik/' + f), ...['theme.css', 'eidi.js', 'content.js'].map(f => './einfuehrung-informatik/' + f)];
