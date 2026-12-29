@@ -21,6 +21,10 @@ Aufbau: **Erstes Jahr** (Startseite) → **Programmierung** (Modulübersicht) �
 - **Probeklausur:** aufgebaut wie die echte Klausur, mit sechs Aufgaben und 120 Punkten (Programmanalyse 15, Hoare-Kalkül 15, Klassenhierarchie 19, Programmierung in Java 33, Haskell 20, Prolog 18, wie in der Klausur vom 18.02.2019). Die Teilaufgaben werden auf die Punkte der Aufgabe umgerechnet; die Klassenhierarchie hat Teil a (Entwurf mit live gezeichnetem Diagramm) und Teil b (Methode) zum selben Szenario. Zeitlimit 120 Minuten. Die Version zum Ausdrucken hat dieselben sechs Aufgaben, mehrere Zusammenstellungen und Lösungen mit Musterdiagramm. In der Klassenhierarchie (Übung 6.2 und Probeklausur) kann man die Klassen selbst benennen.
 - **Wochenplan:** Orientierungsplan Woche für Woche. Jede und jeder kann einstellen, bei welcher Woche die Vorlesung gerade ist (nur auf dem eigenen Gerät, geht mit dem Übertragungscode mit); Wochenplan, „Diese Woche“ und die Themen in Täglich verschieben sich dann, Weihnachtspause und Klausurphase bleiben fest.
 
+## TI Lab (`technische-informatik/`)
+
+Eigene Lernseite zu *Einführung in die Technische Informatik*, verlinkt von der Startseite „Erstes Jahr“: neun Themen mit interaktivem Werkzeug, 41 generierte Aufgabenarten mit Prüfung, typischen Fehlern und Lösungsweg, Formelsammlung, Plan bis zum Klausurtermin und Probeklausur (11 Aufgaben, 120 Punkte, 120 Minuten). Ohne Build-Schritt: `core.js` (Boolesche Algebra, Quine-McCluskey, IEEE 754, MMIX-Teilmenge), `draw.js` (Zeichnungen), `gen.js` (Aufgaben), `quiz.js` (Ankreuzaufgaben, Bewertung), `lessons.js` (Texte, Werkzeuge), `app.js` (Oberfläche), `ti.css`.
+
 ## Aufbau / Structure
 
 - `index.html` – die fertige Seite (eine Datei, ohne Abhängigkeiten außer Google Fonts).

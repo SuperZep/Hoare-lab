@@ -1532,8 +1532,8 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
     <div class="kicker"><span class="de">B.Sc. Informatik · RWTH Aachen · Studienstart</span><span class="en">B.Sc. Computer Science · RWTH Aachen · getting started</span></div>
     <h1 id="plan-title"><span class="de">Das erste Studienjahr</span><span class="en">The first year</span></h1>
     <p class="prose muted">
-      <span class="de">Für jedes Modul des ersten Jahres entsteht hier eine Lernseite. Begonnen haben wir mit Programmierung: je eine Seite zu Java, Haskell und Prolog und ein ausführlicher Teil zum Hoare-Kalkül, an dem viele im ersten Semester hängen bleiben.</span>
-      <span class="en">Every first-year module will get a study page here. We started with Programmierung: one page each for Java, Haskell and Prolog, plus an in-depth section on Hoare logic, where many first-semester students get stuck.</span>
+      <span class="de">Für jedes Modul des ersten Jahres entsteht hier eine Lernseite. Fertig sind Programmierung (Java, Haskell, Prolog und ein ausführlicher Teil zum Hoare-Kalkül) und die Technische Informatik, die eine eigene Seite hat: das TI Lab.</span>
+      <span class="en">Every first-year module will get a study page here. Ready so far: Programmierung (Java, Haskell, Prolog and an in-depth section on Hoare logic) and computer engineering, which has a site of its own: TI Lab.</span>
     </p>
   </div>
   <div class="sem">
@@ -1563,8 +1563,9 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
           </a>
         </div>
       </div>
-      <div class="mod"><div class="mod-t"><h3>Einführung in die Technische Informatik</h3><span class="pill"><span class="de">geplant</span><span class="en">planned</span></span></div>
-        <p><span class="de">Vom Bit zum Rechner: Zahlendarstellung, Schaltnetze, Schaltwerke.</span><span class="en">From bits to computers: number representation, combinational and sequential circuits.</span></p>
+      <div class="mod live"><div class="mod-t"><h3><a href="technische-informatik/" class="mod-link" data-ti>Einführung in die Technische Informatik</a></h3><a class="pill live" href="technische-informatik/" data-ti><span class="de">Zum TI Lab →</span><span class="en">Open TI Lab →</span></a></div>
+        <p><span class="de">Vom Bit bis zum Mikrocontroller. Eine eigene Lernseite mit neun Themen, Aufgaben mit Lösungsweg und einer Probeklausur mit 120 Punkten.</span><span class="en">From the bit to the microcontroller. A site of its own with nine topics, tasks with worked solutions and a 120-point practice exam.</span></p>
+        <div class="chips"><a class="chip" href="technische-informatik/#ueben" data-ti><span class="de">Aufgaben</span><span class="en">Tasks</span></a><a class="chip" href="technische-informatik/#klausur" data-ti><span class="de">Probeklausur</span><span class="en">Practice exam</span></a><a class="chip" href="technische-informatik/#formeln" data-ti><span class="de">Formeln</span><span class="en">Formulas</span></a></div>
         <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-5MBWLMY" target="_blank" rel="noopener">
           <span class="mono-avatar" aria-hidden="true">SK</span>
           <span class="pc-body">
@@ -9058,6 +9059,9 @@ const XT = {
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
 const PUBLIC_URL = 'https://superzep.github.io/Hoare-lab/';
+/* TI Lab is a separate site: subfolder on GitHub Pages, its own artifact on claude.ai */
+const TI_ARTIFACT = 'https://claude.ai/artifact/P3CDzrrfpCkMP15BoB8y1B';
+if (!/(github\.io|localhost)$/.test(location.hostname)) document.querySelectorAll('a[data-ti]').forEach(a => { a.href = TI_ARTIFACT; a.target = '_blank'; a.rel = 'noopener'; });
 const inPreview = () => { try { return !!(window.claude && typeof window.claude.use === 'function') && !/github\.io$/.test(location.hostname); } catch (e) { return false; } };
 
 /* ---------- report a task (GitHub issue, prefilled) ---------- */
