@@ -16,9 +16,9 @@ const XT = {
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
 const PUBLIC_URL = 'https://superzep.github.io/Hoare-lab/';
-/* TI Lab is a separate site: subfolder on GitHub Pages, its own artifact on claude.ai */
-const TI_ARTIFACT = 'https://claude.ai/artifact/P3CDzrrfpCkMP15BoB8y1B';
-if (!/(github\.io|localhost)$/.test(location.hostname)) document.querySelectorAll('a[data-ti]').forEach(a => { a.href = TI_ARTIFACT; a.target = '_blank'; a.rel = 'noopener'; });
+/* TI Lab and EIDI Lab are separate sites: subfolders on GitHub Pages, their own artifacts on claude.ai */
+const LAB_ARTIFACT = { ti: 'https://claude.ai/artifact/P3CDzrrfpCkMP15BoB8y1B', eidi: 'https://claude.ai/artifact/KGkvY7eWuyiLJPuGo4QtC8' };
+if (!/(github\.io|localhost)$/.test(location.hostname)) document.querySelectorAll('a[data-lab]').forEach(a => { a.href = LAB_ARTIFACT[a.dataset.lab]; a.target = '_blank'; a.rel = 'noopener'; });
 const inPreview = () => { try { return !!(window.claude && typeof window.claude.use === 'function') && !/github\.io$/.test(location.hostname); } catch (e) { return false; } };
 
 /* ---------- report a task (GitHub issue, prefilled) ---------- */

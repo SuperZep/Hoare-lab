@@ -8,3 +8,7 @@ for f in os.listdir('pwa'):
     src = os.path.join('pwa', f)
     if f == 'sw.js': open('../sw.js', 'w').write(open(src).read().replace('__BUILD__', time.strftime('%Y%m%d%H%M%S')))
     else: shutil.copy(src, os.path.join('..', f))
+
+# EIDI Lab (../einfuehrung-informatik) uses the engine of TI Lab: copies, edit only the originals in ../technische-informatik
+for f in ('core.js', 'draw.js', 'gen.js', 'mark.js', 'tools.js', 'app.js', 'ti.css'):
+    shutil.copy('../technische-informatik/' + f, '../einfuehrung-informatik/' + f)

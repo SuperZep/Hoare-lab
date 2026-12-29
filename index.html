@@ -185,6 +185,7 @@ table.vt tr.ghost td{color:transparent}
 /* plan view */
 .plan-h{padding:44px 0 22px;display:grid;gap:12px;border-bottom:1px solid var(--rule)}
 .plan-h h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.03em}
+.plan-la{padding:48px 0 18px}.plan-la h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em}
 .sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;padding-top:28px}
 .sem-col{display:grid;gap:10px;align-content:start}
 .sem-col h2{font-size:22px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
@@ -1532,8 +1533,8 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
     <div class="kicker"><span class="de">B.Sc. Informatik · RWTH Aachen · Studienstart</span><span class="en">B.Sc. Computer Science · RWTH Aachen · getting started</span></div>
     <h1 id="plan-title"><span class="de">Das erste Studienjahr</span><span class="en">The first year</span></h1>
     <p class="prose muted">
-      <span class="de">Für jedes Modul des ersten Jahres entsteht hier eine Lernseite. Fertig sind Programmierung (Java, Haskell, Prolog und ein ausführlicher Teil zum Hoare-Kalkül) und die Technische Informatik, die eine eigene Seite hat: das TI Lab.</span>
-      <span class="en">Every first-year module will get a study page here. Ready so far: Programmierung (Java, Haskell, Prolog and an in-depth section on Hoare logic) and computer engineering, which has a site of its own: TI Lab.</span>
+      <span class="de">Für jedes Modul des ersten Jahres entsteht hier eine Lernseite. Fertig sind Programmierung (Java, Haskell, Prolog und ein ausführlicher Teil zum Hoare-Kalkül) und die Technische Informatik, die eine eigene Seite hat: das TI Lab. Für das Lehramt gibt es weiter unten das <a href="#lehramt">EIDI Lab</a>.</span>
+      <span class="en">Every first-year module will get a study page here. Ready so far: Programmierung (Java, Haskell, Prolog and an in-depth section on Hoare logic) and computer engineering, which has a site of its own: TI Lab. For teacher training there is <a href="#lehramt">EIDI Lab</a> further down.</span>
     </p>
   </div>
   <div class="sem">
@@ -1563,9 +1564,9 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
           </a>
         </div>
       </div>
-      <div class="mod live"><div class="mod-t"><h3><a href="technische-informatik/" class="mod-link" data-ti>Einführung in die Technische Informatik</a></h3><a class="pill live" href="technische-informatik/" data-ti><span class="de">Zum TI Lab →</span><span class="en">Open TI Lab →</span></a></div>
+      <div class="mod live"><div class="mod-t"><h3><a href="technische-informatik/" class="mod-link" data-lab="ti">Einführung in die Technische Informatik</a></h3><a class="pill live" href="technische-informatik/" data-lab="ti"><span class="de">Zum TI Lab →</span><span class="en">Open TI Lab →</span></a></div>
         <p><span class="de">Vom Bit bis zum Mikrocontroller. Eine eigene Lernseite mit neun Themen, Aufgaben mit Lösungsweg und einer Probeklausur mit 120 Punkten.</span><span class="en">From the bit to the microcontroller. A site of its own with nine topics, tasks with worked solutions and a 120-point practice exam.</span></p>
-        <div class="chips"><a class="chip" href="technische-informatik/#ueben" data-ti><span class="de">Aufgaben</span><span class="en">Tasks</span></a><a class="chip" href="technische-informatik/#klausur" data-ti><span class="de">Probeklausur</span><span class="en">Practice exam</span></a><a class="chip" href="technische-informatik/#formeln" data-ti><span class="de">Formeln</span><span class="en">Formulas</span></a></div>
+        <div class="chips"><a class="chip" href="technische-informatik/#ueben" data-lab="ti"><span class="de">Aufgaben</span><span class="en">Tasks</span></a><a class="chip" href="technische-informatik/#klausur" data-lab="ti"><span class="de">Probeklausur</span><span class="en">Practice exam</span></a><a class="chip" href="technische-informatik/#formeln" data-lab="ti"><span class="de">Formeln</span><span class="en">Formulas</span></a></div>
         <a class="person-card sm" href="https://rwthcontacts.rwth-aachen.de/person/PER-5MBWLMY" target="_blank" rel="noopener">
           <span class="mono-avatar" aria-hidden="true">SK</span>
           <span class="pc-body">
@@ -1657,6 +1658,30 @@ a,button,.btn,label,summary,select{touch-action:manipulation}
         </a>
       </div>
       <p class="small muted"><span class="de">Stand: Erstsemester-Einführung WS 2025/26, auch für die Dozierenden des 1. Semesters. Die Zuordnung der Module zum 2. Semester und die Dozierenden bitte im Studienplan in RWTHonline prüfen.</span><span class="en">Source: first-semester introduction WS 2025/26, including the semester-1 lecturers. Please check the semester-2 modules and lecturers in the RWTHonline study plan.</span></p>
+    </div>
+  </div>
+  <div class="plan-h plan-la sec" id="lehramt">
+    <h2><span class="de">Lehramt Informatik</span><span class="en">Teacher training in computer science</span></h2>
+    <p class="prose muted"><span class="de">Im Bachelor für Gymnasien und Gesamtschulen sieht das erste Jahr anders aus: Du belegst Programmierung zusammen mit dem Fachbachelor, dazu kommt ein eigenes Modul zum Einstieg.</span><span class="en">In the bachelor for Gymnasium and Gesamtschule the first year looks different: you take Programmierung together with the computer science students, plus an introductory module of your own.</span></p>
+  </div>
+  <div class="sem">
+    <div class="sem-col">
+      <h2><span><span class="de">1. Semester</span><span class="en">Semester 1</span></span><span>WS · 12 CP</span></h2>
+      <div class="mod live"><div class="mod-t"><h3><a href="einfuehrung-informatik/" class="mod-link" data-lab="eidi">Einführung in die Informatik</a></h3><a class="pill live" href="einfuehrung-informatik/" data-lab="eidi"><span class="de">Zum EIDI Lab →</span><span class="en">Open EIDI Lab →</span></a></div>
+        <p><span class="de">4 CP. Codierung, Dualzahlen, Schaltnetze, Rechneraufbau, Betriebssysteme, Netze, Internet, Datenbanken und Komplexität. Neun Themen mit Aufgaben, Lösungsweg und Probeklausur.</span><span class="en">4 CP. Encoding, binary numbers, circuits, computer structure, operating systems, networks, internet, databases and complexity. Nine topics with tasks, worked solutions and a practice exam.</span></p>
+        <div class="chips"><a class="chip" href="einfuehrung-informatik/#ueben" data-lab="eidi"><span class="de">Aufgaben</span><span class="en">Tasks</span></a><a class="chip" href="einfuehrung-informatik/#klausur" data-lab="eidi"><span class="de">Probeklausur</span><span class="en">Practice exam</span></a><a class="chip" href="einfuehrung-informatik/#db" data-lab="eidi"><span class="de">SQL ausprobieren</span><span class="en">Try SQL</span></a></div>
+      </div>
+      <div class="mod live"><div class="mod-t"><h3><a href="#prog" class="mod-link">Programmierung</a></h3><a class="pill live" href="#prog"><span class="de">Zum Modul →</span><span class="en">Open module →</span></a></div>
+        <p><span class="de">8 CP. Dasselbe Modul wie im Fachbachelor.</span><span class="en">8 CP. The same module as in the computer science bachelor.</span></p>
+      </div>
+    </div>
+    <div class="sem-col">
+      <h2><span><span class="de">2. Semester</span><span class="en">Semester 2</span></span><span>SS · 12 CP</span></h2>
+      <div class="mod"><div class="mod-t"><h3>Datenstrukturen und Algorithmen</h3><span class="pill"><span class="de">geplant</span><span class="en">planned</span></span></div>
+        <p><span class="de">7 CP. Zum Vorarbeiten: </span><span class="en">7 CP. To get a head start: </span><a href="#trees"><span class="de">Bäume</span><span class="en">trees</span></a>.</p></div>
+      <div class="mod"><div class="mod-t"><h3>Einführung in Betriebssysteme und Systemsoftware</h3><span class="pill"><span class="de">geplant</span><span class="en">planned</span></span></div>
+        <p><span class="de">5 CP. Die Grundlagen stehen schon im EIDI Lab: </span><span class="en">5 CP. The basics are already in EIDI Lab: </span><a href="einfuehrung-informatik/#bs" data-lab="eidi"><span class="de">Betriebssysteme und UNIX</span><span class="en">operating systems and UNIX</span></a>.</p></div>
+      <p class="small muted"><span class="de">Quelle: </span><span class="en">Source: </span><a href="https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaadfekkho" target="_blank" rel="noopener"><span class="de">Prüfungsordnung Lehramt Informatik GyGe, Studienverlaufsplan (2025)</span><span class="en">examination regulations for teacher training GyGe, study plan (2025)</span></a>. <span class="de">Für das Berufskolleg bitte die eigene Prüfungsordnung prüfen.</span><span class="en">For Berufskolleg please check its own regulations.</span></p>
     </div>
   </div>
 </section>
@@ -9059,9 +9084,9 @@ const XT = {
 const xt = (k, rep) => { let s = XT[lang][k] ?? XT.de[k] ?? k; if (rep) for (const r in rep) s = s.split('{' + r + '}').join(rep[r]); return s; };
 const xL = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.de) : o;
 const PUBLIC_URL = 'https://superzep.github.io/Hoare-lab/';
-/* TI Lab is a separate site: subfolder on GitHub Pages, its own artifact on claude.ai */
-const TI_ARTIFACT = 'https://claude.ai/artifact/P3CDzrrfpCkMP15BoB8y1B';
-if (!/(github\.io|localhost)$/.test(location.hostname)) document.querySelectorAll('a[data-ti]').forEach(a => { a.href = TI_ARTIFACT; a.target = '_blank'; a.rel = 'noopener'; });
+/* TI Lab and EIDI Lab are separate sites: subfolders on GitHub Pages, their own artifacts on claude.ai */
+const LAB_ARTIFACT = { ti: 'https://claude.ai/artifact/P3CDzrrfpCkMP15BoB8y1B', eidi: 'https://claude.ai/artifact/KGkvY7eWuyiLJPuGo4QtC8' };
+if (!/(github\.io|localhost)$/.test(location.hostname)) document.querySelectorAll('a[data-lab]').forEach(a => { a.href = LAB_ARTIFACT[a.dataset.lab]; a.target = '_blank'; a.rel = 'noopener'; });
 const inPreview = () => { try { return !!(window.claude && typeof window.claude.use === 'function') && !/github\.io$/.test(location.hostname); } catch (e) { return false; } };
 
 /* ---------- report a task (GitHub issue, prefilled) ---------- */

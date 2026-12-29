@@ -23,7 +23,11 @@ Aufbau: **Erstes Jahr** (Startseite) → **Programmierung** (Modulübersicht) �
 
 ## TI Lab (`technische-informatik/`)
 
-Eigene Lernseite zu *Einführung in die Technische Informatik*, verlinkt von der Startseite „Erstes Jahr“: neun Themen mit interaktivem Werkzeug, 41 generierte Aufgabenarten mit Prüfung, typischen Fehlern und Lösungsweg, Formelsammlung, Plan bis zum Klausurtermin und Probeklausur (11 Aufgaben, 120 Punkte, 120 Minuten). Ohne Build-Schritt: `core.js` (Boolesche Algebra, Quine-McCluskey, IEEE 754, MMIX-Teilmenge), `draw.js` (Zeichnungen), `gen.js` (Aufgaben), `quiz.js` (Ankreuzaufgaben, Bewertung), `lessons.js` (Texte, Werkzeuge), `app.js` (Oberfläche), `ti.css`.
+Eigene Lernseite zu *Einführung in die Technische Informatik*, verlinkt von der Startseite „Erstes Jahr“: neun Themen mit interaktivem Werkzeug, 41 generierte Aufgabenarten mit Prüfung, typischen Fehlern und Lösungsweg, Formelsammlung, Plan bis zum Klausurtermin und Probeklausur (11 Aufgaben, 120 Punkte, 120 Minuten). `core.js` (Boolesche Algebra, Quine-McCluskey, IEEE 754, MMIX-Teilmenge), `draw.js` (Zeichnungen), `gen.js` (Aufgaben), `mark.js` (Bewertung), `tools.js` (Werkzeuge), `app.js` (Oberfläche), `ti.css`; nur für diese Seite: `site.js`, `quiz.js`, `lessons.js`.
+
+## EIDI Lab (`einfuehrung-informatik/`)
+
+Eigene Lernseite zu *Einführung in die Informatik* (Lehramt Informatik, 1. Semester), verlinkt von „Erstes Jahr“ → „Lehramt Informatik“: neun Themen, 39 generierte Aufgabenarten, SQL- und HTML-Werkzeug, Probeklausur (9 Aufgaben, 90 Punkte, 90 Minuten). Der Motor (`core.js`, `draw.js`, `gen.js`, `mark.js`, `tools.js`, `app.js`, `ti.css`) wird von `src/build.py` aus `technische-informatik/` kopiert: nur dort ändern. Eigene Dateien: `site.js`, `eidi.js` (Aufgaben, SQL), `content.js` (Texte, Werkzeuge), `theme.css`.
 
 ## Aufbau / Structure
 
